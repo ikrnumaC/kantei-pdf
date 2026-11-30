@@ -51,6 +51,28 @@ body {
 }
 .door-bg.is-visible { opacity: 0.45; }
 
+/* ===== 演出：季節背景（運命の転機） ===== */
+.season-bg {
+    position: fixed; inset: 0; z-index: -4;
+    background-repeat: no-repeat; background-size: cover; background-position: center;
+    filter: blur(1.5px) brightness(0.85);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.season-bg.is-visible { opacity: 0.4; }
+#seasonSpringBg { background-image: url('../images/春.jpg'); }
+#seasonWinterBg { background-image: url('../images/冬.jpg'); }
+
+/* ===== 演出：パワーストーン背景（心を守るサポート） ===== */
+.stone-bg {
+    position: fixed; inset: 0; z-index: -4;
+    background-repeat: no-repeat; background-size: cover; background-position: center;
+    filter: blur(1.5px) brightness(0.85);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.stone-bg.is-visible { opacity: 0.4; }
+#stonePeridotBg { background-image: url('../images/ペリドット.png'); }
+#stoneCitrineBg { background-image: url('../images/シトリン.png'); }
+
 .bg-veil {
     position: fixed; inset: 0; z-index: -2; pointer-events: none;
     background:
@@ -334,6 +356,10 @@ p.point {
 <div class="kana-bg" id="kanaBg"></div>
 <div class="element-bg" id="elementBg"></div>
 <div class="door-bg" id="doorBg"></div>
+<div class="season-bg" id="seasonSpringBg"></div>
+<div class="season-bg" id="seasonWinterBg"></div>
+<div class="stone-bg" id="stonePeridotBg"></div>
+<div class="stone-bg" id="stoneCitrineBg"></div>
 <div class="bg-veil"></div>
 
 <div class="cover-page">
@@ -908,6 +934,7 @@ p.point {
 
     <h3>【これから1年で重要な4つの月】</h3>
 
+    <div id="flow1Sentinel"></div>
     <h3>2026年12月</h3>
 
     <p>なぜこの月が重要か:<br>
@@ -930,6 +957,7 @@ p.point {
 季節の挨拶を1回だけ届けたら、<br>
 あとは自分の時間に戻りましょう。</p>
 
+    <div id="flow2Sentinel"></div>
     <div class="key-month">
 
     <p>★2027年2月（最も大切な月）</p>
@@ -1031,6 +1059,7 @@ p.point {
 穏やかな灯りで迎えるか。<br>
 それが、ここからの流れを決めていきます。</p>
 
+    <div id="flowEndSentinel"></div>
     <h2 id="sec-6">🔮 これから、どうしたらいいのか</h2>
 
     <p>「今後どうしたらいいのか」。<br>
@@ -1244,6 +1273,7 @@ p.point {
 お伝えしたい方法があります。</p>
 
     <h2 id="sec-8">🔑 心を守るサポート</h2>
+    <div id="stone1Sentinel"></div>
 
     <p>ここまでお伝えしてきた通り、<br>
 長谷川様のオーラは、<br>
@@ -1270,6 +1300,7 @@ p.point {
     <p>長谷川様のオーラに合わせて、<br>
 3つのプランをご用意しました。</p>
 
+    <div id="stone2Sentinel"></div>
     <div class="plan-card recommended">
         <div class="plan-badge">いちばん選ばれています</div>
         <h3 class="plan-title">運命を動かすプラン</h3>
@@ -1288,6 +1319,7 @@ p.point {
     </ul>
     </div>
 
+    <div id="stone3Sentinel"></div>
     <div class="plan-card">
         <h3 class="plan-title">流れを整えるプラン</h3>
         <p class="plan-target">まずは心を安定させたい方へ</p>
@@ -1340,6 +1372,7 @@ p.point {
 お伝えしますね。</p>
 </div>
 
+    <div id="closingSentinel"></div>
     <h2 id="sec-9">最後に</h2>
 
     <p>長谷川様。</p>
@@ -1389,15 +1422,26 @@ p.point {
     var kanaBg = document.getElementById('kanaBg');
     var elementBg = document.getElementById('elementBg');
     var doorBg = document.getElementById('doorBg');
+    var seasonSpringBg = document.getElementById('seasonSpringBg');
+    var seasonWinterBg = document.getElementById('seasonWinterBg');
+    var stonePeridotBg = document.getElementById('stonePeridotBg');
+    var stoneCitrineBg = document.getElementById('stoneCitrineBg');
 
     var stages = [
         { el: document.getElementById('kanaSentinel'), bg: kanaBg },
         { el: document.getElementById('elementSentinel'), bg: elementBg },
-        { el: document.getElementById('deitySentinel'), bg: doorBg }
+        { el: document.getElementById('deitySentinel'), bg: doorBg },
+        { el: document.getElementById('flow1Sentinel'), bg: seasonWinterBg },
+        { el: document.getElementById('flow2Sentinel'), bg: seasonSpringBg },
+        { el: document.getElementById('flowEndSentinel'), bg: doorBg },
+        { el: document.getElementById('stone1Sentinel'), bg: stonePeridotBg },
+        { el: document.getElementById('stone2Sentinel'), bg: stoneCitrineBg },
+        { el: document.getElementById('stone3Sentinel'), bg: stonePeridotBg },
+        { el: document.getElementById('closingSentinel'), bg: doorBg }
     ].filter(function (stage) { return !!stage.el; });
     if (!stages.length) return;
 
-    var layers = [kanaBg, elementBg, doorBg];
+    var layers = [kanaBg, elementBg, doorBg, seasonSpringBg, seasonWinterBg, stonePeridotBg, stoneCitrineBg];
     function show(active) {
         layers.forEach(function (el) {
             if (el === active) el.classList.add('is-visible');
