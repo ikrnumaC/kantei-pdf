@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>久木野良美様専用鑑定書</title>
+    <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+:target { scroll-margin-top: 20px; }
+
+body {
+    font-family: "Noto Serif JP", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", serif;
+    line-height: 2;
+    background: linear-gradient(135deg, #faf8f5 0%, #fff5eb 30%, #f9f3ff 70%, #faf8f5 100%);
+    color: #2d2d2d;
+    padding: 40px 20px;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* ===== 演出：背景クロスフェード（かな→依頼者五行→お相手五行→曼荼羅） ===== */
+.kana-bg {
+    position: fixed; inset: 0; z-index: -5;
+    background-image: url('../images/かな.jpg');
+    background-repeat: no-repeat; background-size: contain; background-position: center 65%;
+    filter: blur(1px) brightness(1.05) saturate(1.05);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.kana-bg.is-visible { opacity: 0.5; }
+
+.element-bg {
+    position: fixed; inset: 0; z-index: -4;
+    background-image: url('../images/強い木.png');
+    background-repeat: no-repeat; background-size: cover; background-position: center;
+    filter: blur(1.5px) brightness(1.05) saturate(1.1);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.element-bg.is-visible { opacity: 0.55; }
+
+.deity-bg {
+    position: fixed; inset: 0; z-index: -3;
+    background-image: url('../images/強い金.png');
+    background-repeat: no-repeat; background-size: cover; background-position: center;
+    filter: blur(1.5px) brightness(1.05) saturate(1.1);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.deity-bg.is-visible { opacity: 0.55; }
+
+.door-bg {
+    position: fixed; inset: 0; z-index: -3;
+    background-image: url('../images/曼荼羅.png');
+    background-repeat: no-repeat; background-size: cover; background-position: center;
+    filter: blur(1.5px) brightness(1.05) saturate(1.1);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.door-bg.is-visible { opacity: 0.45; }
+
+/* ===== 演出：季節背景（運命の転機の月ごと） ===== */
+.season-bg {
+    position: fixed; inset: 0; z-index: -4;
+    background-repeat: no-repeat; background-size: cover; background-position: center;
+    filter: blur(1.5px) brightness(0.85);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.season-bg.is-visible { opacity: 0.4; }
+#seasonSpringBg { background-image: url('../images/春.jpg'); }
+#seasonSummerBg { background-image: url('../images/夏.jpg'); }
+#seasonAutumnBg { background-image: url('../images/秋.jpg'); }
+#seasonWinterBg { background-image: url('../images/冬.jpg'); }
+
+/* ===== 演出：パワーストーン背景（心を守るサポート） ===== */
+.stone-bg {
+    position: fixed; inset: 0; z-index: -4;
+    background-repeat: no-repeat; background-size: cover; background-position: center;
+    filter: blur(1.5px) brightness(0.85);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.stone-bg.is-visible { opacity: 0.4; }
+#stonePeridotBg { background-image: url('../images/ペリドット.png'); }
+#stoneCarnelianBg { background-image: url('../images/カーネリアン.png'); }
+
+.bg-veil {
+    position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background:
+        radial-gradient(ellipse at 50% 20%, rgba(250, 248, 245, 0.1) 0%, rgba(250, 248, 245, 0.25) 60%, rgba(250, 248, 245, 0.4) 100%),
+        linear-gradient(180deg, rgba(255, 245, 235, 0.12) 0%, rgba(249, 243, 255, 0.28) 100%);
+}
+
+/* ===== 表紙ページ ===== */
+.cover-page {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; position: relative;
+}
+.cover-page::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 400px; height: 400px;
+    background-image: url('../images/曼荼羅.png');
+    background-size: contain; background-position: center; background-repeat: no-repeat;
+    opacity: 0.3; z-index: 0;
+}
+.cover-page > * { position: relative; z-index: 1; }
+.cover-recipient { font-size: 48px; font-weight: 300; color: #c9a05d; margin-bottom: 20px; letter-spacing: 8px; }
+.cover-title { font-size: 56px; font-weight: 700; color: #c9a05d; margin-bottom: 60px; letter-spacing: 4px; }
+.cover-subtitle { font-size: 18px; color: #8b6f9c; letter-spacing: 3px; margin-bottom: 80px; }
+.cover-appraiser { font-size: 20px; color: #6d6d6d; letter-spacing: 2px; }
+
+/* ===== コンテンツページ ===== */
+.container {
+    max-width: 900px; margin: 0 auto;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 60px 50px; border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 215, 0, 0.15);
+}
+
+h1 { text-align: center; font-size: 36px; font-weight: 700; color: #c9a05d; margin-bottom: 15px; letter-spacing: 3px; }
+h1::after { content: ''; display: block; width: 150px; height: 2px; background: #c9a05d; margin: 20px auto 0; }
+.subtitle { text-align: center; color: #8b6f9c; font-size: 16px; margin-bottom: 50px; letter-spacing: 2px; }
+
+h2 {
+    font-size: 32px; font-weight: 700; color: #c9a05d;
+    margin-top: 80px; margin-bottom: 40px; padding-bottom: 15px;
+    border-bottom: 2px solid #e8d5b7; text-align: center;
+}
+h3 { font-size: 24px; font-weight: 600; color: #8b6f9c; margin-top: 40px; margin-bottom: 25px; text-align: center; }
+p { margin-bottom: 50px; text-align: center; }
+hr { border: none; border-top: 1px solid #e8d5b7; margin: 40px 0; }
+
+/* ===== オーラセクション（手動でclassを付けて使う） ===== */
+.aura-section { padding: 40px; margin: 30px 0; border-radius: 10px; background-color: #f9f3ff; border: 2px solid #e8d5b7; }
+
+/* ===== ボックス装飾 ===== */
+.header-info { background: #fff9f0; border: 2px solid #e8d5b7; border-radius: 10px; padding: 30px; margin: 30px 0; }
+.important-box { background: #fffef5; border: 2px solid #d4a574; border-radius: 10px; padding: 30px; margin: 30px 0; }
+.magic-word-box { background: #f9f3ff; border: 2px dashed #c9a0dc; border-radius: 10px; padding: 35px; margin: 30px 0; white-space: pre-line; }
+.sign-box { text-align: center; margin-top: 60px; padding-top: 30px; border-top: 1px solid #e8d5b7; }
+
+.toc { background: #fff9f0; border: 2px solid #e8d5b7; border-radius: 10px; padding: 35px 30px; margin: 40px 0 60px; }
+.toc-title { text-align: center; font-size: 22px; color: #c9a05d; margin-bottom: 25px; letter-spacing: 4px; font-weight: 700; }
+.toc ul { list-style: none; padding: 0; margin: 0; }
+.toc li { margin-bottom: 14px; text-align: center; font-size: 17px; }
+.toc li:last-child { margin-bottom: 0; }
+.toc a { color: #8b6f9c; text-decoration: none; letter-spacing: 1px; transition: color 0.2s; }
+.toc a:hover { color: #c9a05d; }
+
+strong { color: #5a3e1b; font-weight: 700; }
+
+/* ===== 強調・カード・注意枠 ===== */
+mark {
+    background: linear-gradient(transparent 55%, #fff09a 55%);
+    color: inherit;
+    font-weight: 600;
+    padding: 0 2px;
+}
+p.point {
+    background: rgba(255, 249, 240, 0.9);
+    border: 1px solid #e8d5b7;
+    border-radius: 10px;
+    padding: 16px 12px;
+    margin-bottom: 24px;
+    font-weight: 600;
+}
+.key-month {
+    background: rgba(255, 252, 240, 0.92);
+    border: 2px solid #c9a05d;
+    border-radius: 14px;
+    padding: 30px 24px 10px;
+    margin: 30px 0 50px;
+}
+.key-month h3 { color: #c9a05d; margin-top: 0; }
+.caution-box {
+    background: rgba(247, 244, 250, 0.95);
+    border: 1px solid #b9a7c9;
+    border-left: 5px solid #8b6f9c;
+    border-radius: 10px;
+    padding: 26px 18px 6px;
+    margin: 30px 0;
+}
+.caution-box p.point { background: transparent; border: none; padding: 0; }
+
+/* ===== 心を守るサポート（パワーストーン） ===== */
+.benefit-list {
+    list-style: none;
+    padding: 8px 0;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+.benefit-list li {
+    padding: 18px 0;
+    border-bottom: 1px solid #ecdcc0;
+}
+.benefit-list li:last-child { border-bottom: none; }
+.benefit-list li::before {
+    content: '✦';
+    display: block;
+    color: #c9a05d;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+.plan-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #e8d5b7;
+    border-radius: 16px;
+    padding: 30px 20px 24px;
+    margin: 0 0 32px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(139, 111, 156, 0.08);
+}
+.plan-card.recommended {
+    border: 2px solid #c9a05d;
+    background: linear-gradient(180deg, #fffaf0 0%, rgba(255,255,255,0.95) 100%);
+    box-shadow: 0 10px 30px rgba(201, 160, 93, 0.22);
+    margin-top: 20px;
+}
+.plan-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #c9a05d;
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 2px;
+    padding: 3px 16px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+.plan-card .plan-title {
+    margin: 6px 0 8px;
+    color: #8b6f9c;
+    letter-spacing: 2px;
+}
+.plan-card.recommended .plan-title { color: #b0843f; }
+.plan-card p.plan-target {
+    font-size: inherit;
+    color: #8b6f9c;
+    margin-bottom: 20px;
+}
+.stone-list, .change-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.stone-list li {
+    padding: 12px 0;
+    border-top: 1px dashed #ecdcc0;
+}
+.stone-list li:first-child { border-top: none; }
+.stone-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+    box-shadow: inset 0 -2px 3px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.06);
+}
+.stone-dot.aqua { background: radial-gradient(circle at 35% 35%, #e6f7fc, #7ccbe2); }
+.stone-dot.moon { background: radial-gradient(circle at 35% 35%, #ffffff, #d9d2e6); }
+.stone-dot.rutile { background: radial-gradient(circle at 35% 35%, #fff4cf, #d9ab3f); }
+.stone-dot.hematite { background: radial-gradient(circle at 35% 35%, #b8b8c2, #4f4f5a); }
+.stone-dot.smoky { background: radial-gradient(circle at 35% 35%, #d8c6b5, #7d6250); }
+.stone-name {
+    font-weight: 700;
+    color: #5a3e1b;
+    letter-spacing: 1px;
+}
+.stone-desc {
+    display: block;
+    font-size: inherit;
+            line-height: inherit;
+    margin-top: 2px;
+}
+.plan-card p.plan-label {
+    font-size: 13px;
+    color: #c9a05d;
+    letter-spacing: 3px;
+    margin: 20px 0 8px;
+}
+.change-list li {
+    font-size: inherit;
+            line-height: inherit;
+    padding: 6px 0;
+}
+.change-list li::before {
+    content: '✓';
+    color: #c9a05d;
+    font-weight: 700;
+    margin-right: 6px;
+}
+.cta-box {
+    background: #fff9f0;
+    border: 1px solid #e8d5b7;
+    border-radius: 16px;
+    padding: 28px 16px 4px;
+    margin: 20px 0 40px;
+}
+.cta-box p { margin-bottom: 18px; }
+.cta-word {
+            display: block;
+            text-align: center;
+            color: #b0843f;
+            font-weight: 700;
+            font-size: 28px;
+            letter-spacing: 4px;
+            margin: 6px 0 10px;
+        }
+.stone-dot.default { background: radial-gradient(circle at 35% 35%, #fff4cf, #c9a05d); }
+.stone-dot.tigereye { background: radial-gradient(circle at 35% 35%, #f3c873, #7a4a16); }
+.stone-dot.larimar { background: radial-gradient(circle at 35% 35%, #e3f7fb, #5fb8cf); }
+.stone-dot.bluelace { background: radial-gradient(circle at 35% 35%, #f1f7fd, #93bde3); }
+.stone-dot.amazonite { background: radial-gradient(circle at 35% 35%, #dff5ec, #5fb59a); }
+.stone-dot.silverrutile { background: radial-gradient(circle at 35% 35%, #ffffff, #9a9aa6); }
+.stone-dot.rose { background: radial-gradient(circle at 35% 35%, #fff0f3, #e7a1b3); }
+.stone-dot.citrine { background: radial-gradient(circle at 35% 35%, #fff4c2, #e2b021); }
+.stone-dot.peridot { background: radial-gradient(circle at 35% 35%, #f1fbd2, #8fbf3a); }
+.stone-dot.carnelian { background: radial-gradient(circle at 35% 35%, #ffd9c2, #d0582a); }
+.stone-dot.labradorite { background: radial-gradient(circle at 35% 35%, #dfe7ef, #5d7184); }
+.stone-name + .stone-dot { margin-left: 10px; }
+.stone-pair { display: block; }
+.summary-box { text-align: center; padding: 10px 20px; }
+.summary-list { list-style: none; padding: 0; margin: 0; }
+.summary-list li {
+    padding: 22px 0;
+    border-bottom: 1px solid #ecdcc0;
+}
+.summary-list li:last-child { border-bottom: none; }
+.summary-list li::before {
+    content: '✦';
+    display: block;
+    color: #c9a05d;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+/* ===== スマホレスポンシブ ===== */
+@media screen and (max-width: 768px) {
+    body { padding: 8px 0; line-height: 1.8; }
+    .cover-page { min-height: 100vh; padding: 20px; }
+    .cover-page::before { width: 200px; height: 200px; }
+    .cover-recipient { font-size: 32px; letter-spacing: 4px; margin-bottom: 15px; }
+    .cover-title { font-size: 36px; letter-spacing: 2px; margin-bottom: 40px; }
+    .cover-subtitle { font-size: 14px; letter-spacing: 2px; margin-bottom: 60px; }
+    .cover-appraiser { font-size: 16px; }
+    .container { padding: 24px 14px; border-radius: 10px; max-width: 100%; }
+    h1 { font-size: 24px; letter-spacing: 2px; }
+    h2 { font-size: 22px; margin-top: 50px; margin-bottom: 30px; }
+    h3 { font-size: 18px; margin-top: 30px; margin-bottom: 20px; }
+    p { font-size: 16px; margin-bottom: 28px; }
+    .subtitle { font-size: 14px; margin-bottom: 30px; }
+    .aura-section { padding: 20px 14px; margin: 16px 0; }
+    .header-info, .important-box, .magic-word-box { padding: 20px 14px; margin: 16px 0; }
+    p.point { margin-bottom: 18px; }
+    .key-month { padding: 24px 14px 4px; }
+    .caution-box { padding: 22px 14px 2px; }
+    .cta-word { font-size: 24px; }
+}
+
+    </style>
+</head>
+<body>
+
+<div class="kana-bg" id="kanaBg"></div>
+<div class="element-bg" id="elementBg"></div>
+<div class="deity-bg" id="deityBg"></div>
+<div class="door-bg" id="doorBg"></div>
+<div class="season-bg" id="seasonSpringBg"></div>
+<div class="season-bg" id="seasonSummerBg"></div>
+<div class="season-bg" id="seasonAutumnBg"></div>
+<div class="season-bg" id="seasonWinterBg"></div>
+<div class="stone-bg" id="stonePeridotBg"></div>
+<div class="stone-bg" id="stoneCarnelianBg"></div>
+<div class="bg-veil"></div>
+
+<div class="cover-page">
+    <div class="cover-recipient">久木野良美様</div>
+    <div class="cover-title">専用鑑定書</div>
+    <div class="cover-subtitle">Premium Spiritual Reading</div>
+    <div class="cover-appraiser">鑑定師：かな</div>
+</div>
+
+<div class="container">
+    <h1>久木野良美様の本鑑定書</h1>
+    <p class="subtitle">Premium Spiritual Reading</p>
+
+    <div class="toc">
+        <div class="toc-title">— 目次 —</div>
+        <ul>
+            <li><a href="#sec-1">🔮 あなたについて</a></li>
+            <li><a href="#sec-2">🔮 お相手について</a></li>
+            <li><a href="#sec-3">🔮 ここからお伝えしていくこと</a></li>
+            <li><a href="#sec-4">🔮 ご質問へのお答え</a></li>
+            <li><a href="#sec-5">🔮 気になること</a></li>
+            <li><a href="#sec-6">🔮 運命の転機</a></li>
+            <li><a href="#sec-7">🔮 今からできること</a></li>
+            <li><a href="#sec-8">🔑 心を守るサポート</a></li>
+            <li><a href="#sec-9">最後に</a></li>
+        </ul>
+    </div>
+
+    <div id="kanaSentinel"></div>
+
+    <p>久木野様</p>
+
+    <p>この度は本鑑定にお進みいただき<br>
+心より感謝申し上げます。</p>
+
+    <h3>【今回の鑑定のまとめ】</h3>
+
+    <div class="header-info summary-box">
+    <ul class="summary-list">
+        <li>15年の縁は、まだ終わっていません。<br>変えていくのは縁の「形」で<br>2027年3月が大切にされる形への入口です</li>
+        <li>揺れの原因は<br>木のオーラの根が乾いていること。<br>整えるべきは水と木のオーラです</li>
+        <li>今の彼の心が<br>ほかの誰かに移っている姿は視えません。<br>外へ揺れるのは<br>彼の心の居場所が足りないからです</li>
+        <li>2027年は本音を形にする年。<br>お仕事では感性が冴え<br>お金は堅実に守るほど残り<br>恋の縁と助けてくれる人も巡ります</li>
+        <li>分かれ道は2027年9月。<br>「この形なら続けたい」を<br>久木野様が自分で選べる月です</li>
+    </ul>
+    </div>
+
+    <p>「また、ほかにもいたら嫌だな」<br>
+「もう、終わった方がいいのかな」<br>
+「でも、好きなのも確かなんです」</p>
+
+    <p>その想い、痛いほど伝わってきます。</p>
+
+    <p>15年という時間は<br>
+誰にでも重ねられるものやないんです。</p>
+
+    <p>その間、見ないようにしてきたこと<br>
+見てしまったこと<br>
+言えずに飲み込んだこと。</p>
+
+    <p>全部を抱えたまま<br>
+それでも彼を想い続けてきた。</p>
+
+    <p>嫌なものは嫌。<br>
+これ以上、ぞんざいに扱われるのも<br>
+もうつらい。</p>
+
+    <p>その気持ちは、わがままやないんです。<br>
+15年分の想いがあるからこそ<br>
+出てきた、まっすぐな声なんです。</p>
+
+    <p>お手紙のあと<br>
+少し気持ちが楽になったと<br>
+伝えてくださいましたね。</p>
+
+    <p>本当に嬉しかったです。</p>
+
+    <p>まず、久木野様が一番知りたいこと。<br>
+はっきりお伝えします。</p>
+
+    <p><mark>15年の縁は、ここで終わりません。</mark></p>
+
+    <p>ただ、今のままの形で<br>
+続いていくのでもない。</p>
+
+    <p>久木野様が<br>
+大切にされる形へと<br>
+選び直していく縁です。</p>
+
+    <p>銀色のオーラを持つ彼は今<br>
+心を休める場所を<br>
+外に探しやすい時期にいます。</p>
+
+    <p>その揺れが落ち着き始める流れに<br>
+入るのが2027年。</p>
+
+    <p>そして、その流れが<br>
+久木野様の方へ向き始める入口が<br>
+2027年3月です。</p>
+
+    <p>つまり<br>
+終わらせる必要はない。<br>
+変えていくのは、縁の形なんです。</p>
+
+    <p>では、なぜ今<br>
+こんなにも心が揺れているのか。</p>
+
+    <p>その原因は<br>
+あなたのオーラに視えています。<br>
+ここから、詳しくお伝えしますね。</p>
+
+    <div id="elementSentinel"></div>
+
+    <h2 id="sec-1">🔮 あなたについて</h2>
+
+    <h3>【足りないオーラと、整った時の変化】</h3>
+
+    <div class="aura-section aura-wood">
+    <p>あらためて<br>
+久木野様の魂を視させていただきました。</p>
+
+    <p>やはり視えたのは<br>
+自由に成長し続ける木のオーラ。</p>
+
+    <p>大木のように力強く<br>
+根を張った緑です。</p>
+
+    <p>木のオーラは<br>
+まっすぐ伸びていく力。<br>
+一度根を張った場所で<br>
+何年も枝を広げ続ける力です。</p>
+
+    <p>15年、一人の人を<br>
+想い続けてこられたのは<br>
+このオーラがあったからなんです。</p>
+    </div>
+
+    <p>ただ、今のその大木は<br>
+根が乾いています。</p>
+
+    <p>木を育てるのは、水。<br>
+<strong>久木野様のオーラの中で</strong><br>
+<strong>水のオーラが少なくなっている。</strong></p>
+
+    <p>これが、今の揺れの<br>
+いちばんの根っこにある原因です。</p>
+
+    <p>水のオーラは<br>
+気持ちを流して、言葉にする力。</p>
+
+    <p>これが少ないと<br>
+嫌だと感じたことも<br>
+悲しかったことも<br>
+外に流せずに、中に溜まっていく。</p>
+
+    <p>だから<br>
+「嫌なものは嫌」と思いながら<br>
+それを口にできないまま<br>
+自分の気持ちを後回しにしてしまう。</p>
+
+    <p>根が乾いた木は<br>
+枝が揺れやすくなります。</p>
+
+    <p>「続けたい」と<br>
+「終わらせた方がいいのかな」の間で<br>
+心が行ったり来たりするのは<br>
+そのためなんです。</p>
+
+    <p>それから、もう一つ。</p>
+
+    <p>久木野様のオーラの中には<br>
+彼と同じ銀色のオーラも<br>
+やや強めに出ています。</p>
+
+    <p>銀色のオーラは<br>
+自分を律して、我慢する力。</p>
+
+    <p>これが強めに出ると<br>
+「私さえ我慢すれば」と<br>
+自分を責める方へ<br>
+力が向いてしまう。</p>
+
+    <p>逆に言えば<br>
+水のオーラで根を潤し<br>
+木のオーラを整えれば<br>
+揺れは止まります。</p>
+
+    <p>嫌なことを、嫌と言える。<br>
+好きな気持ちを、怖がらずに持てる。</p>
+
+    <p>その状態に、戻っていけるんです。</p>
+
+    <h3>【今の10年の流れと、抱えている問題の関係】</h3>
+
+    <p>久木野様は今<br>
+アンバーと木のオーラが巡る<br>
+力を発揮できる10年の<br>
+後半にいます。</p>
+
+    <p>人のために動けて<br>
+誰かを支えることが<br>
+自然とできる時期。</p>
+
+    <p>だからこそ<br>
+彼のことも、ご家庭のことも<br>
+自分ひとりで支えてきた。</p>
+
+    <p>ただ、今年2026年は<br>
+火のオーラが強く巡る年です。</p>
+
+    <p>火は、木を燃やします。</p>
+
+    <p>与えて、支えて、尽くしてきた分<br>
+木のオーラが燃やされて<br>
+根が乾いていった。</p>
+
+    <p>そこへ<br>
+見たくなかったものを<br>
+見てしまった。</p>
+
+    <p>だから今、この揺れが<br>
+表に出てきているんです。</p>
+
+    <p>久木野様が弱くなったわけやない。<br>
+今まで支えてきた疲れが<br>
+一気に出てきただけなんです。</p>
+
+    <h3>【星の流れから視る、なぜ"今"この問題が起きているのか】</h3>
+
+    <p>星の流れも視ました。</p>
+
+    <p>久木野様の魂の中心には<br>
+人を包み込んで守る星と<br>
+自分で道を決める星が<br>
+並んで輝いています。</p>
+
+    <p>そこにいるだけで<br>
+人が安心する。</p>
+
+    <p>無料鑑定でお伝えしたあの存在感は<br>
+この2つの星から来ているものです。</p>
+
+    <p>そして2026年は<br>
+外の世界から<br>
+心を揺さぶられる星が巡る年。</p>
+
+    <p>見えないところから届く影響に<br>
+心を乱されやすい一年です。</p>
+
+    <p>彼のほかの女性の影を<br>
+見てしまったこと。</p>
+
+    <p>それは偶然やないんです。<br>
+ちょうどそういう星の流れの中に<br>
+久木野様がいたからなんです。</p>
+
+    <p>守る力が強い人ほど<br>
+自分の痛みは後回しになる。</p>
+
+    <p>木のオーラの根が乾いた時期と<br>
+外から揺さぶられる星の流れが<br>
+同じ年に重なりました。</p>
+
+    <p>だから今、こんなにも<br>
+心が揺れているんです。</p>
+
+    <h3>【これから、どうなっていくか】</h3>
+
+    <p>2027年は<br>
+内側に深めていく時期に入ります。</p>
+
+    <p>言えなかった本音が<br>
+少しずつ形になって<br>
+自分の中に答えが溜まっていく年。</p>
+
+    <p>このまま何もせず<br>
+根が乾いたままでいると<br>
+本音が出てきても<br>
+それを自分で飲み込んでしまう。</p>
+
+    <p>想いだけがすり減っていく流れが<br>
+続いてしまいます。</p>
+
+    <p>でも、水と木のオーラを整えれば<br>
+出てきた本音を<br>
+そのまま大切にできる。</p>
+
+    <p>「私はこうしたい」が<br>
+はっきり見えてきます。</p>
+
+    <p>そして2028年は<br>
+ゼロから始められる時期。</p>
+
+    <p>古い形が終わって<br>
+新しい形の縁が始まる年です。</p>
+
+    <p>その入口に立つための準備が<br>
+今から始まっているんです。</p>
+
+    <div id="guardianSentinel"></div>
+
+    <h2 id="sec-2">🔮 お相手について</h2>
+
+    <h3>【お相手のオーラと、足りないもの】</h3>
+
+    <div class="aura-section aura-metal">
+    <p>彼を霊視すると<br>
+あらためて視えたのは<br>
+鋭く光る銀色のオーラ。</p>
+
+    <p>刀のようにまっすぐな輝きです。</p>
+
+    <p>自分の思いのままに動ける<br>
+芯の強さと行動力を持った人。</p>
+    </div>
+
+    <p>ただ、彼のオーラの中には<br>
+水とアンバーのオーラが少ない。</p>
+
+    <p>水のオーラが少ない彼は<br>
+自分の気持ちを<br>
+言葉にするのが苦手です。</p>
+
+    <p>疲れていても<br>
+寂しくても<br>
+それを口にせず<br>
+黙って動いてしまう。</p>
+
+    <p>相手の痛みに<br>
+気づくのが遅れるのも<br>
+このためなんです。</p>
+
+    <p>そしてアンバーのオーラは<br>
+心を落ち着ける居場所の力。</p>
+
+    <p>これが少ない彼は<br>
+どこにいても<br>
+心から休めていない。</p>
+
+    <p>その分、銀色のオーラが<br>
+強く前に出て<br>
+思うままに動いてしまうんです。</p>
+
+    <h3>【今の彼の時期と、行動の関係】</h3>
+
+    <p>彼は今<br>
+一区切りの静けさの時期にいます。</p>
+
+    <p>外向きの元気が出にくく<br>
+内側は疲れている10年です。</p>
+
+    <p>そこへ、今年2026年の<br>
+揺らぎの流れが重なっています。</p>
+
+    <p>お仕事でも、暮らしの中でも<br>
+プレッシャーが続き<br>
+自分を保つ力が弱まりやすい年。</p>
+
+    <p>いまの彼は<br>
+心が閉じがちです。</p>
+
+    <p>気持ちを言葉にしないまま<br>
+外に気をまぎらわす先を<br>
+探してしまいやすい。</p>
+
+    <p>ほかの女性の影が見えたのは<br>
+そのためなんです。</p>
+
+    <p>ただ、2027年は<br>
+彼にとって<br>
+「けじめ」を意識する年に入ります。</p>
+
+    <p>責任や<br>
+本当に守りたいものに<br>
+目が向きやすくなる年です。</p>
+
+    <h3>【星の流れから視る、お相手の今の状態】</h3>
+
+    <p>彼の星の流れも視ました。</p>
+
+    <p>彼の魂の中心には<br>
+まだ空いている場所があります。</p>
+
+    <p>その空白が<br>
+外の世界の光に<br>
+引き寄せられやすいんです。</p>
+
+    <p>外で惹かれる力は強いのに<br>
+その力が乱れやすい。</p>
+
+    <p>だから、心が外で散ってしまう。</p>
+
+    <p>でも、彼の心の奥にあるのは<br>
+「きちんとしていたい」という<br>
+誇り高さです。</p>
+
+    <p>外で散った心のあとに<br>
+残るのは、後悔に近い重さ。<br>
+彼自身も、それを抱えているように<br>
+視えました。</p>
+
+    <p>今は、久木野様と彼が<br>
+すれ違いやすい星の流れ。</p>
+
+    <p>久木野様は守る力が強い時期で<br>
+彼は内側が疲れている時期。</p>
+
+    <p>久木野様が支える側に<br>
+回りすぎてきたんです。</p>
+
+    <h3>【彼の目に映る「あなた」、これからの変化】</h3>
+
+    <p>今の彼の目に映る久木野様は<br>
+「いつもそこにいてくれる人」です。</p>
+
+    <p>それは、とても大きな安心。</p>
+
+    <p>でも、その安心に甘えて<br>
+久木野様の痛みが<br>
+見えにくくなっている。</p>
+
+    <p>彼の目に<br>
+薄い霧がかかっているような状態なんです。</p>
+
+    <p>けれど、久木野様が<br>
+水と木のオーラを整え<br>
+自分の方へ枝を伸ばし始めると<br>
+彼の目に映る姿が変わります。</p>
+
+    <p>待っているだけの人ではなく<br>
+自分の時間を生きている人。</p>
+
+    <p>「嫌なものは嫌」と<br>
+落ち着いて言える人。</p>
+
+    <p>そこへ、彼の「けじめ」の流れが<br>
+重なってきます。</p>
+
+    <p>あなたが整うと<br>
+二人の間の空気が<br>
+変わっていくんです。</p>
+
+    <div id="deitySentinel"></div>
+
+    <h2 id="sec-3">🔮 ここからお伝えしていくこと</h2>
+
+    <p>無料鑑定の最後に<br>
+お伝えするとお約束したことを<br>
+ここから一つずつ視ていきます。</p>
+
+    <h3>【彼が今、本当に感じていること】</h3>
+
+    <p>ほかの女性との関係がありながら<br>
+15年、久木野様と続けてきた彼。</p>
+
+    <p>その魂の奥を視ました。</p>
+
+    <p>彼にとって久木野様は<br>
+「帰ってくる場所」です。</p>
+
+    <p>外で心が散っても<br>
+15年戻ってきたのは<br>
+久木野様の前でだけ<br>
+心を下ろせるからなんです。</p>
+
+    <p>これは偶然やないんです。</p>
+
+    <p>久木野様の魂には<br>
+人を安心させるアンバーのオーラも<br>
+もともと宿っています。</p>
+
+    <p>アンバーのオーラが少ない彼が<br>
+休める場所を見つけたのが<br>
+久木野様のそばでした。</p>
+
+    <p>ただ、今の彼の魂には<br>
+その場所がなくなることを<br>
+想像している気配が視えません。</p>
+
+    <p>大切だと分かっているのに<br>
+言葉にしないまま<br>
+甘えてしまっている。</p>
+
+    <p>彼のオーラから視えてくる本音は<br>
+「失いたくない人」。</p>
+
+    <p>でも、それを伝える言葉を<br>
+まだ持てずにいる。</p>
+
+    <p>だからこそ<br>
+久木野様のオーラを整えることが<br>
+鍵になるんです。</p>
+
+    <h3>【あなたのオーラの調整方法】</h3>
+
+    <p>乱れている木のオーラを整えるには<br>
+まず、根に水を戻すこと。</p>
+
+    <p>枝や葉を<br>
+無理に元気にしようとしなくていい。</p>
+
+    <p>根が潤えば<br>
+木は自然とまっすぐ戻ります。</p>
+
+    <p>そのために大切なのは<br>
+<strong>彼の気持ちより先に</strong><br>
+<strong>自分の気持ちを感じてあげること。</strong></p>
+
+    <p>嫌だったら、嫌だった。<br>
+寂しかったら、寂しかった。</p>
+
+    <p>それを否定せず<br>
+「そう感じたんだね」と<br>
+自分に返してあげる。</p>
+
+    <p>それが<br>
+水のオーラを<br>
+根に戻すということです。</p>
+
+    <p>そしてもう一つ。</p>
+
+    <p>木のオーラを<br>
+彼の方だけでなく<br>
+自分の方へも伸ばすこと。</p>
+
+    <p>彼に合わせて形を変える木から<br>
+自分の場所に根を張る大木に戻る。</p>
+
+    <p>その在り方が<br>
+揺れる気持ちに振り回されず<br>
+自分の心を守れる状態です。</p>
+
+    <p>日常の具体的な整え方は<br>
+この先の章でお伝えしますね。</p>
+
+    <h3>【オーラが整った先に広がる景色】</h3>
+
+    <p>二人の縁は<br>
+「会える日を待つ縁」から<br>
+「大事にされていると感じられる縁」へ<br>
+形を変えていきます。</p>
+
+    <p>その分かれ道が来るのは<br>
+2027年9月です。</p>
+
+    <p>その時、久木野様は<br>
+「この形なら続けたい」と<br>
+自分で選ぶことができる。</p>
+
+    <p>我慢して続けるのでも<br>
+怖くて手放すのでもなく<br>
+自分で選んだ形で<br>
+彼と向き合っている。</p>
+
+    <p>ぞんざいに扱われない形で<br>
+向き合うために<br>
+今するべきことは一つ。</p>
+
+    <p>彼を問い詰めることではなく<br>
+<strong>自分の「ここまで」を</strong><br>
+<strong>言葉にしておくことです。</strong></p>
+
+    <p>私には視えています。</p>
+
+    <p>彼と会う日も、会えない日も<br>
+同じ穏やかさで過ごしている<br>
+久木野様の姿が。</p>
+
+    <p>その景色にたどり着く鍵も<br>
+やはりオーラを整えることです。</p>
+
+    <h3>【霊視で視えた、もう一つの重要な問題】</h3>
+
+    <p>彼の側にある<br>
+ほかの女性を必要としてしまう事情。</p>
+
+    <p>その正体は<br>
+「心の居場所のなさ」です。</p>
+
+    <p>先ほどお伝えしたとおり<br>
+彼のオーラには<br>
+感情を流す水のオーラと<br>
+心を落ち着けるアンバーのオーラが<br>
+少ない。</p>
+
+    <p>お仕事でも暮らしの中でも<br>
+気を張り続けて<br>
+本当の意味で休めていない。</p>
+
+    <p>その空いた穴を<br>
+外からの一時的な刺激で<br>
+埋めようとしてしまうんです。</p>
+
+    <p>彼がほかの女性に目を向けるのは<br>
+愛が移るからやないんです。</p>
+
+    <p>空いた穴を埋めようとする<br>
+彼の癖なんです。</p>
+
+    <p>そしてこれが<br>
+久木野様の縁に<br>
+どう影響しているか。</p>
+
+    <p>彼が外で穴を埋めるたびに<br>
+15年の糸は傷ついてきました。</p>
+
+    <p>そして久木野様が<br>
+その穴を全部埋める役を<br>
+引き受けすぎると<br>
+今度は久木野様がすり減っていく。</p>
+
+    <p>この穴を埋めるのは<br>
+本来、彼自身の仕事です。</p>
+
+    <p>久木野様の役目は<br>
+穴を埋めることではなく<br>
+自分を大切にしている姿で<br>
+そばにいること。</p>
+
+    <p>だからこそ、ここでも<br>
+オーラを整えることが鍵なんです。</p>
+
+    <h2 id="sec-4">🔮 ご質問へのお答え</h2>
+
+    <p>いただいた3つのご質問に<br>
+一つずつお答えします。</p>
+
+    <h3>【今現在、彼にほかに女性がいるのか】</h3>
+
+    <p>結論から言います。</p>
+
+    <p><mark>今の彼の心が</mark><br>
+<mark>ほかの誰かに移っている姿は</mark><br>
+<mark>視えません。</mark></p>
+
+    <p>彼が心を置いている場所は<br>
+今も、久木野様のままです。</p>
+
+    <p>ただ、正直にお伝えすると<br>
+今の彼の心は<br>
+外へ揺れやすい時期にあります。</p>
+
+    <p>今年2026年は<br>
+彼の心がいちばん閉じやすく<br>
+外の光に目が向きやすい年です。</p>
+
+    <p>その揺れが<br>
+まだ完全には収まっていない。</p>
+
+    <p>けれど、揺れることと<br>
+心を移すことは<br>
+まったく別のものです。</p>
+
+    <p>2027年に入ると<br>
+彼の心が「本当に守るもの」の方へ<br>
+向き直りやすい流れが巡ります。</p>
+
+    <h3>【ほかの女性に目を向かせない方法】</h3>
+
+    <p>彼の目を<br>
+縛ることはできません。</p>
+
+    <p>でも、彼が外へ穴を埋めに行く理由を<br>
+小さくすることはできます。</p>
+
+    <p>1つ目は<br>
+問い詰めずに、気持ちを1回だけ<br>
+短い言葉で伝えること。</p>
+
+    <p>銀色のオーラが強い彼は<br>
+責められると心を閉じて<br>
+かえって外に逃げ場を探します。</p>
+
+    <p>でも、短くまっすぐな言葉なら<br>
+ちゃんと届く人なんです。</p>
+
+    <p>たとえば、こんなふうに。</p>
+
+    <p>「責めたいわけじゃない。<br>
+でも、ほかの人の影が見えるのは<br>
+やっぱり嫌。<br>
+それだけは知っておいてほしい」</p>
+
+    <p><strong>伝えるのは1回でいい。</strong><br>
+<strong>返事は、1週間ほど</strong><br>
+<strong>待ってあげてください。</strong></p>
+
+    <p>その間、催促はしなくて大丈夫です。</p>
+
+    <p>もし彼が<br>
+少し距離を置きたいと示したら<br>
+それは彼の意思として<br>
+尊重してあげてください。</p>
+
+    <p>2つ目は<br>
+会っている時間を<br>
+彼が心を下ろせる時間にすること。</p>
+
+    <p>ただし、自分を後回しにして<br>
+尽くすのとは違います。</p>
+
+    <p>久木野様も楽しんでいる時間。<br>
+それが、彼にとっての居場所になる。</p>
+
+    <p>3つ目は<br>
+彼だけを<br>
+生活の真ん中にしないこと。</p>
+
+    <p>自分の予定や楽しみを持ち<br>
+木のオーラを<br>
+自分の方へも伸ばしていく。</p>
+
+    <p>待っているだけの人ではないと<br>
+彼が感じた時<br>
+彼の目は、戻りやすくなります。</p>
+
+    <h3>【2人の今後】</h3>
+
+    <p>2人の縁は、続いていきます。</p>
+
+    <p>2027年3月に<br>
+大切にされる形への入口が開き<br>
+5月には、彼の心が<br>
+久木野様の方へ寄りやすくなる。</p>
+
+    <p>そして9月が分かれ道。</p>
+
+    <p>どんな形で続けていくかを<br>
+久木野様が選ぶ月です。</p>
+
+    <p>2028年には<br>
+選んだ形で<br>
+二人の縁が新しく動き出します。</p>
+
+    <p>どちらかの暮らしを<br>
+壊すような流れではありません。</p>
+
+    <p>お二人の今の暮らしはそのままに<br>
+縁の形が変わっていく。</p>
+
+    <p>それが、視えている2人の今後です。</p>
+
+    <h2 id="sec-5">🔮 気になること</h2>
+
+    <p>これまでお伝えしてきたこと以外にも<br>
+実はもう一つ、視えているものがあります。</p>
+
+    <p>無料鑑定ではお伝えしていなかった<br>
+もう少し先の兆しです。</p>
+
+    <p>久木野様の<br>
+身近な人とのご縁の中に<br>
+小さな引っかかりの兆しが<br>
+視えています。</p>
+
+    <p>昔、言えずにしまった想いや<br>
+少し距離ができたままの<br>
+気持ちのようなもの。</p>
+
+    <p>心のどこかで<br>
+「そういえば」と思い当たることが<br>
+あるかもしれません。</p>
+
+    <p>これは今すぐの問題ではなく<br>
+もっと根っこの深いところにある<br>
+魂の傾向として視えているものです。</p>
+
+    <p>ただこれは、まだ先の話です。<br>
+今すぐ心配することは何もありません。</p>
+
+    <p>今回はここまでお伝えするだけに<br>
+とどめておきますね。</p>
+
+    <p>また別の機会に<br>
+詳しくお伝えできたら嬉しいです。</p>
+
+    <h2 id="sec-6">🔮 運命の転機</h2>
+
+    <h3>【これから1年の流れ・おさらい】</h3>
+
+    <p>力を発揮できる10年の後半にいる<br>
+久木野様と<br>
+けじめの年に入っていく彼。</p>
+
+    <p>その2人の流れの中で<br>
+2027年がどんな一年になるのか<br>
+まず全体からお伝えします。</p>
+
+    <h3>【2027年、一年の流れ】</h3>
+
+    <p>2027年は<br>
+火とアンバーのオーラが巡る年。</p>
+
+    <p>久木野様にとっては<br>
+感性が鋭く冴えて<br>
+本音が言葉になりやすい年です。</p>
+
+    <p>同時に、内側に深めて<br>
+自分の中に答えを蓄えていく。</p>
+
+    <p>「表に出す」と「内に深める」が<br>
+一緒に進んでいく一年になります。</p>
+
+    <p>恋愛のご縁は<br>
+この年に大きく形を変えます。</p>
+
+    <p>星の流れを視ても<br>
+恋の縁が動く光が<br>
+2027年の久木野様に巡っています。</p>
+
+    <p>3月が入口、9月が分かれ道。</p>
+
+    <p>その詳しい流れは<br>
+このあとの4つの月でお伝えします。</p>
+
+    <p>お仕事では<br>
+観察する力と感性が冴えて<br>
+人が気づかないことに<br>
+気づける一年です。</p>
+
+    <p>アイデアも出やすい。</p>
+
+    <p>ただ、本音が鋭く出やすい年なので<br>
+言葉の角だけは<br>
+少し丸めておくと安心です。</p>
+
+    <p>お金の流れは<br>
+安定しています。</p>
+
+    <p>今の久木野様には<br>
+情熱を注いだものが<br>
+豊かさに変わる星が巡っています。</p>
+
+    <p>人の手を借りるほど<br>
+流れが良くなります。</p>
+
+    <p>2027年は<br>
+堅実に守るほど<br>
+手元に残る年です。</p>
+
+    <p>急な出費にだけ<br>
+少し備えておいてください。</p>
+
+    <p>心と体は<br>
+この一年の土台になる場所です。</p>
+
+    <p>星の流れが<br>
+「急がず、ていねいに」と<br>
+告げています。</p>
+
+    <p>疲れを溜めたまま<br>
+走り続けないこと。</p>
+
+    <p>休むことが<br>
+そのまま縁を動かす力になる年です。</p>
+
+    <p>人とのご縁では<br>
+助けてくれる人が巡ります。</p>
+
+    <p>困った時に<br>
+ふっと手を差し伸べてくれる人。</p>
+
+    <p>一人で抱えずに<br>
+頼ってみてください。</p>
+
+    <p>気をつけたいのは<br>
+1月と4月と6月。</p>
+
+    <p>1月は銀色のオーラが強まって<br>
+自分を責めやすい月。</p>
+
+    <p>4月は心が揺れやすく<br>
+6月は火のオーラが強く<br>
+疲れが出やすい月です。</p>
+
+    <p>この3つの月は<br>
+<strong>大事な決めごとを急がず</strong><br>
+<strong>自分をいたわることを</strong><br>
+<strong>優先してください。</strong></p>
+
+    <p>ここから、2027年の中で<br>
+特に重要な4つの月を<br>
+順にお伝えします。</p>
+
+    <h3>【これから1年で重要な4つの月】</h3>
+
+    <div id="flow1Sentinel"></div>
+    <div class="key-month">
+    <h3>★2027年3月（最も重要な月）</h3>
+
+    <p>なぜこの月が重要か。</p>
+
+    <p>この月、久木野様には<br>
+水と木のオーラが<br>
+一緒に巡ってきます。</p>
+
+    <p>足りなかった水のオーラと<br>
+久木野様の核である木のオーラ。</p>
+
+    <p>その2つが同時に巡り<br>
+さらに、星の流れの上でも<br>
+ご縁を引き寄せる力が働く。</p>
+
+    <p>彼の側にも<br>
+長く続いてきた縁へ<br>
+心が向きやすい流れが巡ります。</p>
+
+    <p><mark>二人の運命が</mark><br>
+<mark>これから1年で最も近づく月。</mark></p>
+
+    <p>それが、2027年3月です。</p>
+
+    <p>どんなことが起こるか。</p>
+
+    <p>根に水が戻った木が<br>
+まっすぐに伸びるように<br>
+言えなかった気持ちが<br>
+自然と言葉になる月です。</p>
+
+    <p>「嫌なものは嫌」<br>
+「でも、好き」</p>
+
+    <p>その両方を<br>
+責めずに、落ち着いて<br>
+伝えられる空気が生まれます。</p>
+
+    <p>彼の方も<br>
+言葉にしなかった本音が<br>
+出やすくなる。</p>
+
+    <p>二人の間に<br>
+大切にされる形への<br>
+入口が開く月です。</p>
+
+    <p>心構え。</p>
+
+    <p><strong>伝えたいことは</strong><br>
+<strong>1つの言葉に絞って</strong><br>
+<strong>迎えてください。</strong></p>
+
+    <p>全部を一度に<br>
+わかってもらおうとしなくていい。</p>
+
+    <p>この月は「始まり」です。</p>
+
+    <p>答えを急がず<br>
+入口に立てたことを<br>
+大切にする心持ちで。</p>
+
+    </div>
+
+    <div id="flow2Sentinel"></div>
+    <h3>2027年5月</h3>
+
+    <p>なぜこの月が重要か。</p>
+
+    <p>この月は<br>
+彼の銀色のオーラが<br>
+木のオーラに<br>
+引き寄せられやすい流れです。</p>
+
+    <p>木のオーラが巡る月で<br>
+彼の心が<br>
+久木野様の方へ寄ってきやすい。</p>
+
+    <p>どんなことが起こるか。</p>
+
+    <p>3月に開いた入口が<br>
+少しずつ形になり始めます。</p>
+
+    <p>会う時間が<br>
+前よりも穏やかに<br>
+感じられる月です。</p>
+
+    <p>心構え。</p>
+
+    <p>追いかけずに<br>
+受け取る側でいてください。</p>
+
+    <p>嬉しかったことは<br>
+「嬉しい」と言葉にする。<br>
+それだけで十分です。</p>
+
+    <div id="flow3Sentinel"></div>
+    <h3>2027年7月</h3>
+
+    <p>なぜこの月が重要か。</p>
+
+    <p>この月は<br>
+彼のけじめの流れが<br>
+一年でいちばん強まる月です。</p>
+
+    <p>責任や<br>
+自分が守るべきものに<br>
+彼の意識が向きます。</p>
+
+    <p>どんなことが起こるか。</p>
+
+    <p>外へ向いていた彼の動きが<br>
+静まっていく月。</p>
+
+    <p>ただ、そのぶん<br>
+連絡が少なくなったり<br>
+口数が減ったりしやすい。</p>
+
+    <p>心構え。</p>
+
+    <p>彼が静かになっても<br>
+それを離れていく合図だと<br>
+受け取らなくて大丈夫です。</p>
+
+    <p>この静けさは<br>
+彼が自分の足元を<br>
+見つめ直している時間に視えます。</p>
+
+    <p>久木野様は<br>
+自分の時間を楽しむ心持ちで。</p>
+
+    <div id="flow4Sentinel"></div>
+    <h3>2027年9月</h3>
+
+    <p>なぜこの月が重要か。</p>
+
+    <p>この月、久木野様の木のオーラに<br>
+地に足のついたアンバーのオーラが<br>
+結びつく流れが巡ります。</p>
+
+    <p>揺れていた心が<br>
+一つに定まる月です。</p>
+
+    <p>どんなことが起こるか。</p>
+
+    <p>ここが、二人の縁の分かれ道。</p>
+
+    <p>「この形なら続けたい」<br>
+その形が<br>
+久木野様の中ではっきりします。</p>
+
+    <p>心構え。</p>
+
+    <p>自分の気持ちに正直に<br>
+選ぶ心持ちで。</p>
+
+    <p>選んだ形を<br>
+大切にしていけば大丈夫です。</p>
+
+    <div id="flow5Sentinel"></div>
+    <h3>【その先の未来】</h3>
+
+    <p>2028年は<br>
+ゼロから始められる時期です。</p>
+
+    <p>9月に選んだ形で<br>
+二人の縁が新しく動き出します。</p>
+
+    <p>大切にされている<br>
+という実感の中で<br>
+彼と向き合う久木野様の姿が<br>
+視えています。</p>
+
+    <h3>【大切なこと】</h3>
+
+    <p><mark>2027年3月が</mark><br>
+<mark>最大のチャンスです。</mark></p>
+
+    <p>この月を<br>
+どんなオーラで迎えるかが<br>
+これからの流れを決めます。</p>
+
+    <div id="flowEndSentinel"></div>
+    <h2 id="sec-7">🔮 今からできること</h2>
+
+    <h3>【運命は、待っているだけでは変わらない】</h3>
+
+    <p>ここまで、運命の流れと<br>
+これから訪れる転機をお伝えしました。</p>
+
+    <p>ただ、一つだけ<br>
+知っておいてほしいことがあります。</p>
+
+    <p>運命は<br>
+ただ待っているだけでは動かない。</p>
+
+    <p>星の流れがどれだけ整っても<br>
+あなた自身のオーラが<br>
+整っていなければ<br>
+その流れを掴むことはできません。</p>
+
+    <p>だからこそ<br>
+ここからお伝えするのは<br>
+あなた自身が<br>
+オーラを調整するためのアクションです。</p>
+
+    <p>久木野様が今日から<br>
+自分の手で運命を動かしていくための<br>
+最初の一歩を視ていきます。</p>
+
+    <h3>【水と木のオーラを補う日常の整え方】</h3>
+
+    <p class="point">・湯船に浸かりながら、その日の気持ちを心の中で言葉にする</p>
+
+    <p>水のオーラは<br>
+気持ちを流す力でしたね。</p>
+
+    <p>久木野様は<br>
+嫌だったことも<br>
+悲しかったことも<br>
+口にしないまま<br>
+中に溜めてきました。</p>
+
+    <p>お湯に包まれる時間は<br>
+その溜まったものを<br>
+外に流すための時間になります。</p>
+
+    <p>やり方はシンプルです。<br>
+・湯船に10分、肩まで浸かる<br>
+・「今日は〜が嫌だった」「〜が嬉しかった」と、心の中で1つずつ言葉にする</p>
+
+    <p class="point">・自分のためだけの予定を、週に1つ入れる</p>
+
+    <p>これは、木のオーラを<br>
+自分の方へ伸ばすためのものです。</p>
+
+    <p>彼に合わせて<br>
+予定を空けておく毎日では<br>
+木のオーラは<br>
+彼の方へしか伸びていきません。</p>
+
+    <p>自分のために使う時間が<br>
+根を張る場所になります。</p>
+
+    <p>具体的にはこうします。<br>
+・木の多い公園や並木道を歩く、植物を1つ育てるなど、緑に触れる予定を選ぶ<br>
+・その予定は、彼からの連絡があっても動かさない</p>
+
+    <h3>【気をつけてほしいこと】</h3>
+
+    <p class="point">・彼のスマホや持ち物を確かめること、問い詰めること</p>
+
+    <p>これには理由があります。</p>
+
+    <p>先ほどお伝えしたとおり<br>
+彼は責められると心を閉じて<br>
+外に逃げ場を探してしまう。</p>
+
+    <p>確かめるたびに<br>
+久木野様の根も<br>
+さらに乾いていきます。</p>
+
+    <p>意識したいのはこの2つです。<br>
+・不安になったら、確かめる前に深呼吸を3回して、自分の気持ちを言葉にする<br>
+<strong>・伝えるなら「私は嫌」と、自分を主語にした言葉にする</strong></p>
+
+    <h3>【正直にお伝えしたいこと】</h3>
+
+    <p>ここまでお伝えした調整法で<br>
+少しずつオーラは整い始めます。</p>
+
+    <p>ただ、正直に言うと<br>
+水のオーラが少ない場合<br>
+日常の調整だけでは<br>
+補いきれない部分があります。</p>
+
+    <p>湯船に浸かる、緑に触れる。<br>
+これらは「維持する力」には<br>
+なりますが<br>
+ゼロから補う力としては<br>
+どうしても限界がある。</p>
+
+    <p>もし本気でオーラを整えたいなら<br>
+もう一つ<br>
+お伝えしたい方法があります。</p>
+
+    <h2 id="sec-8">🔑 心を守るサポート</h2>
+
+    <div id="stone1Sentinel"></div>
+
+    <p>ここまでお伝えしてきた通り<br>
+久木野様のオーラには<br>
+水のオーラが少なく<br>
+木のオーラの根が乾いている状態です。</p>
+
+    <p>これが今の揺れの<br>
+根っこにある原因であり<br>
+2027年3月のチャンスを掴むために<br>
+最も整えるべき部分です。</p>
+
+    <p>水と木のオーラが整うと</p>
+    <ul class="benefit-list">
+        <li>彼のスマホが鳴っても、心がざわつかずにいられる</li>
+        <li>「嫌なものは嫌」を、責めずに静かに言える</li>
+        <li>会えない夜を、自分のための時間として楽しめる</li>
+        <li>彼といる時間に「大切にされている」と感じられる</li>
+        <li>続けるか、終わらせるかで揺れずに、自分で形を選べる</li>
+    </ul>
+
+    <p>日常の調整法に加えて<br>
+本格的にオーラを補うために<br>
+パワーストーンを<br>
+お守りとして取り入れる方法があります。</p>
+
+    <p>久木野様のオーラに合わせて<br>
+3つのプランをご用意しました。</p>
+
+    <div id="stone2Sentinel"></div>
+    <div class="plan-card recommended">
+        <div class="plan-badge">いちばん選ばれています</div>
+        <h3 class="plan-title">運命を動かすプラン</h3>
+        <p class="plan-target">2027年3月を、本気で掴みたい方へ</p>
+        <ul class="stone-list">
+        <li><span class="stone-dot larimar"></span><span class="stone-name">ラリマー</span><span class="stone-desc">水のオーラを補い<br>気持ちを言葉に変える</span></li>
+        <li><span class="stone-dot peridot"></span><span class="stone-name">ペリドット</span><span class="stone-desc">木のオーラを補い<br>自分の方へ枝を伸ばせる</span></li>
+        <li><span class="stone-dot carnelian"></span><span class="stone-name">カーネリアン</span><span class="stone-desc">銀色のオーラを鎮め<br>我慢をほどく</span></li>
+        <li><span class="stone-dot labradorite"></span><span class="stone-name">ラブラドライト</span><span class="stone-desc">ほかの女性の影に揺れる心を<br>守ってくれる</span></li>
+    </ul>
+        <p class="plan-label">期待できる変化</p>
+        <ul class="change-list">
+        <li>彼の周りの影を想像して眠れない夜が、穏やかな夜に変わる</li>
+        <li>会っている時間に「私はこうしたい」が、自然と言えるようになる</li>
+        <li>2027年3月の転機を最高の状態で迎えられる</li>
+    </ul>
+    </div>
+
+    <div class="plan-card">
+        <h3 class="plan-title">流れを整えるプラン</h3>
+        <p class="plan-target">まずは揺れる心を落ち着けたい方へ</p>
+        <ul class="stone-list">
+        <li><span class="stone-dot larimar"></span><span class="stone-name">ラリマー</span><span class="stone-desc">水のオーラを補い<br>気持ちを流しやすくする</span></li>
+        <li><span class="stone-dot peridot"></span><span class="stone-name">ペリドット</span><span class="stone-desc">木のオーラを補い<br>根を張り直す力をくれる</span></li>
+        <li><span class="stone-dot labradorite"></span><span class="stone-name">ラブラドライト</span><span class="stone-desc">不安を鎮め<br>ざわつく心を守る</span></li>
+    </ul>
+        <p class="plan-label">期待できる変化</p>
+        <ul class="change-list">
+        <li>彼からの返信が遅くても、悪い想像が止まる</li>
+        <li>彼のひと言に振り回されて、一日が沈むことが減る</li>
+        <li>好きな気持ちと嫌な気持ちを、どちらも大切に持てる</li>
+    </ul>
+    </div>
+
+    <div class="plan-card">
+        <h3 class="plan-title">日々のお守りプラン</h3>
+        <p class="plan-target">一人で抱え込む苦しさを和らげたい方へ</p>
+        <ul class="stone-list">
+        <li><span class="stone-dot larimar"></span><span class="stone-name">ラリマー</span><span class="stone-desc">水のオーラを補い<br>溜めた想いを外へ流す</span></li>
+        <li><span class="stone-dot peridot"></span><span class="stone-name">ペリドット</span><span class="stone-desc">木のオーラを補い<br>自分の時間を楽しめる</span></li>
+    </ul>
+        <p class="plan-label">期待できる変化</p>
+        <ul class="change-list">
+        <li>会えない夜に、彼のことばかり考えずにいられる</li>
+        <li>嫌なことがあった日に、自分を責めずに眠れる</li>
+    </ul>
+    </div>
+
+    <p>実は、【運命を動かすプラン】を<br>
+選ばれる方が最も多く<br>
+全体の約70%を占めています。</p>
+
+    <p>「2027年3月の転機を<br>
+本気で掴みたいから<br>
+中途半端にしたくない」<br>
+というお声が多いです。</p>
+
+    <p>3月に向けて今から整え始めることで<br>
+石のエネルギーが<br>
+ちょうど馴染んだ状態で<br>
+最重要月を迎えられます。</p>
+
+    <div class="cta-box">
+    <p>もし興味がありましたら<br>
+<span class="cta-word">「詳細希望」</span>とだけ<br>
+送っていただければ<br>
+久木野様専用の石の組み合わせを<br>
+お伝えしますね。</p>
+</div>
+
+    <div id="closingSentinel"></div>
+    <h2 id="sec-9">最後に</h2>
+
+    <p>このまま<br>
+揺れる気持ちを抱えて過ごすか。</p>
+
+    <p>それとも<br>
+自分で選んだ形で<br>
+彼と向き合っていくか。</p>
+
+    <p>どちらを選ぶかは<br>
+久木野様が決めていいんです。</p>
+
+    <p><mark>15年、一人の人を想い続けてきた</mark><br>
+<mark>その想いは本物です。</mark></p>
+
+    <p>傷つきながらも<br>
+手放さなかった強さは<br>
+誰にでもできることやないんです。</p>
+
+    <p>私には視えています。</p>
+
+    <p>2027年の春。</p>
+
+    <p>根に水が戻った木のように<br>
+まっすぐに立って<br>
+「私は、こうしたい」と<br>
+自分の言葉で話している<br>
+久木野様の姿が。</p>
+
+    <p>彼の前でも<br>
+自分の気持ちを大切にしながら<br>
+穏やかに笑っている姿が。</p>
+
+    <p>その未来が視えています。</p>
+
+    <p>これからも<br>
+久木野様の木のオーラが<br>
+まっすぐ伸びていけるよう<br>
+私がそばで見守っています。</p>
+
+    <div class="sign-box">
+<p>心からの愛と光を込めて。<br>
+かな</p>
+</div>
+</div>
+
+<script>
+(function () {
+    var kanaBg = document.getElementById('kanaBg');
+    var elementBg = document.getElementById('elementBg');
+    var deityBg = document.getElementById('deityBg');
+    var doorBg = document.getElementById('doorBg');
+    var seasonSpringBg = document.getElementById('seasonSpringBg');
+    var seasonSummerBg = document.getElementById('seasonSummerBg');
+    var seasonAutumnBg = document.getElementById('seasonAutumnBg');
+    var seasonWinterBg = document.getElementById('seasonWinterBg');
+    var stonePeridotBg = document.getElementById('stonePeridotBg');
+    var stoneCarnelianBg = document.getElementById('stoneCarnelianBg');
+
+    var stages = [
+        { el: document.getElementById('kanaSentinel'), bg: kanaBg },
+        { el: document.getElementById('elementSentinel'), bg: elementBg },
+        { el: document.getElementById('guardianSentinel'), bg: deityBg },
+        { el: document.getElementById('deitySentinel'), bg: doorBg },
+        { el: document.getElementById('flow1Sentinel'), bg: seasonSpringBg },
+        { el: document.getElementById('flow2Sentinel'), bg: seasonSpringBg },
+        { el: document.getElementById('flow3Sentinel'), bg: seasonSummerBg },
+        { el: document.getElementById('flow4Sentinel'), bg: seasonAutumnBg },
+        { el: document.getElementById('flow5Sentinel'), bg: doorBg },
+        { el: document.getElementById('flowEndSentinel'), bg: doorBg },
+        { el: document.getElementById('stone1Sentinel'), bg: stonePeridotBg },
+        { el: document.getElementById('stone2Sentinel'), bg: stoneCarnelianBg },
+        { el: document.getElementById('closingSentinel'), bg: doorBg }
+    ].filter(function (stage) { return !!stage.el; });
+    if (!stages.length) return;
+
+    var layers = [kanaBg, elementBg, deityBg, doorBg, seasonSpringBg, seasonSummerBg, seasonAutumnBg, seasonWinterBg, stonePeridotBg, stoneCarnelianBg];
+    function show(active) {
+        layers.forEach(function (el) {
+            if (el === active) el.classList.add('is-visible');
+            else el.classList.remove('is-visible');
+        });
+    }
+
+    function onScroll() {
+        var trigger = window.innerHeight * 0.65;
+        var active = null;
+        for (var i = 0; i < stages.length; i++) {
+            if (stages[i].el.getBoundingClientRect().top < trigger) {
+                active = stages[i].bg;
+            }
+        }
+        show(active);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+})();
+</script>
+</body>
+</html>
