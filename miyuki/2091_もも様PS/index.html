@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>パワーストーンブレスレット | 深雪</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0d0d1a;
+      color: #ddd9cc;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 2;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* 区切り */
+    .divider {
+      border: none;
+      border-top: 1px solid #222238;
+      margin: 32px 0;
+    }
+
+    /* 本文エリア */
+    .body {
+      padding: 36px 28px 48px;
+      text-align: center;
+    }
+
+    /* 段落 */
+    p {
+      margin-bottom: 0;
+    }
+
+    /* セクションタイトル */
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      color: #c8a86b;
+      letter-spacing: 0.12em;
+      margin: 40px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #2a2a44;
+    }
+
+    /* 石見出し */
+    .stone-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.05rem;
+      color: #e8e4d8;
+      letter-spacing: 0.1em;
+      margin: 36px 0 6px;
+    }
+
+    /* 石の画像 */
+    .stone-img {
+      width: 100%;
+      margin: 16px 0 20px;
+      display: block;
+    }
+
+    /* 石どうしの区切り */
+    .stone-divider {
+      border: none;
+      text-align: center;
+      color: #2a2a44;
+      font-size: 1rem;
+      margin: 32px 0;
+    }
+    .stone-divider::before { content: '— — —'; letter-spacing: 0.3em; }
+
+    /* 価格ボックス */
+    .price-box {
+      border: 1px solid #c8a86b;
+      padding: 28px 24px;
+      margin: 32px 0;
+      text-align: center;
+    }
+    .price-label {
+      font-size: 0.78rem;
+      color: #c8a86b;
+      letter-spacing: 0.2em;
+      margin-bottom: 10px;
+    }
+    .price-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 2rem;
+      color: #e8e4d8;
+      letter-spacing: 0.05em;
+    }
+    .price-tax {
+      font-size: 0.72rem;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    /* インフォリスト */
+    .info-list {
+      margin: 8px 0 0;
+      padding: 0;
+      text-align: left;
+    }
+    .info-list li {
+      list-style: none;
+      padding-left: 1em;
+      position: relative;
+      color: #b8b4a6;
+      font-size: 0.88rem;
+    }
+    .info-list li::before {
+      content: '・';
+      position: absolute;
+      left: 0;
+      color: #c8a86b;
+    }
+
+    /* 特典 */
+    .tokuten {
+      border-left: 2px solid #c8a86b;
+      padding: 14px 18px;
+      margin: 12px 0;
+      background: rgba(200,168,107,0.04);
+      font-size: 0.88rem;
+      color: #b8b4a6;
+      text-align: left;
+    }
+    .tokuten li {
+      list-style: none;
+      padding-left: 1.5em;
+      position: relative;
+    }
+    .tokuten li::before {
+      content: attr(data-num) '.';
+      position: absolute;
+      left: 0;
+      color: #c8a86b;
+    }
+
+    /* 締め */
+    .closing {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid #222238;
+    }
+    .closing-sign {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.1rem;
+      color: #c8a86b;
+      letter-spacing: 0.15em;
+      margin-top: 16px;
+    }
+
+    /* CTAボタン */
+    .cta-button {
+      display: block;
+      text-align: center;
+      background: linear-gradient(135deg, #c8a86b 0%, #d4b878 100%);
+      color: #0d0d1a;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      padding: 20px 24px;
+      margin: 28px 0 12px;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: opacity 0.2s;
+    }
+    .cta-button:hover {
+      opacity: 0.88;
+    }
+    .cta-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #888;
+      margin-bottom: 24px;
+    }
+
+    /* フッター */
+    .footer {
+      padding: 24px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #444;
+      border-top: 1px solid #1a1a30;
+    }
+  </style>
+</head>
+<body>
+  <div class="body">
+    <p>もも様</p>
+    <br>
+    <p>詳細のご希望、ありがとうございます。</p>
+    <br>
+    <p>もも様のために選んだ石について、<br>4つの石のお仕立てもあわせて<br>詳しくお伝えしますね。</p>
+    <hr class="divider">
+    <div class="section-title">💎 もも様専用パワーストーンについて</div>
+    <p>もも様の命の流れを視させていただき、<br>今のもも様に最も必要な石を<br>3つ選びました。</p>
+    <br>
+    <p>もも様は、<br>一度「守る」と決めたものを<br>最後まで手放さない方です。</p>
+    <br>
+    <p>任された仕事も、<br>お子さんとの暮らしも、<br>静かに、けれど消えることのない灯りで<br>ずっと守り続けてきました。</p>
+    <br>
+    <p>でも、<br>仕事帰りに寄ったお店で<br>自分のほしいものを手に取ったのに、<br>値札を見て<br>そっと棚に戻してしまう。</p>
+    <br>
+    <p>やってみたかったことを<br>「また今度」と飲み込んで、<br>自分の分をいちばん最後に回す流れが<br>繰り返されやすくなっています。</p>
+    <br>
+    <p>そして2027年2月から3月のはじめ頃、<br>新しい職場が決まる兆しが<br>濃く視えています。</p>
+    <br>
+    <p>3月は、奥津日子命の力が<br>最も強く届く月です。</p>
+    <br>
+    <p>その流れを最大限に活かすために、<br>もも様のエネルギーと<br>奥津日子命（おくつひこのみこと）が<br>深く共鳴する石を選びました。</p>
+    <hr class="divider">
+    <div class="section-title">🪨 4つの石について</div>
+    <div class="stone-title">カーネリアン</div>
+    <img src="../素材/カーネリアン.png" class="stone-img" alt="カーネリアン">
+    <p>ろうそくのような温かなオレンジを<br>そのまま宿した石です。</p>
+    <br>
+    <p>奥津日子命と最も共鳴が強い石です。</p>
+    <br>
+    <p>暮らしの灯りを絶やさない<br>かまどの火の守りと、<br>もも様のオレンジのオーラが<br>この石の中で重なります。</p>
+    <br>
+    <p>カーネリアンは、奥津日子命の守護を日常の中で<br>ずっとそばに置いておける石です。</p>
+    <br>
+    <p>「私の灯りも、守っていい」と<br>唱える瞬間のもも様の声を、<br>内側から温めてくれます。</p>
+    <div class="stone-divider"></div>
+    <div class="stone-title">シトリン</div>
+    <img src="../素材/シトリン.png" class="stone-img" alt="シトリン">
+    <p>朝の光のような黄色を宿した、<br>豊かさを留める石です。</p>
+    <br>
+    <p>お給料の明細を前にしたとき、<br>お子さんの分、暮らしの分を数える手で<br>自分の分も最初に分ける。</p>
+    <br>
+    <p>そのときの手に<br>落ち着きをくれる石です。</p>
+    <div class="stone-divider"></div>
+    <div class="stone-title">ルチルクォーツ</div>
+    <img src="../素材/ルチルクォーツ.png" class="stone-img" alt="ルチルクォーツ">
+    <p>澄んだ中に<br>細い金の針を抱いた石です。</p>
+    <br>
+    <p>面接で、希望の時間を<br>言葉にするとき。</p>
+    <br>
+    <p>条件を確かめて、<br>自分で決めるとき。</p>
+    <br>
+    <p>その背中を<br>まっすぐに支えてくれます。</p>
+    <div class="stone-divider"></div>
+    <div class="stone-title">ムーンストーン</div>
+    <img src="../素材/ムーンストーン.png" class="stone-img" alt="ムーンストーン">
+    <p>月明かりのような<br>やわらかな白を宿した石です。</p>
+    <br>
+    <p>4つの石のお仕立てで<br>加わる石です。</p>
+    <br>
+    <p>唱えられずに飲み込んでしまった夜、<br>「また言えなかった」と<br>自分を責めそうになるとき、</p>
+    <br>
+    <p>その夜を責めずに包んで、<br>次の朝の合図へ<br>やさしくつないでくれます。</p>
+    <hr class="divider">
+    <div class="section-title">✨ もも様専用ブレスレット</div>
+    <div class="price-box">
+      <div class="price-label">もも様専用ブレスレット</div>
+      <div class="price-num">¥29,800</div>
+      <div class="price-tax">（税込）</div>
+    </div>
+    <p>カーネリアン・シトリン・ルチルクォーツ。<br>この3つの中から<br>もも様に一番合う組み合わせを選び、<br>一つひとつ手作りで仕上げます。</p>
+    <br>
+    <p>この3つの石に<br>ムーンストーンを加えた、<br>4つの石すべてで仕立てる<br>上位のお仕立てもお作りできます。</p>
+    <br>
+    <p>奥津日子命への祈祷と<br>エネルギーチャージを込めて、<br>もも様のもとへお届けします。</p>
+    <br>
+    <p>身につけていくうちに、<br>「自分の分も、大切にしていい」という感覚が<br>少しずつ戻ってきます。</p>
+    <br>
+    <p>頼まれて「大丈夫です」と<br>引き受けそうになる瞬間、<br>自分のための出費に<br>理由を探してしまう瞬間。</p>
+    <br>
+    <p>そういう揺らぎのとき、<br>石が、そのループを<br>静かにほどいてくれます。</p>
+    <br>
+    <p>日常の中で、守護がそばにある。</p>
+    <br>
+    <p>そして2027年2月、<br>新しい職場が決まる入口を、</p>
+    <br>
+    <p>エネルギーを整えて<br>迎えやすくなります。</p>
+    <hr class="divider">
+    <div class="section-title">⏰ タイミングについて</div>
+    <p>もも様の場合、<br>この12月から、<br>新しいご縁へ向かう流れが<br>すでに動き始めています。</p>
+    <br>
+    <p>2027年2月から3月のはじめ頃に<br>新しい職場が決まり、<br>3月には、その灯りが<br>お家の中へ流れ込んでいきます。</p>
+    <br>
+    <p>パワーストーンのエネルギーが<br>しっかりと馴染むまでには、<br>通常2〜3週間ほどかかります。</p>
+    <br>
+    <p>今から始めることで、<br>2027年2月を迎える頃には<br>エネルギーが馴染んだ状態で<br>迎えやすくなります。</p>
+    <hr class="divider">
+    <div class="section-title">📦 お届けについて</div>
+    <ul class="info-list">
+      <li>ご注文から十日以内にお送りします</li>
+      <li>追跡番号付きで安心</li>
+      <li>専用の浄化・エネルギーチャージ済みでお届けします</li>
+    </ul>
+    <hr class="divider">
+    <div class="section-title">🎁 ご購入特典</div>
+    <p>今回ご購入いただいた方には：</p>
+    <br>
+    <div class="tokuten">
+      <ul>
+        <li data-num="1">パワーストーンの取扱い・浄化方法のご案内</li>
+        <li data-num="2">ご購入から3ヶ月間、気になることがあればいつでもご相談いただけます</li>
+      </ul>
+    </div>
+    <hr class="divider">
+    <p>ご希望の方は、下のボタンよりお進みください。</p>
+    <br>
+    <a href="https://lnuwhrs3tncycy5pf0r3.stores.jp/items/6a28ffdd2a10e43b163effbc" class="cta-button" target="_blank" rel="noopener">ブレスレットを希望する</a>
+    <p class="cta-note">※ 別ウィンドウで購入ページが開きます</p>
+
+    <p>お値段のことは、<br>どうぞ無理のない範囲で<br>ご自分のペースで決めてくださいね。</p>
+    <br>
+    <p>ご不明な点があれば、<br>お気軽にお尋ねくださいね。</p>
+
+    <div class="closing">
+    <p>もも様が、<br>「私の灯りも、守っていい」と<br>自分の手元にも灯りを向けたその瞬間から、<br><br>奥津日子命の守護が、<br>もも様の温かな灯りを<br>静かに支え始めます。<br><br>どうか、これからは<br>2027年の秋の夕方、<br>時計を気にせずお子さんの目を見て<br>話を聞く日々を<br>迎えてくださいね。</p>
+      <div class="closing-sign">深雪</div>
+    </div>
+  </div>
+  <div class="footer">© 深雪 MIYUKI</div>
+</body>
+</html>
