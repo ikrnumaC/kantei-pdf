@@ -1,0 +1,2386 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>あみ様専用鑑定書</title>
+    <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+:target { scroll-margin-top: 20px; }
+
+body {
+    font-family: "Noto Serif JP", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", serif;
+    line-height: 2;
+    background: linear-gradient(135deg, #faf8f5 0%, #fff5eb 30%, #f9f3ff 70%, #faf8f5 100%);
+    color: #2d2d2d;
+    padding: 40px 20px;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* ===== 演出：背景クロスフェード（かな→依頼者五行→お相手五行→曼荼羅） ===== */
+.kana-bg {
+    position: fixed; inset: 0; z-index: -5;
+    background-image: url('../images/かな.jpg');
+    background-repeat: no-repeat; background-size: contain; background-position: center 65%;
+    filter: blur(1px) brightness(1.05) saturate(1.05);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.kana-bg.is-visible { opacity: 0.5; }
+
+.element-bg {
+    position: fixed; inset: 0; z-index: -4;
+    background-image: url('../images/強い火.png');
+    background-repeat: no-repeat; background-size: cover; background-position: center;
+    filter: blur(1.5px) brightness(1.05) saturate(1.1);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.element-bg.is-visible { opacity: 0.55; }
+
+.deity-bg {
+    position: fixed; inset: 0; z-index: -3;
+    background-image: url('../images/強い水.png');
+    background-repeat: no-repeat; background-size: cover; background-position: center;
+    filter: blur(1.5px) brightness(1.05) saturate(1.1);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.deity-bg.is-visible { opacity: 0.55; }
+
+.door-bg {
+    position: fixed; inset: 0; z-index: -3;
+    background-image: url('../images/曼荼羅.png');
+    background-repeat: no-repeat; background-size: cover; background-position: center;
+    filter: blur(1.5px) brightness(1.05) saturate(1.1);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.door-bg.is-visible { opacity: 0.45; }
+
+/* ===== 演出：季節背景（運命の転機の月ごと） ===== */
+.season-bg {
+    position: fixed; inset: 0; z-index: -4;
+    background-repeat: no-repeat; background-size: cover; background-position: center;
+    filter: blur(1.5px) brightness(0.85);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.season-bg.is-visible { opacity: 0.4; }
+#seasonSpringBg { background-image: url('../images/春.jpg'); }
+#seasonSummerBg { background-image: url('../images/夏.jpg'); }
+#seasonAutumnBg { background-image: url('../images/秋.jpg'); }
+#seasonWinterBg { background-image: url('../images/冬.jpg'); }
+
+/* ===== 演出：パワーストーン背景（心を守るサポート） ===== */
+.stone-bg {
+    position: fixed; inset: 0; z-index: -4;
+    background-repeat: no-repeat; background-size: cover; background-position: center;
+    filter: blur(1.5px) brightness(0.85);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.stone-bg.is-visible { opacity: 0.4; }
+#stoneLarimarBg { background-image: url('../images/ラリマー.png'); }
+#stoneMoonBg { background-image: url('../images/ムーンストーン.png'); }
+#stoneCitrineBg { background-image: url('../images/シトリン.png'); }
+
+.bg-veil {
+    position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background:
+        radial-gradient(ellipse at 50% 20%, rgba(250, 248, 245, 0.1) 0%, rgba(250, 248, 245, 0.25) 60%, rgba(250, 248, 245, 0.4) 100%),
+        linear-gradient(180deg, rgba(255, 245, 235, 0.12) 0%, rgba(249, 243, 255, 0.28) 100%);
+}
+
+/* ===== 表紙ページ ===== */
+.cover-page {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; position: relative;
+}
+.cover-page::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 400px; height: 400px;
+    background-image: url('../images/曼荼羅.png');
+    background-size: contain; background-position: center; background-repeat: no-repeat;
+    opacity: 0.3; z-index: 0;
+}
+.cover-page > * { position: relative; z-index: 1; }
+.cover-recipient { font-size: 48px; font-weight: 300; color: #c9a05d; margin-bottom: 20px; letter-spacing: 8px; }
+.cover-title { font-size: 56px; font-weight: 700; color: #c9a05d; margin-bottom: 60px; letter-spacing: 4px; }
+.cover-subtitle { font-size: 18px; color: #8b6f9c; letter-spacing: 3px; margin-bottom: 80px; }
+.cover-appraiser { font-size: 20px; color: #6d6d6d; letter-spacing: 2px; }
+
+/* ===== コンテンツページ ===== */
+.container {
+    max-width: 900px; margin: 0 auto;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 60px 50px; border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 215, 0, 0.15);
+}
+
+h1 { text-align: center; font-size: 36px; font-weight: 700; color: #c9a05d; margin-bottom: 15px; letter-spacing: 3px; }
+h1::after { content: ''; display: block; width: 150px; height: 2px; background: #c9a05d; margin: 20px auto 0; }
+.subtitle { text-align: center; color: #8b6f9c; font-size: 16px; margin-bottom: 50px; letter-spacing: 2px; }
+
+h2 {
+    font-size: 32px; font-weight: 700; color: #c9a05d;
+    margin-top: 80px; margin-bottom: 40px; padding-bottom: 15px;
+    border-bottom: 2px solid #e8d5b7; text-align: center;
+}
+h3 { font-size: 24px; font-weight: 600; color: #8b6f9c; margin-top: 40px; margin-bottom: 25px; text-align: center; }
+p { margin-bottom: 50px; text-align: center; }
+hr { border: none; border-top: 1px solid #e8d5b7; margin: 40px 0; }
+
+/* ===== オーラセクション（手動でclassを付けて使う） ===== */
+.aura-section { padding: 40px; margin: 30px 0; border-radius: 10px; background-color: #f9f3ff; border: 2px solid #e8d5b7; }
+
+/* ===== ボックス装飾 ===== */
+.header-info { background: #fff9f0; border: 2px solid #e8d5b7; border-radius: 10px; padding: 30px; margin: 30px 0; }
+.important-box { background: #fffef5; border: 2px solid #d4a574; border-radius: 10px; padding: 30px; margin: 30px 0; }
+.magic-word-box { background: #f9f3ff; border: 2px dashed #c9a0dc; border-radius: 10px; padding: 35px; margin: 30px 0; white-space: pre-line; }
+.sign-box { text-align: center; margin-top: 60px; padding-top: 30px; border-top: 1px solid #e8d5b7; }
+
+.toc { background: #fff9f0; border: 2px solid #e8d5b7; border-radius: 10px; padding: 35px 30px; margin: 40px 0 60px; }
+.toc-title { text-align: center; font-size: 22px; color: #c9a05d; margin-bottom: 25px; letter-spacing: 4px; font-weight: 700; }
+.toc ul { list-style: none; padding: 0; margin: 0; }
+.toc li { margin-bottom: 14px; text-align: center; font-size: 17px; }
+.toc li:last-child { margin-bottom: 0; }
+.toc a { color: #8b6f9c; text-decoration: none; letter-spacing: 1px; transition: color 0.2s; }
+.toc a:hover { color: #c9a05d; }
+
+strong { color: #5a3e1b; font-weight: 700; }
+
+/* ===== 強調・カード・注意枠 ===== */
+mark {
+    background: linear-gradient(transparent 55%, #fff09a 55%);
+    color: inherit;
+    font-weight: 600;
+    padding: 0 2px;
+}
+p.point {
+    background: rgba(255, 249, 240, 0.9);
+    border: 1px solid #e8d5b7;
+    border-radius: 10px;
+    padding: 16px 12px;
+    margin-bottom: 24px;
+    font-weight: 600;
+}
+.key-month {
+    background: rgba(255, 252, 240, 0.92);
+    border: 2px solid #c9a05d;
+    border-radius: 14px;
+    padding: 30px 24px 10px;
+    margin: 30px 0 50px;
+}
+.key-month h3 { color: #c9a05d; margin-top: 0; }
+.caution-box {
+    background: rgba(247, 244, 250, 0.95);
+    border: 1px solid #b9a7c9;
+    border-left: 5px solid #8b6f9c;
+    border-radius: 10px;
+    padding: 26px 18px 6px;
+    margin: 30px 0;
+}
+.caution-box p.point { background: transparent; border: none; padding: 0; }
+
+/* ===== 心を守るサポート（パワーストーン） ===== */
+.benefit-list {
+    list-style: none;
+    padding: 8px 0;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+.benefit-list li {
+    padding: 18px 0;
+    border-bottom: 1px solid #ecdcc0;
+}
+.benefit-list li:last-child { border-bottom: none; }
+.benefit-list li::before {
+    content: '✦';
+    display: block;
+    color: #c9a05d;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+.plan-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #e8d5b7;
+    border-radius: 16px;
+    padding: 30px 20px 24px;
+    margin: 0 0 32px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(139, 111, 156, 0.08);
+}
+.plan-card.recommended {
+    border: 2px solid #c9a05d;
+    background: linear-gradient(180deg, #fffaf0 0%, rgba(255,255,255,0.95) 100%);
+    box-shadow: 0 10px 30px rgba(201, 160, 93, 0.22);
+    margin-top: 20px;
+}
+.plan-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #c9a05d;
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 2px;
+    padding: 3px 16px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+.plan-card .plan-title {
+    margin: 6px 0 8px;
+    color: #8b6f9c;
+    letter-spacing: 2px;
+}
+.plan-card.recommended .plan-title { color: #b0843f; }
+.plan-card p.plan-target {
+    font-size: inherit;
+    color: #8b6f9c;
+    margin-bottom: 20px;
+}
+.stone-list, .change-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.stone-list li {
+    padding: 12px 0;
+    border-top: 1px dashed #ecdcc0;
+}
+.stone-list li:first-child { border-top: none; }
+.stone-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+    box-shadow: inset 0 -2px 3px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.06);
+}
+.stone-dot.aqua { background: radial-gradient(circle at 35% 35%, #e6f7fc, #7ccbe2); }
+.stone-dot.moon { background: radial-gradient(circle at 35% 35%, #ffffff, #d9d2e6); }
+.stone-dot.rutile { background: radial-gradient(circle at 35% 35%, #fff4cf, #d9ab3f); }
+.stone-dot.hematite { background: radial-gradient(circle at 35% 35%, #b8b8c2, #4f4f5a); }
+.stone-dot.smoky { background: radial-gradient(circle at 35% 35%, #d8c6b5, #7d6250); }
+.stone-name {
+    font-weight: 700;
+    color: #5a3e1b;
+    letter-spacing: 1px;
+}
+.stone-desc {
+    display: block;
+    font-size: inherit;
+            line-height: inherit;
+    margin-top: 2px;
+}
+.plan-card p.plan-label {
+    font-size: 13px;
+    color: #c9a05d;
+    letter-spacing: 3px;
+    margin: 20px 0 8px;
+}
+.change-list li {
+    font-size: inherit;
+            line-height: inherit;
+    padding: 6px 0;
+}
+.change-list li::before {
+    content: '✓';
+    color: #c9a05d;
+    font-weight: 700;
+    margin-right: 6px;
+}
+.cta-box {
+    background: #fff9f0;
+    border: 1px solid #e8d5b7;
+    border-radius: 16px;
+    padding: 28px 16px 4px;
+    margin: 20px 0 40px;
+}
+.cta-box p { margin-bottom: 18px; }
+.cta-word {
+            display: block;
+            text-align: center;
+            color: #b0843f;
+            font-weight: 700;
+            font-size: 28px;
+            letter-spacing: 4px;
+            margin: 6px 0 10px;
+        }
+.stone-dot.default { background: radial-gradient(circle at 35% 35%, #fff4cf, #c9a05d); }
+.stone-dot.tigereye { background: radial-gradient(circle at 35% 35%, #f3c873, #7a4a16); }
+.stone-dot.larimar { background: radial-gradient(circle at 35% 35%, #e3f7fb, #5fb8cf); }
+.stone-dot.bluelace { background: radial-gradient(circle at 35% 35%, #f1f7fd, #93bde3); }
+.stone-dot.amazonite { background: radial-gradient(circle at 35% 35%, #dff5ec, #5fb59a); }
+.stone-dot.silverrutile { background: radial-gradient(circle at 35% 35%, #ffffff, #9a9aa6); }
+.stone-dot.rose { background: radial-gradient(circle at 35% 35%, #fff0f3, #e7a1b3); }
+.stone-dot.citrine { background: radial-gradient(circle at 35% 35%, #fff4c2, #e2b021); }
+.stone-dot.amethyst { background: radial-gradient(circle at 35% 35%, #f1e4fb, #9a6cc4); }
+.stone-name + .stone-dot { margin-left: 10px; }
+.stone-pair { display: block; }
+.summary-box { text-align: center; padding: 10px 20px; }
+.summary-list { list-style: none; padding: 0; margin: 0; }
+.summary-list li {
+    padding: 22px 0;
+    border-bottom: 1px solid #ecdcc0;
+}
+.summary-list li:last-child { border-bottom: none; }
+.summary-list li::before {
+    content: '✦';
+    display: block;
+    color: #c9a05d;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+/* ===== スマホレスポンシブ ===== */
+@media screen and (max-width: 768px) {
+    body { padding: 8px 0; line-height: 1.8; }
+    .cover-page { min-height: 100vh; padding: 20px; }
+    .cover-page::before { width: 200px; height: 200px; }
+    .cover-recipient { font-size: 32px; letter-spacing: 4px; margin-bottom: 15px; }
+    .cover-title { font-size: 36px; letter-spacing: 2px; margin-bottom: 40px; }
+    .cover-subtitle { font-size: 14px; letter-spacing: 2px; margin-bottom: 60px; }
+    .cover-appraiser { font-size: 16px; }
+    .container { padding: 24px 14px; border-radius: 10px; max-width: 100%; }
+    h1 { font-size: 24px; letter-spacing: 2px; }
+    h2 { font-size: 22px; margin-top: 50px; margin-bottom: 30px; }
+    h3 { font-size: 18px; margin-top: 30px; margin-bottom: 20px; }
+    p { font-size: 16px; margin-bottom: 28px; }
+    .subtitle { font-size: 14px; margin-bottom: 30px; }
+    .aura-section { padding: 20px 14px; margin: 16px 0; }
+    .header-info, .important-box, .magic-word-box { padding: 20px 14px; margin: 16px 0; }
+    p.point { margin-bottom: 18px; }
+    .key-month { padding: 24px 14px 4px; }
+    .caution-box { padding: 22px 14px 2px; }
+    .cta-word { font-size: 24px; }
+}
+
+    </style>
+</head>
+<body>
+
+<div class="kana-bg" id="kanaBg"></div>
+<div class="element-bg" id="elementBg"></div>
+<div class="deity-bg" id="deityBg"></div>
+<div class="door-bg" id="doorBg"></div>
+<div class="season-bg" id="seasonSpringBg"></div>
+<div class="season-bg" id="seasonSummerBg"></div>
+<div class="season-bg" id="seasonAutumnBg"></div>
+<div class="season-bg" id="seasonWinterBg"></div>
+<div class="stone-bg" id="stoneLarimarBg"></div>
+<div class="stone-bg" id="stoneMoonBg"></div>
+<div class="stone-bg" id="stoneCitrineBg"></div>
+<div class="bg-veil"></div>
+
+<div class="cover-page">
+    <div class="cover-recipient">あみ様</div>
+    <div class="cover-title">専用鑑定書</div>
+    <div class="cover-subtitle">Premium Spiritual Reading</div>
+    <div class="cover-appraiser">鑑定師：かな</div>
+</div>
+
+<div class="container">
+    <h1>あみ様の本鑑定書</h1>
+    <p class="subtitle">Premium Spiritual Reading</p>
+
+    <div class="toc">
+        <div class="toc-title">— 目次 —</div>
+        <ul>
+            <li><a href="#sec-1">🔮 前回の鑑定から、今日まで</a></li>
+            <li><a href="#sec-2">🔮 あなたについて</a></li>
+            <li><a href="#sec-3">🔮 お相手について</a></li>
+            <li><a href="#sec-4">🔮 いただいたご質問について</a></li>
+            <li><a href="#sec-5">🔮 お子さんたちのこと</a></li>
+            <li><a href="#sec-6">🔮 ここからお伝えしていくこと</a></li>
+            <li><a href="#sec-7">🔮 気になること</a></li>
+            <li><a href="#sec-8">🔮 運命の転機</a></li>
+            <li><a href="#sec-9">🔮 今からできること</a></li>
+            <li><a href="#sec-10">🔑 心を守るサポート</a></li>
+            <li><a href="#sec-11">最後に</a></li>
+        </ul>
+    </div>
+
+    <div id="kanaSentinel"></div>
+
+    <p>あみ様</p>
+
+    <p>前回に続いて<br>
+また本鑑定にお進みいただき<br>
+心より感謝申し上げます。</p>
+
+    <h3>【今回の鑑定のまとめ】</h3>
+
+    <div class="header-info summary-box">
+    <ul class="summary-list">
+        <li>旦那様が向き合えないのは<br>あみ様を嫌いになったからやありません。<br>浮気が知られた「恥」と<br>自分の中の空っぽを見られる「怖れ」に<br>今の旦那様が耐えられないからです</li>
+        <li>前回お伝えした流れは<br>この半年でそのとおりに進んできました。<br>縁の糸は、元に戻る方向ではなく<br>お互いが自然な場所へ戻る方向に動いています</li>
+        <li>今の職場は、辞めなくて大丈夫です。<br>2027年2月に<br>立場や働き方の話が形になりやすい月が来ます</li>
+        <li>あみ様が迷わず道を選べるのは<br>2027年9月。<br>その前の8月に<br>旦那様の側で心の扉がわずかに動く兆しが視えています</li>
+        <li>2027年は「自分の足で立つ形が定まる年」。<br>整えるべきは、前回と同じ水のオーラです</li>
+    </ul>
+    </div>
+
+    <p>「そこまでして<br>
+向き合えないんだ」</p>
+
+    <p>「私は何で<br>
+言ったらいけないの」</p>
+
+    <p>「この職場で、このまま<br>
+働いていけるんだろうか」</p>
+
+    <p>お申し込みの文章を<br>
+一行ずつ読ませていただいて<br>
+あみ様の胸の中にある<br>
+この問いが、まっすぐ届きました。</p>
+
+    <p>10月から<br>
+部屋から出てこない旦那様に<br>
+手紙を書いた。</p>
+
+    <p>「今思ってること」<br>
+「聞きたいこと」<br>
+「話す時間がほしい」</p>
+
+    <p>飲み込み続けてきた言葉を<br>
+初めて、ちゃんと形にして<br>
+差し出した。</p>
+
+    <p>それに返ってきたのが<br>
+「放っておいてくれ」。</p>
+
+    <p>どれだけ悔しくて<br>
+どれだけ虚しかったか。</p>
+
+    <p>それでもあみ様は<br>
+泣き崩れたままで終わらずに<br>
+「私は私なりに放ってます」と<br>
+自分の足で<br>
+新しい職場へ踏み出した。</p>
+
+    <p>手紙まで書いて<br>
+やれることをやりきった。</p>
+
+    <p>そして、ご自分と<br>
+お子さんたちを守ると決めた。</p>
+
+    <p>その日から<br>
+あみ様の灯のオーラが<br>
+しっかりと強さを<br>
+増しているのが視えています。</p>
+
+    <p>まず、あみ様が一番知りたいこと。</p>
+
+    <p>結論から言います。</p>
+
+    <p><mark>旦那様が向き合えないのは</mark><br>
+<mark>あみ様を嫌いになったから</mark><br>
+<mark>やありません。</mark></p>
+
+    <p>今の旦那様は<br>
+「人からどう見えるか」を<br>
+何より重く感じる時期の<br>
+真ん中にいます。</p>
+
+    <p>なのに、その魂の中は<br>
+すべてがいったんリセットされた<br>
+空っぽの状態。</p>
+
+    <p>浮気が知られたことは<br>
+旦那様にとって<br>
+自分の中の空洞を<br>
+人に見られたのと<br>
+同じなんです。</p>
+
+    <p>あみ様と話すことは<br>
+その恥と怖れに<br>
+正面から向き合うこと。</p>
+
+    <p>今の旦那様には<br>
+それに耐える力が<br>
+残っていない。</p>
+
+    <p>だから、閉じこもる。</p>
+
+    <p>あみ様の言い方が<br>
+悪かったからでも<br>
+手紙が足りなかったからでも<br>
+ありません。</p>
+
+    <p>そしてもう1つ。</p>
+
+    <p>あみ様が<br>
+この先の道を<br>
+迷わず選べるようになるのは<br>
+2027年の9月です。</p>
+
+    <p>その前の2月に<br>
+お仕事の足場の形が<br>
+先に定まります。</p>
+
+    <p>順番が、ちゃんと<br>
+そろっているんです。</p>
+
+    <p>まず、自分の足場。</p>
+
+    <p>それから、夫婦のこれから。</p>
+
+    <p>なぜそう視えるのか。</p>
+
+    <p>そして、7月の鑑定から<br>
+今日までに何が起きていたのか。</p>
+
+    <p>ここから一つずつ<br>
+お伝えしていきますね。</p>
+
+    <h2 id="sec-1">🔮 前回の鑑定から、今日まで</h2>
+
+    <p>7月の本鑑定で<br>
+私はあみ様に<br>
+こうお伝えしました。</p>
+
+    <p>「お二人の縁の糸は、動きます。<br>
+ただし修復する方向ではなく<br>
+お互いの魂が<br>
+自然な場所に戻る方向に」</p>
+
+    <p>そして<br>
+「自分の火を守りながら<br>
+地に足のつく土台を作りなさい」<br>
+という声が<br>
+あみ様のオーラから聞こえた、と。</p>
+
+    <p>あれから半年。</p>
+
+    <p>もう一度、あみ様と旦那様を<br>
+視させていただきました。</p>
+
+    <h3>【縁の糸は、確かに動いた】</h3>
+
+    <p>縁の糸は<br>
+あのとき視えた方向に<br>
+そのまま動いていました。</p>
+
+    <p>くっつく方向でも<br>
+ぷつんと切れる方向でもなく<br>
+それぞれの場所へ<br>
+離れていく動き。</p>
+
+    <p>旦那様は部屋へ。</p>
+
+    <p>あみ様は、外の世界へ。</p>
+
+    <p>今あみ様が<br>
+「放ってます」と言える距離は<br>
+前回お伝えした<br>
+「もう関係ない、私は私の道を歩む」<br>
+という静かな眼差しそのものです。</p>
+
+    <p>冷たくなったわけやない。</p>
+
+    <p>自分の灯を守るための<br>
+ちょうどいい距離を<br>
+あみ様の魂が自分で選んだんです。</p>
+
+    <h3>【10月に起きていたこと】</h3>
+
+    <p>前回、10月について<br>
+こうお伝えしていました。</p>
+
+    <p>あみ様には<br>
+就活で本命に近い動きが起きる。</p>
+
+    <p>旦那様の側では<br>
+隠してきたものの綻びが<br>
+表に出やすい、と。</p>
+
+    <p>あみ様は<br>
+新しい職場で働き始めました。</p>
+
+    <p>職場の環境も良く<br>
+正社員になる道まである。</p>
+
+    <p>前回お伝えした<br>
+「この方にうちで働いてほしい」と<br>
+感じてもらえる場面は<br>
+ちゃんと訪れていたんです。</p>
+
+    <p>そして旦那様の側では<br>
+10月から部屋にこもり<br>
+友人の奥様を通して<br>
+「なぜ話したくないのか」が<br>
+あみ様の耳に届いた。</p>
+
+    <p>旦那様が胸の奥に隠してきた<br>
+恥の気持ちが<br>
+人の口を通して<br>
+表に出てきたんです。</p>
+
+    <p>これも偶然やないんです。</p>
+
+    <p>あのとき視えた10月の流れが<br>
+そのまま形になっていました。</p>
+
+    <h3>【11月から、今月まで】</h3>
+
+    <p>11月は<br>
+言葉が出せるようになる月<br>
+とお伝えしました。</p>
+
+    <p>この秋、あみ様は手紙を書きました。</p>
+
+    <p>返事は望んだものでは<br>
+なかったかもしれない。</p>
+
+    <p>でも、何年も胸の奥で<br>
+氷のように固まっていた言葉を<br>
+初めて外へ流せた。</p>
+
+    <p>それはあみ様の魂にとって<br>
+とても大きな一歩でした。</p>
+
+    <p>そして12月は<br>
+静かに向き合う月。</p>
+
+    <p>今あみ様は<br>
+色々考えてしまって<br>
+お仕事を休んでいる。</p>
+
+    <p>この12月は<br>
+あみ様の魂のエネルギーが<br>
+いったんゼロに戻る<br>
+リセット期の月なんです。</p>
+
+    <p>止まったのは<br>
+あみ様が崩れたからやない。</p>
+
+    <p>次の形に入る前の<br>
+大切な空白です。</p>
+
+    <h3>【7月から変わったこと】</h3>
+
+    <p>7月のあみ様の灯は<br>
+長い我慢で細くなり<br>
+今にも消えそうに揺れていました。</p>
+
+    <p>今、視えている灯は違います。</p>
+
+    <p>自分のお金を<br>
+自分の手で稼ぎ始めたこと。</p>
+
+    <p>お子さんたちを守ると<br>
+決めたこと。</p>
+
+    <p>その2つが芯になって<br>
+炎の背が、しっかり伸びている。</p>
+
+    <p>ただ、その灯のそばに<br>
+まだ戻っていないものがあります。</p>
+
+    <p>それが、前回もお伝えした<br>
+水のオーラです。</p>
+
+    <div id="elementSentinel"></div>
+
+    <h2 id="sec-2">🔮 あなたについて</h2>
+
+    <h3>【足りないオーラと、整った時の変化】</h3>
+
+    <div class="aura-section aura-fire">
+    <p>あみ様を霊視して<br>
+最初に視えたのは<br>
+7月と同じ<br>
+静かに揺れる小さな灯のオーラ。</p>
+
+    <p>蝋燭のように<br>
+控えめで温かい光。</p>
+
+    <p>芯には、しっかりとした熱。</p>
+
+    <p>ただ、今のあみ様の灯は<br>
+7月よりも強く燃えています。</p>
+    </div>
+
+    <p>そこへ2026年と2027年は<br>
+同じ火のオーラが<br>
+強く巡ってくる年。</p>
+
+    <p>灯が勢いを取り戻して<br>
+お仕事という形で<br>
+外へ出ていけたのは<br>
+この火のオーラの後押しです。</p>
+
+    <p>けれど<br>
+水のオーラが少ないまま<br>
+火だけが強くなると<br>
+炎は自分の内側を<br>
+焦がし始めます。</p>
+
+    <p>前回お伝えした<br>
+あの言葉のとおりなんです。</p>
+
+    <p>考えが止まらない。</p>
+
+    <p>夜になると<br>
+同じことがぐるぐる回る。</p>
+
+    <p>朝、体が動かない。</p>
+
+    <p>今、お仕事を休むほど<br>
+心が疲れてしまったのは<br>
+あみ様が弱いからやありません。</p>
+
+    <p>強くなった灯に<br>
+冷ます水が<br>
+追いついていないだけ。</p>
+
+    <p><strong>水のオーラが少ないことが</strong><br>
+<strong>今のしんどさの</strong><br>
+<strong>一番の根っこです。</strong></p>
+
+    <p>逆に言えば<br>
+水のオーラが戻れば<br>
+燃えすぎた灯は<br>
+本来の温かさに戻ります。</p>
+
+    <p>考えが、途中で止まる。</p>
+
+    <p>眠れる夜が戻る。</p>
+
+    <p>職場で引っかかった言葉を<br>
+その日のうちに<br>
+置いて帰れるようになる。</p>
+
+    <p>そして、前回から続けて<br>
+大地のオーラと<br>
+金色のオーラも<br>
+もう少し補いたいところです。</p>
+
+    <p>足元を固める大地と<br>
+「ここまで」と区切る金色。</p>
+
+    <p>この2つが加わると<br>
+迷いが、自分の答えに変わります。</p>
+
+    <h3>【今の10年の流れと、抱えている問題】</h3>
+
+    <p>あみ様は今<br>
+前回お伝えした<br>
+「育て直しの10年」の中にいます。</p>
+
+    <p>自分の手で道を切り開く力が<br>
+守られながら少しずつ育つ時期。</p>
+
+    <p>その中でも2026年は<br>
+自分の力で勝ち取る年。</p>
+
+    <p>だから、動けた。</p>
+
+    <p>就職という形で<br>
+自立への一歩を踏み出せた。</p>
+
+    <p>ただ、育つ時期というのは<br>
+まだ若い芽の時期でもあります。</p>
+
+    <p>一気に伸びたぶん<br>
+疲れも一気に出る。</p>
+
+    <p>今の休みは<br>
+芽が根を張るための<br>
+時間なんです。</p>
+
+    <h3>【星の流れから視る、なぜ"今"なのか】</h3>
+
+    <p>魂をさらに深く<br>
+視させていただきました。</p>
+
+    <p>あみ様の上を流れる星は<br>
+「自分のお金を、自分の手で持つ」<br>
+という流れにあります。</p>
+
+    <p>これまで、人のために<br>
+流れていってしまったお金を<br>
+自分の手元に戻していく時期。</p>
+
+    <p>お仕事を始めたことは<br>
+この流れとぴったり重なっています。</p>
+
+    <p>そして2026年は<br>
+お子さんたちの場所に<br>
+一年の光が当たっている年。</p>
+
+    <p>「この子たちを守る」と<br>
+あみ様が決めたのは<br>
+偶然やないんです。</p>
+
+    <p>さらに2027年。</p>
+
+    <p>一年の光が<br>
+今度は夫婦の場所に移ります。</p>
+
+    <p>しかもその場所には<br>
+決まった形がありません。</p>
+
+    <p>形を決めるのは<br>
+あみ様自身。</p>
+
+    <p>お金の足場ができて<br>
+お子さんたちを守ると決めて<br>
+それから、夫婦のこれから。</p>
+
+    <p>星の流れが<br>
+その順番で<br>
+あみ様を運んでいるんです。</p>
+
+    <h3>【これから、どうなっていくか】</h3>
+
+    <p>2027年は<br>
+あみ様の灯と同じ火のオーラが<br>
+もう一度巡る年。</p>
+
+    <p>自分の軸で立ち<br>
+自分らしさが<br>
+形になっていく時期に入ります。</p>
+
+    <p>このまま水のオーラが<br>
+戻らないままだと<br>
+灯はまた内側を焦がし<br>
+考えすぎて止まる日が<br>
+繰り返されやすくなります。</p>
+
+    <p>けれど水のオーラを整え<br>
+燃えすぎを鎮めながら進めば<br>
+2027年の終わりには<br>
+「どっちに転んでも大丈夫」が<br>
+不安の言葉ではなく<br>
+自信の言葉に変わっている。</p>
+
+    <p>その流れが、視えています。</p>
+
+    <div id="guardianSentinel"></div>
+
+    <h2 id="sec-3">🔮 お相手について</h2>
+
+    <h3>【旦那様のオーラと、足りないもの】</h3>
+
+    <div class="aura-section aura-water">
+    <p>旦那様を<br>
+もう一度霊視させていただきました。</p>
+
+    <p>視えたのは、7月と同じ<br>
+深く静かな水のオーラ。</p>
+
+    <p>大きな川のように<br>
+表には出さず流れる水。</p>
+
+    <p>ただ今、その水は<br>
+流れることをやめて<br>
+部屋の中に<br>
+じっと溜まっています。</p>
+    </div>
+
+    <p>旦那様のオーラには<br>
+前回お伝えしたとおり<br>
+大地のオーラと<br>
+金色のオーラが少ない。</p>
+
+    <p>現実を見て<br>
+地に足をつける力。</p>
+
+    <p>自分を律して<br>
+けじめをつける力。</p>
+
+    <p>その2つが少ないまま<br>
+水だけがあふれている。</p>
+
+    <p>だから問題が起きた時<br>
+話し合いや後始末という<br>
+「現実」から<br>
+目をそらしてしまう。</p>
+
+    <p>そしてもう1つ。</p>
+
+    <p>旦那様の魂には<br>
+自分の領分と面子を<br>
+強く守ろうとする波動があります。</p>
+
+    <p>弱いところを見られると<br>
+頭を下げるより先に<br>
+黙って閉じてしまう。</p>
+
+    <p>頭の中では<br>
+ずっと考えている。</p>
+
+    <p>でも、口には出せない。</p>
+
+    <h3>【今の旦那様の時期と、行動の関係】</h3>
+
+    <p>旦那様は今<br>
+「責任」「体面」「正しさ」を<br>
+何より重く感じる時期の<br>
+真ん中にいます。</p>
+
+    <p>人からきちんとして見えることが<br>
+とても大切になる時期。</p>
+
+    <p>ところが同時に<br>
+旦那様の魂のエネルギーは<br>
+今、いったんゼロに戻る<br>
+リセット期に入っています。</p>
+
+    <p>外側では<br>
+立派であらねばと思いながら<br>
+内側は空っぽ。</p>
+
+    <p>さらに今年と来年は<br>
+旦那様にとって<br>
+足元がすとんと抜けたような<br>
+空白の2年が続きます。</p>
+
+    <p>この状態の人にとって<br>
+「浮気が知られた」ことは<br>
+ただの失敗ではありません。</p>
+
+    <p>自分の空っぽを<br>
+世の中に見られたのと同じ。</p>
+
+    <p>だから今の旦那様は<br>
+受け入れられる時期ではなく<br>
+閉じている時期にいます。</p>
+
+    <h3>【星の流れから視る、旦那様の今】</h3>
+
+    <p>星の流れを視ると<br>
+2026年、旦那様の一年の光は<br>
+旦那様自身の中心に<br>
+当たっています。</p>
+
+    <p>そこにあるのは<br>
+言葉の力と<br>
+人に見せない陰。</p>
+
+    <p>一年じゅう<br>
+自分の内側の部屋に<br>
+こもる流れなんです。</p>
+
+    <p>そして<br>
+旦那様の上を流れる星は<br>
+この10年<br>
+家の中より外の世界へ<br>
+意識が向く流れにあります。</p>
+
+    <p>これは前回も<br>
+お伝えしたとおりです。</p>
+
+    <p>家の中には<br>
+居場所を感じにくい。</p>
+
+    <p>だから部屋という<br>
+小さな場所にこもる。</p>
+
+    <p>2027年も<br>
+旦那様の言葉は<br>
+詰まりやすい流れが続きます。</p>
+
+    <p>ただ一方で<br>
+夫婦の場所に<br>
+ほんの少しだけ<br>
+流れが戻ってくる兆しも<br>
+視えています。</p>
+
+    <h3>【旦那様の目に映る「あみ様」、これからの変化】</h3>
+
+    <p>今の旦那様の目に映るあみ様は<br>
+7月とは違います。</p>
+
+    <p>7月は、霧の向こうにいた。</p>
+
+    <p>今は<br>
+「自分の足で外へ出ていく人」<br>
+として映っています。</p>
+
+    <p>そのことが<br>
+旦那様をさらに<br>
+落ち着かなくさせている。</p>
+
+    <p>前回<br>
+「妻の中にもう自分がいない」と<br>
+感じた時<br>
+旦那様は自分と向き合う<br>
+扉の前に立つ、と<br>
+お伝えしました。</p>
+
+    <p>あみ様の手紙は<br>
+その扉でした。</p>
+
+    <p>今の旦那様は<br>
+まだその扉を開けられない。</p>
+
+    <p>開けるかどうかは<br>
+旦那様の領域です。</p>
+
+    <p>あみ様の努力の<br>
+範疇ではありません。</p>
+
+    <p>あみ様が整うほど<br>
+家の中の空気は<br>
+少しずつ変わっていきます。</p>
+
+    <p>けれどそれは<br>
+旦那様を変えるためやなく<br>
+あみ様が<br>
+自分の灯を守るためなんです。</p>
+
+    <div id="deitySentinel"></div>
+
+    <h2 id="sec-4">🔮 いただいたご質問について</h2>
+
+    <p>ここからは<br>
+今回いただいたご質問に<br>
+一つずつお答えしますね。</p>
+
+    <h3>【手紙に「放っておいてくれ」と返ってきたこと】</h3>
+
+    <p>あの言葉は<br>
+今の旦那様の答えとして<br>
+受け取ってください。</p>
+
+    <p>あみ様の手紙が<br>
+足りなかったからではありません。</p>
+
+    <p>今の旦那様には<br>
+自分の空洞と向き合う言葉が<br>
+まだ1つもないんです。</p>
+
+    <p>だから<br>
+「放っておいてくれ」としか<br>
+言えなかった。</p>
+
+    <p>あみ様は<br>
+「そこまでして向き合えないんだ」<br>
+と思って<br>
+放っておくことを選んだ。</p>
+
+    <p>その選択で、大丈夫です。</p>
+
+    <p><strong>こちらから扉を</strong><br>
+<strong>叩き続けなくていい。</strong></p>
+
+    <p>返事を待って<br>
+自分の毎日を<br>
+止めなくていいんです。</p>
+
+    <h3>【友人の奥様から聞いた話のこと】</h3>
+
+    <p>「私は何で<br>
+言ったらいけないの」</p>
+
+    <p>その気持ち、当然です。</p>
+
+    <p>苦しくて<br>
+親御さんに助けを求めた。</p>
+
+    <p>それは<br>
+間違っていたわけやないんです。</p>
+
+    <p>一人で抱えきれないものを<br>
+信頼できる人に預ける。</p>
+
+    <p>前回、11月は<br>
+誰かに頼っていい月と<br>
+お伝えしましたが<br>
+あみ様は、もっと前から<br>
+ちゃんと頼れていた。</p>
+
+    <p>その頼る力が<br>
+あみ様の灯を<br>
+今日まで消さずに<br>
+守ってくれたんです。</p>
+
+    <p>一方で旦那様にとっては<br>
+あみ様のご家族と<br>
+すぐ近くに住む友人に<br>
+知られたことが<br>
+一番守りたかった面子を<br>
+崩されたように感じた。</p>
+
+    <p>旦那様の魂には<br>
+自分の面子を守ろうとする<br>
+強い波動があります。</p>
+
+    <p>しかも今は<br>
+体面を何より重く感じる時期。</p>
+
+    <p>そこに一番近い人たちの目が<br>
+重なってしまった。</p>
+
+    <p>だから、話したくなくなった。</p>
+
+    <p>ただこれは<br>
+旦那様の側の恥です。</p>
+
+    <p>あみ様が背負うものでは<br>
+ありません。</p>
+
+    <h3>【そこまでして向き合えない理由】</h3>
+
+    <p>もう一段深く<br>
+旦那様の魂を視ました。</p>
+
+    <p>向き合うということは<br>
+旦那様にとって<br>
+自分がしてきたことを<br>
+自分の口で認めることです。</p>
+
+    <p>けれど旦那様には<br>
+けじめをつける力<br>
+つまり金色のオーラが<br>
+もともと少ない。</p>
+
+    <p>そこへ今<br>
+空っぽのリセット期が<br>
+重なっている。</p>
+
+    <p>認めた瞬間<br>
+自分には何も残らない。</p>
+
+    <p>旦那様の魂は<br>
+そう怖がっています。</p>
+
+    <p>だから、こもる。</p>
+
+    <p>だから、何に対しても<br>
+向き合えない。</p>
+
+    <p><mark>あみ様と向き合えないのではなく</mark><br>
+<mark>自分自身と向き合えないんです。</mark></p>
+
+    <h3>【出会い系を見る回数が減ったこと】</h3>
+
+    <p>諦めのサインでは<br>
+ありません。</p>
+
+    <p>旦那様の<br>
+外へ向かう力そのものが<br>
+今、細くなっているんです。</p>
+
+    <p>外の刺激を求める勢いも<br>
+内側を照らす力も<br>
+両方が弱まっている。</p>
+
+    <p>外へ流れていた水が<br>
+いったん止まって<br>
+淀んでいる状態です。</p>
+
+    <p>あみ様のほうへ<br>
+戻ってくる動きでもないし<br>
+あみ様を諦めた<br>
+という動きでもない。</p>
+
+    <p>だから、この変化で<br>
+あみ様の気持ちを<br>
+揺らさなくて大丈夫です。</p>
+
+    <h3>【新しい職場で、このまま働いていけるか】</h3>
+
+    <p><mark>今の職場は</mark><br>
+<mark>辞めなくて大丈夫です。</mark></p>
+
+    <p>あみ様のお仕事の場所には<br>
+豊かさが巡る兆しが<br>
+もともと宿っています。</p>
+
+    <p>人の縁で<br>
+恵まれた場所に入れる。</p>
+
+    <p>今の職場の環境の良さは<br>
+偶然やないんです。</p>
+
+    <p>そして2027年は<br>
+お仕事の場所で<br>
+あみ様が主導権を<br>
+持てるようになる年。</p>
+
+    <p>では<br>
+「正社員にもなれる良い環境<br>
+なんですが<br>
+自分的にモヤモヤ」<br>
+の正体は何か。</p>
+
+    <p>それは<br>
+職場が合わないことでは<br>
+ありません。</p>
+
+    <p>あみ様のお仕事の場所には<br>
+言葉の小さな行き違いが<br>
+起きやすい流れも<br>
+あるんです。</p>
+
+    <p>2027年はそれが<br>
+少し表に出やすい年でもあります。</p>
+
+    <p>職場で引っかかった一言を<br>
+一人で家まで持ち帰り<br>
+夜じゅう考え続けてしまう。</p>
+
+    <p>それが、モヤモヤの正体です。</p>
+
+    <p>今はまだ<br>
+休んでいる途中。</p>
+
+    <p>心と体が戻ってくる<br>
+タイミングは<br>
+必ずやってきます。</p>
+
+    <p>年明けの1月までは<br>
+先ほどお伝えしたとおり<br>
+力を蓄え直す時期。</p>
+
+    <p>休んでいる自分を<br>
+責めなくていい。</p>
+
+    <p>そして2月には<br>
+職場での立場や働き方の話が<br>
+形になりやすい月が来ます。</p>
+
+    <p><strong>それまでに</strong><br>
+<strong>職場で嬉しかったことと</strong><br>
+<strong>引っかかったことを</strong><br>
+<strong>紙に分けて書いておいてください。</strong></p>
+
+    <p>そうすると<br>
+「何が嫌で<br>
+何は大丈夫なのか」が<br>
+自分の目で見えてきます。</p>
+
+    <h2 id="sec-5">🔮 お子さんたちのこと</h2>
+
+    <p>お二人のことも<br>
+しっかり視させていただきました。</p>
+
+    <h3>【息子さんのこと】</h3>
+
+    <p>息子さんに視えたのは<br>
+柔らかく揺れる<br>
+優しい緑のオーラ。</p>
+
+    <p>草花のように<br>
+しなやかで<br>
+人に愛される子です。</p>
+
+    <p>そしてこの緑は<br>
+あみ様の灯を<br>
+下から支えて<br>
+燃やし続ける力を持っている。</p>
+
+    <p>口には出さないけれど<br>
+家の空気をちゃんと読んで<br>
+あみ様の味方で<br>
+いようとしている。</p>
+
+    <p>今の息子さんは<br>
+責任感が強く<br>
+誠実さが育つ10年に<br>
+入ったところです。</p>
+
+    <p>2027年の息子さんは<br>
+穏やかに守られながら<br>
+育つ一年。</p>
+
+    <p>そしてその一年の光は<br>
+ちょうど<br>
+親との場所に当たっています。</p>
+
+    <p>2027年は息子さんの心が<br>
+お父さん、お母さんのほうへ<br>
+向く年なんです。</p>
+
+    <p><strong>だからこそ</strong><br>
+<strong>あみ様が何かを決めた時は</strong><br>
+<strong>息子さんには</strong><br>
+<strong>早めに伝えてください。</strong></p>
+
+    <p>頼りすぎずに<br>
+一人の大人として<br>
+話を聞いてもらう。</p>
+
+    <p>それが息子さんにとっても<br>
+「自分は信頼されている」<br>
+という支えになります。</p>
+
+    <h3>【娘さんのこと】</h3>
+
+    <p>娘さんに視えたのは<br>
+大海のように<br>
+止まらず流れ続ける<br>
+水のオーラ。</p>
+
+    <p>その奥に<br>
+誰にも見せない<br>
+深い世界を持っている子です。</p>
+
+    <p>そして、芯がとても強い。</p>
+
+    <p>娘さんの水は<br>
+あみ様に足りない<br>
+水のオーラそのもの。</p>
+
+    <p>あみ様の灯と<br>
+娘さんの水は<br>
+自然と引き合います。</p>
+
+    <p>一緒にいると<br>
+あみ様の心が<br>
+ふっとほどける瞬間が<br>
+あるはずです。</p>
+
+    <p>ただ、娘さんは今<br>
+親の姿をとても細かく<br>
+見ている10年にいます。</p>
+
+    <p>そして<br>
+考えたことを<br>
+言葉にせずに<br>
+胸の中にしまいやすい。</p>
+
+    <p>あみ様が考えすぎている夜は<br>
+娘さんも<br>
+同じように考えているように<br>
+視えます。</p>
+
+    <p>2027年の娘さんは<br>
+守られながら育つ一年。</p>
+
+    <p>春には大きな節目があり<br>
+一年を通して<br>
+友人の世界が広がっていきます。</p>
+
+    <p>年の終わりには<br>
+自分の力が満ちてくる。</p>
+
+    <p><strong>娘さんには</strong><br>
+<strong>「家のことは大丈夫だよ」と</strong><br>
+<strong>言葉にして</strong><br>
+<strong>伝えてあげてください。</strong></p>
+
+    <p>その一言で<br>
+娘さんは安心して<br>
+自分の世界へ出ていけます。</p>
+
+    <p>あみ様が<br>
+お子さんたちを守ると決めたこと。</p>
+
+    <p>それは、2人にも<br>
+ちゃんと届いています。</p>
+
+    <h2 id="sec-6">🔮 ここからお伝えしていくこと</h2>
+
+    <p>7月の無料鑑定の最後に<br>
+お伝えするとお約束したことを<br>
+ここから一つずつ視ていきますね。</p>
+
+    <h3>【旦那様が今、本当に感じていること】</h3>
+
+    <p>旦那様の魂の奥に<br>
+そっと降りて視させていただきました。</p>
+
+    <p>そこにあったのは<br>
+怒りでも<br>
+無関心でもありません。</p>
+
+    <p>「恥」と「怖れ」です。</p>
+
+    <p>前回お伝えした<br>
+「本当の自分を<br>
+見透かされるのが怖い」<br>
+という怖れ。</p>
+
+    <p>7月までは<br>
+見透かされる相手は<br>
+あみ様1人でした。</p>
+
+    <p>それが今は<br>
+あみ様のご家族<br>
+すぐ近くの友人にまで<br>
+広がってしまった。</p>
+
+    <p>旦那様は今<br>
+世界中から隠れるように<br>
+部屋にこもっています。</p>
+
+    <p>それでも<br>
+あみ様とお子さんたちのことが<br>
+どうでもいいわけではない。</p>
+
+    <p>どうでもよければ<br>
+あそこまで<br>
+閉じこもる必要はないんです。</p>
+
+    <p>では、向き合う気持ちが<br>
+動き出すタイミングは<br>
+いつなのか。</p>
+
+    <p>旦那様の魂の核に<br>
+引き合う力が2つ重なる月が<br>
+2027年の8月に視えています。</p>
+
+    <p>自分の中で<br>
+けじめをつけようとする気持ちが<br>
+わずかに動く兆し。</p>
+
+    <p>ただ、それは<br>
+長い話し合いの形ではなく<br>
+短い言葉や<br>
+小さな形で出てくる兆しです。</p>
+
+    <p>そしてその扉を<br>
+本当に開けるかどうかは<br>
+旦那様の領域。</p>
+
+    <p>だからこそ<br>
+あみ様のオーラを<br>
+整えておくことが鍵になります。</p>
+
+    <p>何が来ても、来なくても<br>
+揺れずに受け取れる自分で<br>
+8月を迎えられるように。</p>
+
+    <h3>【あなたのオーラの調整方法】</h3>
+
+    <p>灯のオーラ自体は<br>
+7月よりずっと強くなっています。</p>
+
+    <p>乱れているのは<br>
+灯そのものより、灯のまわり。</p>
+
+    <p>水のオーラが少ないまま<br>
+火が強くなったことで<br>
+灯が自分を焦がしている。</p>
+
+    <p>7月にお伝えしたのは<br>
+「飲み込むのを、やめる」<br>
+ということでした。</p>
+
+    <p>あみ様はそれを<br>
+手紙という形で<br>
+やり遂げました。</p>
+
+    <p>だから今回は<br>
+その次の段階です。</p>
+
+    <p><strong>「考えを、内側で</strong><br>
+<strong>燃やし続けない」</strong></p>
+
+    <p>答えの出ない問いは<br>
+夜じゅう胸の中で燃やさず<br>
+外へ流して<br>
+火を落ち着かせる。</p>
+
+    <p>魂のレベルでは<br>
+これだけです。</p>
+
+    <p>具体的な日常の整え方は<br>
+後の方で<br>
+細かくお伝えしますね。</p>
+
+    <h3>【オーラが整った先に広がる景色】</h3>
+
+    <p>無料鑑定で<br>
+「旦那様がちゃんと<br>
+向き合ってくれる未来」と<br>
+お伝えしました。</p>
+
+    <p>その未来へ向かう<br>
+タイミングは<br>
+2027年の8月から9月。</p>
+
+    <p>8月に<br>
+旦那様の側で<br>
+扉がわずかに動く兆しがあり<br>
+9月に<br>
+あみ様の中で<br>
+答えが定まります。</p>
+
+    <p>オーラが整ったあみ様には<br>
+こんな景色が視えています。</p>
+
+    <p>朝、目が覚めて<br>
+旦那様の部屋のドアを<br>
+気にする前に<br>
+「今日はこれをしよう」と<br>
+自分の一日を思い浮かべる。</p>
+
+    <p>職場では<br>
+落ち着いた温かさで<br>
+人と話している。</p>
+
+    <p>そして9月。</p>
+
+    <p>旦那様が<br>
+何かを言ってきても<br>
+言ってこなくても<br>
+「私は、こうする」と<br>
+落ち着いて言えるあみ様の姿。</p>
+
+    <p>向き合ってもらうのを<br>
+待つ人から<br>
+自分の人生と<br>
+自分で向き合う人へ。</p>
+
+    <p>その姿が、視えています。</p>
+
+    <p><strong>今取るべき行動は</strong><br>
+<strong>まず2月までに</strong><br>
+<strong>お仕事の足場を</strong><br>
+<strong>固めておくこと。</strong></p>
+
+    <p>その足場が<br>
+9月の答えを支えます。</p>
+
+    <h3>【霊視で視えた、もう一つの重要な問題】</h3>
+
+    <p>無料鑑定で<br>
+「不安になると<br>
+考えすぎてしまう」と<br>
+お伝えしました。</p>
+
+    <p>今、お仕事を休むほど<br>
+頭が休まらないのは<br>
+まさにこれです。</p>
+
+    <p>もう一段深く視ると<br>
+考えすぎの根っこには<br>
+「答えを<br>
+旦那様の中に探し続けている」<br>
+ことがあります。</p>
+
+    <p>なぜ向き合わないのか。</p>
+
+    <p>何を考えているのか。</p>
+
+    <p>どうすれば話してくれるのか。</p>
+
+    <p>その答えは<br>
+旦那様が口を開かない限り<br>
+いくら考えても出てきません。</p>
+
+    <p>出てこない答えを<br>
+探し続けるから<br>
+考えが終わらないんです。</p>
+
+    <p>でも、あみ様がこれからを<br>
+選ぶための答えは<br>
+旦那様の中ではなく<br>
+あみ様の中にあります。</p>
+
+    <p>だからこそ<br>
+オーラを整えることが<br>
+鍵になります。</p>
+
+    <p>考えを外へ流す水と<br>
+「ここまで」と区切る金色。</p>
+
+    <p>その2つが整った時<br>
+考えすぎは<br>
+「考えたうえで、決める」に<br>
+変わっていきます。</p>
+
+    <h2 id="sec-7">🔮 気になること</h2>
+
+    <p>これまでお伝えしてきたこと以外にも<br>
+実はもう1つ<br>
+視えているものがあります。</p>
+
+    <p>無料鑑定では<br>
+お伝えしていなかった<br>
+もう少し先の兆しです。</p>
+
+    <p>あみ様の魂の<br>
+親御さんとのご縁の場所に<br>
+昔からの<br>
+小さな引っかかりが視えます。</p>
+
+    <p>「心配をかけたくない」<br>
+「ちゃんとしている娘でいたい」</p>
+
+    <p>そんな気持ちを<br>
+ずっと奥のほうに<br>
+しまってこられたような。</p>
+
+    <p>これは今すぐの問題ではなく<br>
+もっと根っこの深いところにある<br>
+魂の傾向として<br>
+視えているものです。</p>
+
+    <p>ただこれは<br>
+まだ先の話です。</p>
+
+    <p>今すぐ心配することは<br>
+何もありません。</p>
+
+    <p>今回はここまで<br>
+お伝えするだけに<br>
+とどめておきますね。</p>
+
+    <p>また別の機会に<br>
+詳しくお伝えできたらと思います。</p>
+
+    <h2 id="sec-8">🔮 運命の転機</h2>
+
+    <h3>【2027年という一年】</h3>
+
+    <p>先日のご案内でお約束した<br>
+あみ様の2027年を<br>
+霊視させていただきました。</p>
+
+    <p>2027年は<br>
+あみ様の灯と同じ<br>
+火のオーラが巡る年。</p>
+
+    <p>「自分の足で立つ形が<br>
+定まる年」です。</p>
+
+    <p>夫婦のこと。</p>
+
+    <p>2027年は一年の光が<br>
+夫婦の場所に当たります。</p>
+
+    <p>避けて通れない形で<br>
+これからの話が<br>
+目の前に出てくる年。</p>
+
+    <p>ただ、その形を決めるのは<br>
+旦那様ではなく、あみ様です。</p>
+
+    <p>お仕事のこと。</p>
+
+    <p>お仕事の場所で<br>
+あみ様が主導権を持てる年。</p>
+
+    <p>役割を任されたり<br>
+意見を聞かれたりする場面が<br>
+増えていきます。</p>
+
+    <p>言葉の行き違いには<br>
+少し気をつけたい年です。</p>
+
+    <p>お金のこと。</p>
+
+    <p>「自分のお金を、自分の手で持つ」<br>
+という流れの中で<br>
+2027年は<br>
+お金の整え方が<br>
+形になって表れる年。</p>
+
+    <p>毎月入るお金と<br>
+出ていくお金を<br>
+自分の目で把握できるようになる。</p>
+
+    <p>新しく借りて埋めたり<br>
+大きな買い物で<br>
+気持ちを埋めたりしなくても<br>
+暮らしは回っていきます。</p>
+
+    <p>お子さんたちのこと。</p>
+
+    <p>息子さんは<br>
+親のほうへ心が向く一年。</p>
+
+    <p>娘さんは<br>
+春に節目を迎え<br>
+友人の世界が広がる一年。</p>
+
+    <p>2人とも<br>
+あみ様の味方です。</p>
+
+    <p>心のこと。</p>
+
+    <p>2027年は<br>
+あみ様の心の安らぎの場所に<br>
+豊かさが巡る年でもあります。</p>
+
+    <p>眠れる夜が<br>
+少しずつ戻ってくる。</p>
+
+    <p>その一年の中で<br>
+特に大切な4つの月を<br>
+早い順にお伝えしますね。</p>
+
+    <div id="flow1Sentinel"></div>
+    <h3>1つ目の重要月: 2027年2月</h3>
+
+    <p>なぜこの月が重要か。</p>
+
+    <p>2月は<br>
+あみ様に足りない<br>
+水のオーラが巡る月。</p>
+
+    <p>そして、伸びる力を持つ<br>
+緑のオーラがそろい<br>
+あみ様のまわりに<br>
+支えが集まってきます。</p>
+
+    <p>さらにあみ様の魂の核に<br>
+引き合う力が重なる。</p>
+
+    <p>責任と立場を表す流れも<br>
+この月に巡ってきます。</p>
+
+    <p>前回<br>
+「2027年1月から2月に<br>
+就活の答えが形になる」<br>
+とお伝えしました。</p>
+
+    <p>あの流れは<br>
+今も変わっていません。</p>
+
+    <p>どんなことが起こるか。</p>
+
+    <p>職場で<br>
+あみ様の立場や働き方の話が<br>
+形になりやすい月です。</p>
+
+    <p>正社員のこと。</p>
+
+    <p>任される役割のこと。</p>
+
+    <p>「これから、どう働きたいか」を<br>
+聞かれる場面。</p>
+
+    <p>水のオーラが巡るので<br>
+自分の希望を<br>
+言葉にしやすい月でもあります。</p>
+
+    <p>心構え。</p>
+
+    <p><strong>その場で断らず</strong><br>
+<strong>すぐに飛びつきもせず</strong><br>
+<strong>一晩置いて考える。</strong></p>
+
+    <p>そして<br>
+働く時間や<br>
+続けたいことを<br>
+先に紙に書いておく。</p>
+
+    <p>あみ様の足場を<br>
+自分で選ぶ月です。</p>
+
+    <div id="flow2Sentinel"></div>
+    <h3>2つ目の重要月: 2027年5月</h3>
+
+    <p>なぜこの月が重要か。</p>
+
+    <p>あみ様の魂のエネルギーが<br>
+一年で一番満ちる<br>
+最盛期の月です。</p>
+
+    <p>どんなことが起こるか。</p>
+
+    <p>休んでいた頃が<br>
+嘘のように<br>
+体と心に力が戻ってくる。</p>
+
+    <p>お仕事でも<br>
+自信を持って動ける場面が<br>
+増えていきます。</p>
+
+    <p>心構え。</p>
+
+    <p>力が戻るぶん<br>
+火のオーラも強く巡る月。</p>
+
+    <p>頑張りすぎて<br>
+また内側を焦がさないように。</p>
+
+    <p>「今日はここまで」を<br>
+自分で決めてください。</p>
+
+    <div id="flow3Sentinel"></div>
+    <h3>3つ目の重要月: 2027年8月</h3>
+
+    <p>なぜこの月が重要か。</p>
+
+    <p>旦那様の魂の核に<br>
+引き合う力が2つ重なる月。</p>
+
+    <p>旦那様の側で<br>
+心の扉が<br>
+わずかに動く兆しが視えます。</p>
+
+    <p>あみ様の側は<br>
+言葉が鋭く出やすく<br>
+気持ちが揺れやすい月。</p>
+
+    <p>どんなことが起こるか。</p>
+
+    <p>家の中の空気が<br>
+少し変わる。</p>
+
+    <p>短い言葉や<br>
+小さな形で<br>
+旦那様の側から<br>
+何かが出てくるかもしれない。</p>
+
+    <p>心構え。</p>
+
+    <p>何が来ても<br>
+その場で答えを出さない。</p>
+
+    <p>受け取るかどうかも<br>
+あみ様が決めていい。</p>
+
+    <p>答えは、翌月に。</p>
+
+    <div id="flow4Sentinel"></div>
+    <div class="key-month">
+    <h3>4つ目の重要月: 2027年9月</h3>
+
+    <p>なぜこの月が重要か。</p>
+
+    <p>2027年の中で<br>
+最も大切な月です。</p>
+
+    <p>あみ様の魂の<br>
+夫婦の場所が<br>
+大きく揺れ動く月。</p>
+
+    <p>そして同時に<br>
+あみ様に少ない<br>
+大地のオーラと金色のオーラが<br>
+そろって巡ってきます。</p>
+
+    <p>足元を固める力と<br>
+「ここまで」と区切る力。</p>
+
+    <p>さらに魂のエネルギーが<br>
+新しく育ち始める時期へ<br>
+入っていきます。</p>
+
+    <p>夫婦の場所に光が当たる<br>
+2027年の流れと<br>
+この月の動きが<br>
+ぴたりと重なります。</p>
+
+    <p>先日のご案内でお約束した<br>
+「この先の道を<br>
+迷わず選べるようになる時期」。</p>
+
+    <p>それが、この9月です。</p>
+
+    <p>どんなことが起こるか。</p>
+
+    <p>これからの暮らしのこと<br>
+夫婦のこれからのことが<br>
+はっきりとした形で<br>
+目の前に出てきます。</p>
+
+    <p>そしてあみ様の中で<br>
+あれほど回り続けていた考えが<br>
+すっと静かになる。</p>
+
+    <p>離婚を選ぶのか。</p>
+
+    <p>形を変えて続けるのか。</p>
+
+    <p>もう少し今のまま<br>
+距離を保つのか。</p>
+
+    <p>どの道を選んでも<br>
+「これは私が選んだ」と<br>
+はっきり言える。</p>
+
+    <p>迷いが晴れる月です。</p>
+
+    <p>心構え。</p>
+
+    <p><strong>8月に何があっても</strong><br>
+<strong>9月まで答えを急がない。</strong></p>
+
+    <p>感情が高ぶった夜に<br>
+結論を出さない。</p>
+
+    <p>9月に入ったら<br>
+自分の答えを<br>
+一度紙に書いてください。</p>
+
+    <p>そして決めたことを<br>
+信頼できるご家族に<br>
+一度話してみる。</p>
+
+    <p>声に出した時に<br>
+胸が軽くなる答えが<br>
+あみ様の本当の答えです。</p>
+
+    </div>
+
+    <div id="flow5Sentinel"></div>
+    <h3>【その先の未来】</h3>
+
+    <p>10月と11月は<br>
+9月に選んだことを<br>
+暮らしに馴染ませる<br>
+穏やかな2か月。</p>
+
+    <p>そして2028年。</p>
+
+    <p>大地と金色のオーラが<br>
+同時に巡ってくる年。</p>
+
+    <p>前回お伝えした<br>
+「新しい生活の日常が<br>
+定着し始める」流れが<br>
+ここで本当に根づきます。</p>
+
+    <h3>【大切なこと】</h3>
+
+    <p><mark>4つの月の中で</mark><br>
+<mark>最も大切なのは</mark><br>
+<mark>2027年9月です。</mark></p>
+
+    <p>ただ、その9月を<br>
+迷わず迎えられるかどうかは<br>
+2月の足場と<br>
+それまでのオーラの整え方で<br>
+決まっていきます。</p>
+
+    <p>だからこそ<br>
+今から準備を始めることが<br>
+とても大切なんです。</p>
+
+    <div id="flowEndSentinel"></div>
+    <h2 id="sec-9">🔮 今からできること</h2>
+
+    <h3>【運命は、待っているだけでは変わらない】</h3>
+
+    <p>ここまで<br>
+これからの流れと<br>
+4つの転機をお伝えしました。</p>
+
+    <p>ただ一つだけ<br>
+知っておいてほしいことがあります。</p>
+
+    <p>運命は<br>
+ただ待っているだけでは<br>
+動きません。</p>
+
+    <p>星の流れがどれだけ整っても<br>
+あみ様自身のオーラが<br>
+整っていなければ<br>
+その流れを<br>
+掴むことはできないんです。</p>
+
+    <p>だからここからは<br>
+あみ様が<br>
+自分の手で運命を動かすための<br>
+オーラ調整のアクションを<br>
+お伝えします。</p>
+
+    <p>今日から始められる<br>
+最初の一歩を<br>
+視ていきますね。</p>
+
+    <h3>【水のオーラを補う日常の整え方】</h3>
+
+    <p class="point">・考えが回り出したら、紙に流す</p>
+
+    <p>なぜこれが大切かというと<br>
+今のあみ様の考えすぎは<br>
+水のオーラが少ないせいで<br>
+考えが外へ流れず<br>
+胸の中で燃え続けているから。</p>
+
+    <p>前回は<br>
+「1行だけ書く」<br>
+とお伝えしました。</p>
+
+    <p>今回は<br>
+考えすぎの夜のための<br>
+書き方です。</p>
+
+    <p>やり方はシンプルです。</p>
+
+    <p class="point">・頭の中のことを<br>
+順番も気にせず全部書く<br>
+・最後に1行だけ<br>
+「続きは明日」と書いて閉じる</p>
+
+    <p><strong>紙に書いたことは</strong><br>
+<strong>もう胸の中で</strong><br>
+<strong>燃やさなくていい。</strong></p>
+
+    <p>そう決めて<br>
+ノートを閉じてください。</p>
+
+    <p class="point">・湯船に浸かる</p>
+
+    <p>水に体を預ける時間は<br>
+少ない水のオーラを<br>
+外から補ってくれます。</p>
+
+    <p>特に<br>
+考えが止まらない夜ほど<br>
+入ってほしい。</p>
+
+    <p>具体的にはこうします。</p>
+
+    <p class="point">・ぬるめのお湯に<br>
+肩まで10分<br>
+・上がったら<br>
+コップ1杯の水を飲む</p>
+
+    <h3>【燃えすぎた灯を鎮める整え方】</h3>
+
+    <p class="point">・休む日を、先に決める</p>
+
+    <p>2026年と2027年は<br>
+火のオーラが強く巡る年。</p>
+
+    <p>あみ様の灯は<br>
+放っておくと<br>
+どんどん燃えてしまいます。</p>
+
+    <p>だから<br>
+頑張る予定より先に<br>
+休む予定を入れる。</p>
+
+    <p>具体的にはこうします。</p>
+
+    <p class="point">・1週間のうち<br>
+何もしない半日を<br>
+先にカレンダーに書く<br>
+・青か紺のものを<br>
+1つ身につける</p>
+
+    <h3>【気をつけてほしいこと】</h3>
+
+    <p class="point">・旦那様の部屋のドアを、一日の基準にしない</p>
+
+    <p>出てきたか<br>
+出てこないか<br>
+何か言ったか、言わないか。</p>
+
+    <p>それを基準に<br>
+一日を組み立てると<br>
+あみ様の灯は<br>
+旦那様の水の気配に<br>
+ずっと揺らされ続けます。</p>
+
+    <p>意識したいのはこの2つです。</p>
+
+    <p class="point">・朝、自分の予定を<br>
+先に1つ決める<br>
+・どうしても必要な用件は<br>
+短く、用件だけ伝える</p>
+
+    <p class="point">・夜に答えを出そうとしない</p>
+
+    <p>火のオーラが強く巡る今<br>
+夜の考えは<br>
+実際より大きく<br>
+重く見えやすい。</p>
+
+    <p><strong>夜に決めたことは</strong><br>
+<strong>朝もう一度見直してください。</strong></p>
+
+    <p>大切なのはこの2つです。</p>
+
+    <p class="point">・大事なことは<br>
+朝か昼に考える<br>
+・夜に浮かんだ答えは<br>
+紙に書いて寝かせる</p>
+
+    <h3>【正直にお伝えしたいこと】</h3>
+
+    <p>ここまでお伝えした調整法で<br>
+あみ様のオーラは<br>
+少しずつ整い始めます。</p>
+
+    <p>ただ、正直にお伝えすると<br>
+水のオーラが少ない状態から<br>
+日常の調整だけで<br>
+補いきるのは<br>
+難しい部分があります。</p>
+
+    <p>紙に書く<br>
+湯船に浸かる<br>
+色を身につける。</p>
+
+    <p>これらは<br>
+「今あるものを守る力」<br>
+にはなります。</p>
+
+    <p>けれど<br>
+ゼロから新しい流れを<br>
+作る力としては<br>
+どうしても限界があるんです。</p>
+
+    <p>もし本気で<br>
+2027年9月を<br>
+迷いなく迎えたいなら<br>
+もう一つ<br>
+お伝えしたい方法があります。</p>
+
+    <h2 id="sec-10">🔑 心を守るサポート</h2>
+
+    <div id="stone1Sentinel"></div>
+
+    <p>ここまでお伝えしてきた通り<br>
+あみ様のオーラには<br>
+水のオーラが<br>
+少ない状態にあります。</p>
+
+    <p>そして<br>
+大地と金色のオーラも<br>
+もう少し補いたいところ。</p>
+
+    <p>さらに今は<br>
+年の流れで<br>
+火のオーラが<br>
+やや強めに出ています。</p>
+
+    <p>これが今のしんどさの<br>
+根っこにある原因であり<br>
+2027年9月の転機を<br>
+迷わず迎えるために<br>
+最も整えるべき部分です。</p>
+
+    <p>水と、大地と、金色のオーラが整うと</p>
+
+    <ul class="benefit-list">
+    <li>夜、布団の中で考えが回り出しても、途中で手放して眠れるようになります</li>
+    <li>部屋から出てこない旦那様の気配に、一日を左右されなくなります</li>
+    <li>職場で引っかかった一言を、その日のうちに置いて帰れるようになります</li>
+    <li>2月に働き方の話が来た時、自分の希望を落ち着いて言えるようになります</li>
+    <li>9月、夫婦のこれからを、自分の言葉で選べるようになります</li>
+</ul>
+
+    <p>日常の調整法に加えて<br>
+本格的にオーラを補うために<br>
+パワーストーンを<br>
+お守りとして<br>
+取り入れる方法があります。</p>
+
+    <p>あみ様のオーラに合わせて<br>
+3つのプランをご用意しました。</p>
+
+    <div id="stone2Sentinel"></div>
+    <div class="plan-card recommended">
+        <div class="plan-badge">いちばん選ばれています</div>
+        <h3 class="plan-title">運命を動かすプラン</h3>
+        <p class="plan-target">2027年9月の転機を<br>迷いなく迎えたい方へ</p>
+        <ul class="stone-list">
+        <li><span class="stone-dot larimar"></span><span class="stone-name">ラリマー</span><span class="stone-desc">水のオーラを補い<br>胸の考えを外へ流す</span></li>
+        <li><span class="stone-dot moon"></span><span class="stone-name">ムーンストーン</span><span class="stone-desc">金色のオーラを補い<br>区切る力を戻す</span></li>
+        <li><span class="stone-dot citrine"></span><span class="stone-name">シトリン</span><span class="stone-desc">燃えすぎた火を鎮め<br>足元を固める</span></li>
+        <li><span class="stone-dot amethyst"></span><span class="stone-name">アメジスト</span><span class="stone-desc">夜の考えすぎを鎮め<br>眠りを守る</span></li>
+    </ul>
+        <p class="plan-label">期待できる変化</p>
+        <ul class="change-list">
+        <li>2月、働き方の話をされた時、その場で慌てずに「少し考えさせてください」と言える</li>
+        <li>8月に旦那様の側で何があっても、気持ちを揺らさずに受け取れる</li>
+        <li>2027年9月の転機を、最高の状態で迎えられる</li>
+    </ul>
+    </div>
+
+    <div id="stone3Sentinel"></div>
+    <div class="plan-card">
+        <h3 class="plan-title">流れを整えるプラン</h3>
+        <p class="plan-target">まずは心を安定させたい方へ</p>
+        <ul class="stone-list">
+        <li><span class="stone-dot larimar"></span><span class="stone-name">ラリマー</span><span class="stone-desc">水のオーラを補い<br>言葉を流れやすくする</span></li>
+        <li><span class="stone-dot citrine"></span><span class="stone-name">シトリン</span><span class="stone-desc">燃えすぎた火を鎮め<br>足元を固める</span></li>
+        <li><span class="stone-dot amethyst"></span><span class="stone-name">アメジスト</span><span class="stone-desc">夜の考えすぎを鎮め<br>眠りを守る</span></li>
+    </ul>
+        <p class="plan-label">期待できる変化</p>
+        <ul class="change-list">
+        <li>夜中に同じことを考え続ける時間が短くなる</li>
+        <li>職場に戻った日、帰り道の足取りが軽くなる</li>
+        <li>旦那様の部屋の物音に、心が引っぱられにくくなる</li>
+    </ul>
+    </div>
+
+    <div class="plan-card">
+        <h3 class="plan-title">日々のお守りプラン</h3>
+        <p class="plan-target">まずは考えすぎを区切りたい方へ</p>
+        <ul class="stone-list">
+        <li><span class="stone-dot larimar"></span><span class="stone-name">ラリマー</span><span class="stone-desc">水のオーラを補い<br>胸の詰まりを流す</span></li>
+        <li><span class="stone-dot moon"></span><span class="stone-name">ムーンストーン</span><span class="stone-desc">金色のオーラを補い<br>区切る力を戻す</span></li>
+    </ul>
+        <p class="plan-label">期待できる変化</p>
+        <ul class="change-list">
+        <li>夜、考えが回り出しても「続きは明日」と区切れる</li>
+        <li>朝、「今日はこれだけ」と思える余裕が戻る</li>
+    </ul>
+    </div>
+
+    <p>実は【運命を動かすプラン】を<br>
+選ばれる方が最も多く<br>
+全体の約70%を占めています。</p>
+
+    <p>「9月の転機を<br>
+本気で迎えたいから<br>
+中途半端にしたくない」<br>
+というお声が多いです。</p>
+
+    <p>パワーストーンが<br>
+体に馴染むまでには<br>
+2週間ほどかかります。</p>
+
+    <p>2月の足場づくりに<br>
+間に合うよう<br>
+今から整え始めることで<br>
+石のエネルギーが<br>
+ちょうど馴染んだ状態で<br>
+大切な月を迎えられます。</p>
+
+    <div class="cta-box">
+    <p>もし興味がありましたら<br>
+<span class="cta-word">「詳細希望」</span>とだけ<br>
+送っていただければ<br>
+あみ様専用の石の組み合わせを<br>
+お伝えしますね。</p>
+</div>
+
+    <div id="closingSentinel"></div>
+    <h2 id="sec-11">最後に</h2>
+
+    <p>あみ様。</p>
+
+    <p>これからの道は<br>
+2つあります。</p>
+
+    <p>答えの出ない問いを<br>
+夜じゅう胸の中で燃やしながら<br>
+旦那様の部屋のドアを<br>
+見つめ続けるか。</p>
+
+    <p>それとも<br>
+今から水のオーラを整え<br>
+自分の足場を固めて<br>
+2027年9月に<br>
+「私は、こうする」と<br>
+自分で選べる自分で<br>
+そこに立つか。</p>
+
+    <p>選ぶのは<br>
+あみ様自身です。</p>
+
+    <p>7月、あみ様は<br>
+消えそうな灯を抱えながら<br>
+「どっちに転がっても良いように」<br>
+と前を向いていました。</p>
+
+    <p>そして半年で<br>
+手紙を書き<br>
+仕事を始め<br>
+お子さんたちを守ると決めた。</p>
+
+    <p>誰にでもできることやないんです。</p>
+
+    <p>私には視えています。</p>
+
+    <p>2027年2月。</p>
+
+    <p>職場で<br>
+これからの働き方を聞かれて<br>
+書いておいた紙を思い出しながら<br>
+「続けたいです」と<br>
+落ち着いて答えるあみ様の姿。</p>
+
+    <p>5月。</p>
+
+    <p>仕事帰りに<br>
+夕方の空を見上げて<br>
+「あ、私、戻ってきた」と<br>
+小さくつぶやく姿。</p>
+
+    <p>そして9月。</p>
+
+    <p>自分で書いた答えを<br>
+もう一度読み返して<br>
+「うん、これでいい」と<br>
+そっとノートを閉じる<br>
+あみ様の姿。</p>
+
+    <p>その未来は<br>
+ちゃんと視えています。</p>
+
+    <p>前回の最後に<br>
+「そこまでの道<br>
+私が照らしますね」と<br>
+お伝えしました。</p>
+
+    <p>その道は<br>
+今もちゃんと続いています。</p>
+
+    <p>これからも<br>
+私が照らしますね。</p>
+
+    <div class="sign-box">
+<p>心からの愛と光を込めて。<br>
+かな</p>
+</div>
+</div>
+
+<script>
+(function () {
+    var kanaBg = document.getElementById('kanaBg');
+    var elementBg = document.getElementById('elementBg');
+    var deityBg = document.getElementById('deityBg');
+    var doorBg = document.getElementById('doorBg');
+    var seasonSpringBg = document.getElementById('seasonSpringBg');
+    var seasonSummerBg = document.getElementById('seasonSummerBg');
+    var seasonAutumnBg = document.getElementById('seasonAutumnBg');
+    var seasonWinterBg = document.getElementById('seasonWinterBg');
+    var stoneLarimarBg = document.getElementById('stoneLarimarBg');
+    var stoneMoonBg = document.getElementById('stoneMoonBg');
+    var stoneCitrineBg = document.getElementById('stoneCitrineBg');
+
+    var stages = [
+        { el: document.getElementById('kanaSentinel'), bg: kanaBg },
+        { el: document.getElementById('elementSentinel'), bg: elementBg },
+        { el: document.getElementById('guardianSentinel'), bg: deityBg },
+        { el: document.getElementById('deitySentinel'), bg: doorBg },
+        { el: document.getElementById('flow1Sentinel'), bg: seasonWinterBg },
+        { el: document.getElementById('flow2Sentinel'), bg: seasonSpringBg },
+        { el: document.getElementById('flow3Sentinel'), bg: seasonSummerBg },
+        { el: document.getElementById('flow4Sentinel'), bg: seasonAutumnBg },
+        { el: document.getElementById('flow5Sentinel'), bg: doorBg },
+        { el: document.getElementById('flowEndSentinel'), bg: doorBg },
+        { el: document.getElementById('stone1Sentinel'), bg: stoneLarimarBg },
+        { el: document.getElementById('stone2Sentinel'), bg: stoneMoonBg },
+        { el: document.getElementById('stone3Sentinel'), bg: stoneCitrineBg },
+        { el: document.getElementById('closingSentinel'), bg: doorBg }
+    ].filter(function (stage) { return !!stage.el; });
+    if (!stages.length) return;
+
+    var layers = [kanaBg, elementBg, deityBg, doorBg, seasonSpringBg, seasonSummerBg, seasonAutumnBg, seasonWinterBg, stoneLarimarBg, stoneMoonBg, stoneCitrineBg];
+    function show(active) {
+        layers.forEach(function (el) {
+            if (el === active) el.classList.add('is-visible');
+            else el.classList.remove('is-visible');
+        });
+    }
+
+    function onScroll() {
+        var trigger = window.innerHeight * 0.65;
+        var active = null;
+        for (var i = 0; i < stages.length; i++) {
+            if (stages[i].el.getBoundingClientRect().top < trigger) {
+                active = stages[i].bg;
+            }
+        }
+        show(active);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+})();
+</script>
+</body>
+</html>
