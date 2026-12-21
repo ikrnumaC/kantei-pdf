@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>あつこ様専用鑑定書</title>
+    <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+:target { scroll-margin-top: 20px; }
+
+body {
+    font-family: "Noto Serif JP", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", serif;
+    line-height: 2;
+    background: linear-gradient(135deg, #faf8f5 0%, #fff5eb 30%, #f9f3ff 70%, #faf8f5 100%);
+    color: #2d2d2d;
+    padding: 40px 20px;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* ===== 演出：背景クロスフェード（かな→依頼者五行→お相手五行→曼荼羅） ===== */
+.kana-bg {
+    position: fixed; inset: 0; z-index: -5;
+    background-image: url('../images/かな.jpg');
+    background-repeat: no-repeat; background-size: contain; background-position: center 65%;
+    filter: blur(1px) brightness(1.05) saturate(1.05);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.kana-bg.is-visible { opacity: 0.5; }
+
+.element-bg {
+    position: fixed; inset: 0; z-index: -4;
+    background-image: url('../images/強い土.png');
+    background-repeat: no-repeat; background-size: cover; background-position: center;
+    filter: blur(1.5px) brightness(1.05) saturate(1.1);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.element-bg.is-visible { opacity: 0.55; }
+
+.deity-bg {
+    position: fixed; inset: 0; z-index: -3;
+    background-image: url('../images/強い土.png');
+    background-repeat: no-repeat; background-size: cover; background-position: center;
+    filter: blur(1.5px) brightness(1.05) saturate(1.1);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.deity-bg.is-visible { opacity: 0.55; }
+
+.door-bg {
+    position: fixed; inset: 0; z-index: -3;
+    background-image: url('../images/曼荼羅.png');
+    background-repeat: no-repeat; background-size: cover; background-position: center;
+    filter: blur(1.5px) brightness(1.05) saturate(1.1);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.door-bg.is-visible { opacity: 0.45; }
+
+.bg-veil {
+    position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background:
+        radial-gradient(ellipse at 50% 20%, rgba(250, 248, 245, 0.1) 0%, rgba(250, 248, 245, 0.25) 60%, rgba(250, 248, 245, 0.4) 100%),
+        linear-gradient(180deg, rgba(255, 245, 235, 0.12) 0%, rgba(249, 243, 255, 0.28) 100%);
+}
+
+/* ===== 表紙ページ ===== */
+.cover-page {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; position: relative;
+}
+.cover-page::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 400px; height: 400px;
+    background-image: url('../images/曼荼羅.png');
+    background-size: contain; background-position: center; background-repeat: no-repeat;
+    opacity: 0.3; z-index: 0;
+}
+.cover-page > * { position: relative; z-index: 1; }
+.cover-recipient { font-size: 48px; font-weight: 300; color: #c9a05d; margin-bottom: 20px; letter-spacing: 8px; }
+.cover-title { font-size: 56px; font-weight: 700; color: #c9a05d; margin-bottom: 60px; letter-spacing: 4px; }
+.cover-subtitle { font-size: 18px; color: #8b6f9c; letter-spacing: 3px; margin-bottom: 80px; }
+.cover-appraiser { font-size: 20px; color: #6d6d6d; letter-spacing: 2px; }
+
+/* ===== コンテンツページ ===== */
+.container {
+    max-width: 900px; margin: 0 auto;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 60px 50px; border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 215, 0, 0.15);
+}
+
+h1 { text-align: center; font-size: 36px; font-weight: 700; color: #c9a05d; margin-bottom: 15px; letter-spacing: 3px; }
+h1::after { content: ''; display: block; width: 150px; height: 2px; background: #c9a05d; margin: 20px auto 0; }
+.subtitle { text-align: center; color: #8b6f9c; font-size: 16px; margin-bottom: 50px; letter-spacing: 2px; }
+
+h2 {
+    font-size: 32px; font-weight: 700; color: #c9a05d;
+    margin-top: 80px; margin-bottom: 40px; padding-bottom: 15px;
+    border-bottom: 2px solid #e8d5b7; text-align: center;
+}
+h3 { font-size: 24px; font-weight: 600; color: #8b6f9c; margin-top: 40px; margin-bottom: 25px; text-align: center; }
+p { margin-bottom: 50px; text-align: center; }
+hr { border: none; border-top: 1px solid #e8d5b7; margin: 40px 0; }
+
+/* ===== オーラセクション（手動でclassを付けて使う） ===== */
+.aura-section { padding: 40px; margin: 30px 0; border-radius: 10px; background-color: #f9f3ff; border: 2px solid #e8d5b7; }
+
+/* ===== ボックス装飾 ===== */
+.header-info { background: #fff9f0; border: 2px solid #e8d5b7; border-radius: 10px; padding: 30px; margin: 30px 0; }
+.important-box { background: #fffef5; border: 2px solid #d4a574; border-radius: 10px; padding: 30px; margin: 30px 0; }
+.magic-word-box { background: #f9f3ff; border: 2px dashed #c9a0dc; border-radius: 10px; padding: 35px; margin: 30px 0; white-space: pre-line; }
+.sign-box { text-align: center; margin-top: 60px; padding-top: 30px; border-top: 1px solid #e8d5b7; }
+
+.toc { background: #fff9f0; border: 2px solid #e8d5b7; border-radius: 10px; padding: 35px 30px; margin: 40px 0 60px; }
+.toc-title { text-align: center; font-size: 22px; color: #c9a05d; margin-bottom: 25px; letter-spacing: 4px; font-weight: 700; }
+.toc ul { list-style: none; padding: 0; margin: 0; }
+.toc li { margin-bottom: 14px; text-align: center; font-size: 17px; }
+.toc li:last-child { margin-bottom: 0; }
+.toc a { color: #8b6f9c; text-decoration: none; letter-spacing: 1px; transition: color 0.2s; }
+.toc a:hover { color: #c9a05d; }
+
+strong { color: #5a3e1b; font-weight: 700; }
+
+/* ===== 強調・カード・注意枠 ===== */
+mark {
+    background: linear-gradient(transparent 55%, #fff09a 55%);
+    color: inherit;
+    font-weight: 600;
+    padding: 0 2px;
+}
+p.point {
+    background: rgba(255, 249, 240, 0.9);
+    border: 1px solid #e8d5b7;
+    border-radius: 10px;
+    padding: 16px 12px;
+    margin-bottom: 24px;
+    font-weight: 600;
+}
+.key-month {
+    background: rgba(255, 252, 240, 0.92);
+    border: 2px solid #c9a05d;
+    border-radius: 14px;
+    padding: 30px 24px 10px;
+    margin: 30px 0 50px;
+}
+.key-month h3 { color: #c9a05d; margin-top: 0; }
+.caution-box {
+    background: rgba(247, 244, 250, 0.95);
+    border: 1px solid #b9a7c9;
+    border-left: 5px solid #8b6f9c;
+    border-radius: 10px;
+    padding: 26px 18px 6px;
+    margin: 30px 0;
+}
+.caution-box p.point { background: transparent; border: none; padding: 0; }
+
+/* ===== 心を守るサポート（パワーストーン） ===== */
+.benefit-list {
+    list-style: none;
+    padding: 8px 0;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+.benefit-list li {
+    padding: 18px 0;
+    border-bottom: 1px solid #ecdcc0;
+}
+.benefit-list li:last-child { border-bottom: none; }
+.benefit-list li::before {
+    content: '✦';
+    display: block;
+    color: #c9a05d;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+.plan-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #e8d5b7;
+    border-radius: 16px;
+    padding: 30px 20px 24px;
+    margin: 0 0 32px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(139, 111, 156, 0.08);
+}
+.plan-card.recommended {
+    border: 2px solid #c9a05d;
+    background: linear-gradient(180deg, #fffaf0 0%, rgba(255,255,255,0.95) 100%);
+    box-shadow: 0 10px 30px rgba(201, 160, 93, 0.22);
+    margin-top: 20px;
+}
+.plan-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #c9a05d;
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 2px;
+    padding: 3px 16px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+.plan-card .plan-title {
+    margin: 6px 0 8px;
+    color: #8b6f9c;
+    letter-spacing: 2px;
+}
+.plan-card.recommended .plan-title { color: #b0843f; }
+.plan-card p.plan-target {
+    font-size: inherit;
+    color: #8b6f9c;
+    margin-bottom: 20px;
+}
+.stone-list, .change-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.stone-list li {
+    padding: 12px 0;
+    border-top: 1px dashed #ecdcc0;
+}
+.stone-list li:first-child { border-top: none; }
+.stone-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+    box-shadow: inset 0 -2px 3px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.06);
+}
+.stone-dot.aqua { background: radial-gradient(circle at 35% 35%, #e6f7fc, #7ccbe2); }
+.stone-dot.moon { background: radial-gradient(circle at 35% 35%, #ffffff, #d9d2e6); }
+.stone-dot.rutile { background: radial-gradient(circle at 35% 35%, #fff4cf, #d9ab3f); }
+.stone-dot.hematite { background: radial-gradient(circle at 35% 35%, #b8b8c2, #4f4f5a); }
+.stone-dot.smoky { background: radial-gradient(circle at 35% 35%, #d8c6b5, #7d6250); }
+.stone-name {
+    font-weight: 700;
+    color: #5a3e1b;
+    letter-spacing: 1px;
+}
+.stone-desc {
+    display: block;
+    font-size: inherit;
+            line-height: inherit;
+    margin-top: 2px;
+}
+.plan-card p.plan-label {
+    font-size: 13px;
+    color: #c9a05d;
+    letter-spacing: 3px;
+    margin: 20px 0 8px;
+}
+.change-list li {
+    font-size: inherit;
+            line-height: inherit;
+    padding: 6px 0;
+}
+.change-list li::before {
+    content: '✓';
+    color: #c9a05d;
+    font-weight: 700;
+    margin-right: 6px;
+}
+.cta-box {
+    background: #fff9f0;
+    border: 1px solid #e8d5b7;
+    border-radius: 16px;
+    padding: 28px 16px 4px;
+    margin: 20px 0 40px;
+}
+.cta-box p { margin-bottom: 18px; }
+.cta-word {
+            display: block;
+            text-align: center;
+            color: #b0843f;
+            font-weight: 700;
+            font-size: 28px;
+            letter-spacing: 4px;
+            margin: 6px 0 10px;
+        }
+.stone-dot.default { background: radial-gradient(circle at 35% 35%, #fff4cf, #c9a05d); }
+.stone-dot.tigereye { background: radial-gradient(circle at 35% 35%, #f3c873, #7a4a16); }
+.stone-dot.larimar { background: radial-gradient(circle at 35% 35%, #e3f7fb, #5fb8cf); }
+.stone-dot.bluelace { background: radial-gradient(circle at 35% 35%, #f1f7fd, #93bde3); }
+.stone-dot.amazonite { background: radial-gradient(circle at 35% 35%, #dff5ec, #5fb59a); }
+.stone-dot.silverrutile { background: radial-gradient(circle at 35% 35%, #ffffff, #9a9aa6); }
+.stone-dot.rose { background: radial-gradient(circle at 35% 35%, #fff0f3, #e7a1b3); }
+.stone-dot.citrine { background: radial-gradient(circle at 35% 35%, #fff4c2, #e2b021); }
+.stone-name + .stone-dot { margin-left: 10px; }
+.stone-pair { display: block; }
+.summary-box { text-align: center; padding: 10px 20px; }
+.summary-list { list-style: none; padding: 0; margin: 0; }
+.summary-list li {
+    padding: 22px 0;
+    border-bottom: 1px solid #ecdcc0;
+}
+.summary-list li:last-child { border-bottom: none; }
+.summary-list li::before {
+    content: '✦';
+    display: block;
+    color: #c9a05d;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+/* ===== スマホレスポンシブ ===== */
+@media screen and (max-width: 768px) {
+    body { padding: 8px 0; line-height: 1.8; }
+    .cover-page { min-height: 100vh; padding: 20px; }
+    .cover-page::before { width: 200px; height: 200px; }
+    .cover-recipient { font-size: 32px; letter-spacing: 4px; margin-bottom: 15px; }
+    .cover-title { font-size: 36px; letter-spacing: 2px; margin-bottom: 40px; }
+    .cover-subtitle { font-size: 14px; letter-spacing: 2px; margin-bottom: 60px; }
+    .cover-appraiser { font-size: 16px; }
+    .container { padding: 24px 14px; border-radius: 10px; max-width: 100%; }
+    h1 { font-size: 24px; letter-spacing: 2px; }
+    h2 { font-size: 22px; margin-top: 50px; margin-bottom: 30px; }
+    h3 { font-size: 18px; margin-top: 30px; margin-bottom: 20px; }
+    p { font-size: 16px; margin-bottom: 28px; }
+    .subtitle { font-size: 14px; margin-bottom: 30px; }
+    .aura-section { padding: 20px 14px; margin: 16px 0; }
+    .header-info, .important-box, .magic-word-box { padding: 20px 14px; margin: 16px 0; }
+    p.point { margin-bottom: 18px; }
+    .key-month { padding: 24px 14px 4px; }
+    .caution-box { padding: 22px 14px 2px; }
+    .cta-word { font-size: 24px; }
+}
+
+    </style>
+</head>
+<body>
+
+<div class="kana-bg" id="kanaBg"></div>
+<div class="element-bg" id="elementBg"></div>
+<div class="deity-bg" id="deityBg"></div>
+<div class="door-bg" id="doorBg"></div>
+<div class="bg-veil"></div>
+
+<div class="cover-page">
+    <div class="cover-recipient">あつこ様</div>
+    <div class="cover-title">専用鑑定書</div>
+    <div class="cover-subtitle">Premium Spiritual Reading</div>
+    <div class="cover-appraiser">鑑定師：かな</div>
+</div>
+
+<div class="container">
+    <h1>あつこ様の本鑑定書</h1>
+    <p class="subtitle">Premium Spiritual Reading</p>
+
+    <div class="toc">
+        <div class="toc-title">— 目次 —</div>
+        <ul>
+            <li><a href="#sec-1">🔮 あなたについて</a></li>
+            <li><a href="#sec-2">🔮 お相手について</a></li>
+            <li><a href="#sec-3">🔮 あなたのオーラの調整方法</a></li>
+            <li><a href="#sec-4">🔮 あつこ様が聞きたかったこと</a></li>
+            <li><a href="#sec-5">最後に</a></li>
+        </ul>
+    </div>
+
+    <div id="kanaSentinel"></div>
+
+    <p>あつこ様</p>
+
+    <p>この度は、ご相談をお寄せいただき、<br>
+心より感謝申し上げます。</p>
+
+    <h3>【今回の鑑定のまとめ】</h3>
+
+    <div class="header-info summary-box">
+    <ul class="summary-list">
+        <li>彼の「恋愛感情はない」という言葉は<br>心の部分ではおおむね本当です。<br>同居の中心にあるのは<br>こどもたちの暮らしを守る役割です</li>
+        <li>二人の縁は今も続いています。<br>ただ、待っているだけでは動かない縁で<br>一緒になっていく流れが見え始めるのは2028年の後半から2029年にかけてです</li>
+        <li>今すぐ他を探す必要はありません。<br>判断の目安は<br>来年の春に二人の時間が増えるかどうかと<br>2028年に暮らしの話ができるかどうかです</li>
+        <li>インスタのフォローに<br>他の女性の強い影は視えません。<br>探るより<br>あつこ様から楽しい場所に誘う方が答えに近づきます</li>
+        <li>一番の節目は年明け。<br>責めずに受け止めることから始まり<br>整えるべきは水のオーラとアンバーの重さです</li>
+    </ul>
+    </div>
+
+    <p>「ただの同居人って、本当なの？」<br>
+「このまま想い続けて、一緒になれるの？」<br>
+「あのデートスポット、誰と行くつもりなの？」</p>
+
+    <p>その想い、痛いほど伝わってきます。</p>
+
+    <p>姉さんと呼んでいた人が、<br>
+元奥様だったこと。<br>
+姪っ子、甥っ子と聞いていたのが、<br>
+彼自身のこどもたちだったこと。</p>
+
+    <p>すれ違った彼の車で、<br>
+隣の席にあの人が乗っていたこと。</p>
+
+    <p>誕生日に送った<br>
+「家族で祝ってくれてるのかね」が、<br>
+既読のまま返ってこなかったこと。</p>
+
+    <p>3年付き合って、<br>
+1日まるごと一緒に過ごしたことがなく、<br>
+ランチをして解散するだけの時間。</p>
+
+    <p>それでも<br>
+「彼女としてそのままでいいよ」<br>
+という言葉を頼りに、<br>
+ここまで想い続けてこられた。</p>
+
+    <p>その誠実さは、<br>
+誰にでもできることやないんです。</p>
+
+    <p>まず、あつこ様が一番知りたいことから、<br>
+はっきりお伝えします。</p>
+
+    <p><mark>彼の「恋愛感情はない」という言葉は、</mark><br>
+<mark>心の部分では、おおむね本当です。</mark></p>
+
+    <p>彼の魂を視させていただくと、<br>
+あつこ様と同じアンバーのオーラの奥に、<br>
+こどもたちの暮らしを背負った<br>
+重たい役割が、ずっしりと座っています。</p>
+
+    <p>娘さんのバイトの送迎。<br>
+息子さんのサッカーの送迎。<br>
+そして、家が活動の拠点であること。</p>
+
+    <p>元奥様との同居の中心にあるのは、<br>
+恋ではなく、<br>
+「守ると決めた責任」と、<br>
+長い時間をかけてできた<br>
+暮らしの形なんです。</p>
+
+    <p>本当のことを言い出せなかったのは、<br>
+あつこ様を騙して<br>
+得をしたかったからやない。</p>
+
+    <p>言えば、今の暮らしも、<br>
+あつこ様も、両方失うかもしれない。<br>
+その怖さで、<br>
+言葉が止まっていたんです。</p>
+
+    <p><mark>そして、二人の縁は</mark><br>
+<mark>今も切れていません。</mark></p>
+
+    <p>ただ、この縁は、<br>
+待っているだけでは動かない縁です。</p>
+
+    <p>彼は今の形に慣れていて、<br>
+自分から形を変える力が<br>
+とても弱い人。</p>
+
+    <p>それでも今すぐ、<br>
+他を探す必要はありません。<br>
+けれど、自分を後回しにして<br>
+待ち続けることは、<br>
+もう手放してください。</p>
+
+    <p><strong>年明けに、責める言葉ではなく</strong><br>
+<strong>「話してくれてありがとう」と受け止めて、</strong><br>
+<strong>「春に1日、一緒に過ごしたい」と</strong><br>
+<strong>希望を1つだけ伝えてみてください。</strong></p>
+
+    <p>返事は1週間を目安に待って、<br>
+それでも言葉が返ってこなければ、<br>
+追いかけずに、自分の時間に戻ること。</p>
+
+    <p>もし彼が「今は難しい」<br>
+「少し距離を置きたい」と示したなら、<br>
+その答えは、彼の意思として<br>
+尊重してください。</p>
+
+    <p>判断の目安は2つです。<br>
+来年の春、二人の時間が<br>
+少しでも増えるかどうか。<br>
+2028年、暮らしの話を<br>
+具体的にできるかどうか。</p>
+
+    <p>なぜ3年も、この形が続いてきたのか。<br>
+その理由の1つが、<br>
+あつこ様のオーラに視えています。</p>
+
+    <p>水のオーラが少なく、<br>
+気持ちに霧がかかったまま、<br>
+アンバーの重さだけが<br>
+静かに積もっていたんです。</p>
+
+    <p>次で、詳しくお伝えしますね。</p>
+
+    <div id="elementSentinel"></div>
+
+    <h2 id="sec-1">🔮 あなたについて</h2>
+
+    <h3>【足りないオーラと、整った時の変化】</h3>
+
+    <div class="aura-section aura-earth">
+    <p>あつこ様のオーラを、<br>
+もう一度深く視させていただきました。</p>
+
+    <p>柔らかなアンバーのオーラ。<br>
+畑のように豊かな土。<br>
+先日お伝えしたとおり、<br>
+人を包み込む温かさが、<br>
+あつこ様には自然に備わっています。</p>
+
+    </div>
+
+    <p><strong>ただ、その畑には、</strong><br>
+<strong>水のオーラと銀色のオーラが</strong><br>
+<strong>足りていません。</strong></p>
+
+    <p>水のオーラは、気持ちを流し、<br>
+相手の想いを受け取る力。</p>
+
+    <p>これが少ないと、<br>
+言葉にならない想いが<br>
+胸の奥にたまり続けます。</p>
+
+    <p>彼のインスタのフォロー1つで、<br>
+不安がどんどん膨らんでしまう。<br>
+それは、あつこ様の心が弱いからやなく、<br>
+水のオーラが少ないからなんです。</p>
+
+    <p>銀色のオーラは、区切りをつけ、<br>
+「ここまでは嫌」と線を引く力。</p>
+
+    <p>これが少ないと、<br>
+同じことを何度も考え続け、<br>
+言われた形を、<br>
+そのまま受け入れてしまう。</p>
+
+    <p>そしてもう1つ。<br>
+アンバーのオーラが、<br>
+少し強めに出ています。</p>
+
+    <p>包む力が大きいぶん、<br>
+一人で抱え込み、<br>
+「彼女のままでいい」という形から<br>
+動けなくなってしまうんです。</p>
+
+    <p>この3つが、<br>
+今の苦しさの根っこです。</p>
+
+    <p>3年間、曖昧な形に<br>
+一人で耐えてこられたのも、<br>
+この包む力の大きさがあったからなんです。</p>
+
+    <p>逆に言えば、整えれば変わります。</p>
+
+    <p>水のオーラが巡ると、<br>
+責める言葉ではなく、<br>
+本当の気持ちが<br>
+やわらかく言葉になる。</p>
+
+    <p>銀色のオーラが戻ると、<br>
+「私は二人の時間がほしい」と、<br>
+自分の希望をはっきり伝えられる。</p>
+
+    <p>アンバーの重さがほどけると、<br>
+待つだけの恋から、<br>
+自分から誘える恋に<br>
+変わっていきます。</p>
+
+    <h3>【今の10年の流れと、抱えている問題】</h3>
+
+    <p>今、あつこ様は、<br>
+自分の足でしっかり立ち、<br>
+本来の力が安定して戻ってくる<br>
+時期にいます。</p>
+
+    <p>この10年は、木と火のオーラが巡り、<br>
+大切な人との関係を<br>
+きちんとした形に整えていく<br>
+流れの中にあります。</p>
+
+    <p>そこに今年、<br>
+火のオーラが強く巡り、<br>
+自分を取り戻す力が<br>
+さらに強まりました。</p>
+
+    <p>10年の流れと、今年の流れが<br>
+同じ方向を向いた。</p>
+
+    <p>だから今、<br>
+3年間隠れていた本当のことが、<br>
+表に出てきたんです。</p>
+
+    <p>これは、偶然やないんです。</p>
+
+    <p>曖昧な形に<br>
+自分を合わせ続けるのではなく、<br>
+あつこ様が自分で選び直すために、<br>
+必要な出来事だったんです。</p>
+
+    <h3>【星の流れから視る、なぜ"今"なのか】</h3>
+
+    <p>星の流れを、<br>
+静かに視させていただきました。</p>
+
+    <p>あつこ様の魂の中心には、<br>
+帝王のような品格を持つ星と、<br>
+古い形を壊して作り直せる星が、<br>
+並んで輝いています。</p>
+
+    <p>あつこ様が一番輝くのは、<br>
+誰かに合わせて<br>
+小さくなっている時やなく、<br>
+あつこ様らしくいる時なんです。</p>
+
+    <p>ただ、今巡っている縁の星は、<br>
+情熱と縁が<br>
+複雑に絡み合いやすいもの。</p>
+
+    <p>強く惹かれ合うのに、<br>
+すっきりしない縁に<br>
+巻き込まれやすい流れです。</p>
+
+    <p>そして今年、<br>
+変化と気づきの星、<br>
+そして喜びを運ぶ星が<br>
+巡ってきました。</p>
+
+    <p>絡まった縁の中にいたあつこ様に、<br>
+隠れていたことを明らかにする光が<br>
+届いたんです。</p>
+
+    <p>つらい出来事に見えて、<br>
+これは絡まった縁の糸をほどき、<br>
+本物の形へ整え直すための<br>
+入り口なんです。</p>
+
+    <h3>【これから、どうなっていくか】</h3>
+
+    <p>来年は、自分らしさが少し揺らいで、<br>
+彼に合わせすぎてしまいやすい年です。</p>
+
+    <p>アンバーの重さが積もりやすいので、<br>
+自分の時間を先に守ることが<br>
+大切になります。</p>
+
+    <p>2028年は、<br>
+少なかった銀色のオーラと水のオーラが、<br>
+年として巡ってきます。</p>
+
+    <p>気持ちが揺れやすい年でもありますが、<br>
+暮らし方やこれからのことを<br>
+現実的に話しやすくなる。</p>
+
+    <p>そして2029年に向かって、<br>
+恋愛と結婚の縁、<br>
+助けてくれる人とのご縁を運ぶ<br>
+星の流れへ切り替わっていきます。</p>
+
+    <p>このまま何もしなければ、<br>
+「ランチして解散」の形のまま、<br>
+彼の中で、あつこ様とのこれからが<br>
+後回しのまま固まっていく流れです。</p>
+
+    <p>けれど、オーラを整え、<br>
+自分の希望を言葉にしていけば、<br>
+<mark>2028年の後半から2029年にかけて、</mark><br>
+<mark>一緒になっていく流れが</mark><br>
+<mark>見え始めます。</mark></p>
+
+    <p>道は、まだ閉じていません。</p>
+
+    <div id="guardianSentinel"></div>
+
+    <h2 id="sec-2">🔮 お相手について</h2>
+
+    <h3>【彼のオーラと、足りないもの】</h3>
+
+    <div class="aura-section aura-earth">
+    <p>彼を、もう一度<br>
+霊視させていただきました。</p>
+
+    <p>あつこ様と同じ、<br>
+柔らかなアンバーのオーラ。</p>
+
+    <p>守ると決めたものを、<br>
+黙って守り続ける人です。</p>
+
+    </div>
+
+    <p>彼のオーラには、<br>
+木も、火も、アンバーも、<br>
+銀色も、水も、<br>
+少しずつ揃っています。</p>
+
+    <p>ただ、大きく偏るものはなく、<br>
+どれも控えめ。</p>
+
+    <p>だから誰に対しても角を立てず、<br>
+まわりの和を保とうとする。</p>
+
+    <p>その結果、誰にも<br>
+はっきりしたことを言えない人なんです。</p>
+
+    <p>その中で、火のオーラだけが<br>
+少し強めに出ています。</p>
+
+    <p>彼にとっての火は、<br>
+家と居場所を守る気持ち。</p>
+
+    <p>家のこと、活動のこと、<br>
+こどもたちの予定が、<br>
+いつも一番前に来てしまう。</p>
+
+    <p>そして彼の魂の芯には、<br>
+人の痛みがわかる繊細さがあります。</p>
+
+    <p>揉めること、<br>
+誰かを傷つけることを、<br>
+人一倍怖がる人。</p>
+
+    <p>楽しいことや食べることが好きな、<br>
+穏やかな魂でもあります。</p>
+
+    <p>楽しい時間は分け合えても、<br>
+重い話になると、<br>
+本音をしまい込んでしまう。</p>
+
+    <p>誕生日のメッセージが<br>
+既読のままだったのも、<br>
+将来の話になると黙ってしまうのも、<br>
+怒りや無関心からではありません。</p>
+
+    <p>その話になると、<br>
+どう答えても誰かを傷つける気がして、<br>
+言葉が止まってしまう。</p>
+
+    <p>彼は、すぐに言葉にできない人なんです。</p>
+
+    <h3>【今の彼の時期と、行動の関係】</h3>
+
+    <p>今年と来年は、<br>
+火のオーラが強く巡る年。</p>
+
+    <p>もともと火が少し強めの彼は、<br>
+さらに家と居場所を守る方向へ、<br>
+気持ちが傾いています。</p>
+
+    <p>外に向かって動く力は弱く、<br>
+「今の暮らしは崩せない」と<br>
+考え込んでしまいやすい時期です。</p>
+
+    <p>今の彼は、心を大きく開いている<br>
+時期ではありません。</p>
+
+    <p>ただ、責められさえしなければ、<br>
+受け入れる余地はある。<br>
+安心できる相手には、<br>
+少しずつ動ける人です。</p>
+
+    <p>1日デートができないこと。<br>
+活動の日が優先され、<br>
+会えない週末があること。</p>
+
+    <p><mark>それは、あつこ様が</mark><br>
+<mark>軽く見られているからやないんです。</mark></p>
+
+    <p>今の彼が、<br>
+家を守る方向に強く傾く時期に<br>
+いるからなんです。</p>
+
+    <h3>【星の流れから視る、彼の今】</h3>
+
+    <p>二人の縁を、<br>
+星の流れから視ました。</p>
+
+    <p>あつこ様の縁には、<br>
+ありきたりな形にはおさまらない、<br>
+魂と魂でつながる星が巡っています。</p>
+
+    <p>形がはっきりしないまま<br>
+3年を過ごせたのも、<br>
+この縁が、形より心で<br>
+つながってきたからなんです。</p>
+
+    <p>ただ、同じ縁の中に、<br>
+自分を差し出しすぎてしまう流れも<br>
+巡っています。</p>
+
+    <p>彼のために自分を後回しにしすぎると、<br>
+あつこ様の方が<br>
+すり減ってしまいます。</p>
+
+    <p>そして、この縁は動くことで開く縁。</p>
+
+    <p>一緒に過ごす場所や、<br>
+過ごし方が変わることで、<br>
+前に進んでいきます。</p>
+
+    <p>一方で、暮らしと住まいの形には、<br>
+時間がかかりやすい星の流れもあります。</p>
+
+    <p>「いずれ一緒に住もう」という話は、<br>
+急がなくていい。</p>
+
+    <p><strong>住む話より先に、</strong><br>
+<strong>1日一緒に過ごすことを</strong><br>
+<strong>積み上げていく段階なんです。</strong></p>
+
+    <p>そこに、二人とも<br>
+相手の出方を待ちやすいことが重なって、<br>
+ランチをして解散する形が<br>
+3年続いてきました。</p>
+
+    <p>いまは、すれ違いやすい<br>
+星の流れの中にいるんです。</p>
+
+    <h3>【彼の目に映る「あつこ様」、これからの変化】</h3>
+
+    <p>今、彼の目に映るあつこ様には、<br>
+少し霧がかかっています。</p>
+
+    <p>水のオーラが少ないぶん、<br>
+不安がそのまま表に出て、<br>
+彼からは<br>
+「責められるかもしれない人」に<br>
+映ってしまっているように視えます。</p>
+
+    <p>本当のことを打ち明けたあと、<br>
+彼の肩の荷は、<br>
+少し下りているように視えます。</p>
+
+    <p>同時に、<br>
+「これで嫌われたらどうしよう」と、<br>
+あつこ様の出方を<br>
+うかがっているところもある。</p>
+
+    <p>あつこ様のオーラが整い、<br>
+やわらかい言葉で<br>
+受け止められるようになると、<br>
+彼の目に映るあつこ様も<br>
+変わっていきます。</p>
+
+    <p>「責めてくる人」ではなく、<br>
+「一緒にいると落ち着く人」として。</p>
+
+    <p>そして2028年、<br>
+彼の側にも、<br>
+気持ちを言葉にしやすい<br>
+銀色のオーラが巡ってきます。</p>
+
+    <p>あつこ様が整えてきたものと、<br>
+その流れが重なった時、<br>
+二人の間に、<br>
+これからの話が生まれやすくなる。</p>
+
+    <p><strong>彼を変えようとしなくていいんです。</strong></p>
+
+    <p>あつこ様が整うと、<br>
+二人の間の空気が<br>
+変わっていきます。</p>
+
+    <div id="deitySentinel"></div>
+
+    <h2 id="sec-3">🔮 あなたのオーラの調整方法</h2>
+
+    <p>あつこ様のオーラを整える方法を、<br>
+2つお伝えします。</p>
+
+    <h3>【水のオーラを補う、夜のお湯】</h3>
+
+    <p>水のオーラは、気持ちを流す力。<br>
+これが少ないと、<br>
+夜にインスタを開いては、<br>
+考えが同じところを回ってしまう。</p>
+
+    <p>年明けは、冬の水が季節として巡る時期。<br>
+今から始めると、よく馴染みます。</p>
+
+    <p class="point">・<strong>湯船に10分、その日のモヤモヤをお湯に流すつもりで浸かる</strong><br>
+・不安になったら、スマホより先にコップ1杯の水を飲む</p>
+
+    <p>整ってくると、インスタを開く夜が減り、<br>
+胸のざわつきが早く静まっていきます。</p>
+
+    <h3>【アンバーの重さを、木のオーラでほぐす】</h3>
+
+    <p>木のオーラは、固まった土をほぐし、<br>
+動き出す力を運んでくれます。</p>
+
+    <p>アンバーが少し強めの今、<br>
+抱え込んで待つことに慣れた心を、<br>
+春に強まる木のオーラがほどいてくれます。</p>
+
+    <p class="point">・週に1度、公園や並木道を20分ほど歩く<br>
+・<strong>彼の予定を聞く前に、自分の予定を1つ先に入れる</strong></p>
+
+    <p>整ってくると、<br>
+自分から「この日に行きたい」と<br>
+誘える自分に戻っていきます。</p>
+
+    <h2 id="sec-4">🔮 あつこ様が聞きたかったこと</h2>
+
+    <p>同居のこと、<br>
+このまま想い続けてよいか、<br>
+他を探すべきかは、<br>
+先ほどお伝えしたとおりです。</p>
+
+    <p>そして、インスタのフォローのこと。</p>
+
+    <p>デートグルメや、<br>
+愛知のデートスポット。</p>
+
+    <p>それを見つけた時、<br>
+胸がざわっとしたこと、<br>
+よくわかります。</p>
+
+    <p><mark>けれど、彼のオーラに、</mark><br>
+<mark>他の女性の強い影は視えません。</mark></p>
+
+    <p>彼はもともと、<br>
+食べることや楽しい場所への関心が<br>
+強い魂。</p>
+
+    <p>情報を集めること自体が楽しくて、<br>
+興味の範囲で動いている面が<br>
+大きいんです。</p>
+
+    <p>その中には、<br>
+あつこ様と行ける場所を、<br>
+自分でも気づかないうちに探している面も<br>
+視えています。</p>
+
+    <p><strong>だから、見張るように確かめるより、</strong><br>
+<strong>あつこ様の方から、</strong><br>
+<strong>楽しい場所に誘ってみてください。</strong></p>
+
+    <p>「最近気になってるお店があるんだ」と、<br>
+軽い話題から。</p>
+
+    <p>それが、いちばん答えに近づく<br>
+方法なんです。</p>
+
+    <h3>【これからの流れ】</h3>
+
+    <p>年明けは、溜めてきた言葉が<br>
+やわらかく出やすい時期。</p>
+
+    <p>春は、二人の時間を組み直す<br>
+きっかけが生まれやすくなります。</p>
+
+    <p>2028年の後半から2029年にかけて、<br>
+一緒になっていく流れが見え始めます。</p>
+
+    <h2 id="sec-5">最後に</h2>
+
+    <p>3年間、一人の人を想い続けてきた心は、<br>
+畑のようなアンバーのオーラが持つ、<br>
+深い誠実さそのものです。</p>
+
+    <p>私には視えています。</p>
+
+    <p>木のオーラが満ちる春の中で、<br>
+「1日、一緒に過ごしたい」と<br>
+自分の言葉で伝え終えて、<br>
+肩の力がふっと抜けている<br>
+あつこ様の姿が。</p>
+
+    <p>その一歩を、<br>
+ずっと見守っています。</p>
+
+    <div class="sign-box">
+<p>心からの愛と光を込めて。<br>
+かな</p>
+</div>
+</div>
+
+<script>
+(function () {
+    var kanaBg = document.getElementById('kanaBg');
+    var elementBg = document.getElementById('elementBg');
+    var deityBg = document.getElementById('deityBg');
+    var doorBg = document.getElementById('doorBg');
+
+    var stages = [
+        { el: document.getElementById('kanaSentinel'), bg: kanaBg },
+        { el: document.getElementById('elementSentinel'), bg: elementBg },
+        { el: document.getElementById('guardianSentinel'), bg: deityBg },
+        { el: document.getElementById('deitySentinel'), bg: doorBg }
+    ].filter(function (stage) { return !!stage.el; });
+    if (!stages.length) return;
+
+    var layers = [kanaBg, elementBg, deityBg, doorBg];
+    function show(active) {
+        layers.forEach(function (el) {
+            if (el === active) el.classList.add('is-visible');
+            else el.classList.remove('is-visible');
+        });
+    }
+
+    function onScroll() {
+        var trigger = window.innerHeight * 0.65;
+        var active = null;
+        for (var i = 0; i < stages.length; i++) {
+            if (stages[i].el.getBoundingClientRect().top < trigger) {
+                active = stages[i].bg;
+            }
+        }
+        show(active);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+})();
+</script>
+</body>
+</html>
