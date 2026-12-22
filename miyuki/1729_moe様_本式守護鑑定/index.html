@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) : GA4 計測 [GA4-MIYUKI] -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JHLDFT6DR7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-JHLDFT6DR7');
+    </script>
+    <title>moe様　本式守護鑑定</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', serif;
+            background: linear-gradient(135deg, #1a1a3e 0%, #0f0f2e 50%, #1a1a3e 100%);
+            color: #e8e8f0;
+            line-height: 2;
+            padding: 20px;
+            min-height: 100vh;
+            font-size: 17px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(15, 15, 46, 0.7);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(100, 100, 200, 0.2),
+                        inset 0 0 60px rgba(100, 100, 200, 0.05);
+            border: 1px solid rgba(200, 200, 255, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #a8b8ff;
+            font-size: 2em;
+            margin-bottom: 90px;
+            text-shadow: 0 0 20px rgba(168, 184, 255, 0.5);
+            letter-spacing: 0.1em;
+        }
+
+        h2 {
+            color: #c8d0ff;
+            font-size: 1.5em;
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(168, 184, 255, 0.3);
+            letter-spacing: 0.05em;
+        }
+
+        .oracle-message {
+            background: linear-gradient(135deg, rgba(60, 60, 120, 0.3), rgba(40, 40, 100, 0.3));
+            border: 2px solid rgba(168, 184, 255, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 20px rgba(100, 100, 200, 0.2);
+            position: relative;
+        }
+
+        .oracle-message::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 30px;
+            background: #1a1a3e;
+            padding: 0 15px;
+        }
+
+        .guardian-image {
+            max-width: 400px;
+            width: 100%;
+            height: auto;
+            margin: 30px auto;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(168, 184, 255, 0.3);
+        }
+
+        .oracle-message p {
+            margin: 15px 0;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(30, 30, 70, 0.3);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .emoji-header {
+            font-size: 1.8em;
+            margin: 40px 0 20px;
+            color: #c8d0ff;
+            text-align: left;
+        }
+
+        .guardian {
+            text-align: center;
+            font-size: 1.3em;
+            color: #a8b8ff;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(168, 184, 255, 0.1);
+            border-radius: 10px;
+            text-shadow: 0 0 15px rgba(168, 184, 255, 0.4);
+        }
+
+        ul {
+            list-style: none;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        ul li {
+            margin: 20px 0;
+            color: #e8e8f0;
+        }
+
+        .closing {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px 15px;
+            background: rgba(60, 60, 120, 0.2);
+            border-radius: 15px;
+            font-size: 1.1em;
+            line-height: 2;
+        }
+
+        .signature {
+            text-align: right;
+            font-size: 1.3em;
+            color: #c8d0ff;
+            margin-top: 30px;
+        }
+
+        .cover-page {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin: -20px;
+            margin-bottom: 0;
+        }
+
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('../鑑定画像/鳥居.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .cover-title {
+            font-size: 2.5em;
+            color: #a8b8ff;
+            margin-bottom: 90px;
+            text-shadow: 0 0 30px rgba(168, 184, 255, 0.8);
+            letter-spacing: 0.2em;
+            font-weight: bold;
+        }
+
+        .cover-subtitle {
+            font-size: 2em;
+            color: #ffd966;
+            margin-bottom: 40px;
+            text-shadow: 0 0 25px rgba(255, 217, 102, 0.6);
+            letter-spacing: 0.15em;
+            font-weight: bold;
+        }
+
+        .cover-name {
+            font-size: 1.8em;
+            color: #c8d0ff;
+            text-shadow: 0 0 20px rgba(200, 208, 255, 0.7);
+            letter-spacing: 0.1em;
+            font-weight: bold;
+        }
+
+        .toc {
+            background: rgba(30, 30, 70, 0.5);
+            border: 1px solid rgba(168, 184, 255, 0.3);
+            border-radius: 15px;
+            padding: 30px 25px;
+            margin: 40px 0;
+        }
+        .toc-title {
+            text-align: center;
+            color: #ffd966;
+            font-size: 1.3em;
+            margin-bottom: 25px;
+            letter-spacing: 0.15em;
+            text-shadow: 0 0 15px rgba(255, 217, 102, 0.4);
+        }
+        .toc ol {
+            list-style: none;
+            counter-reset: toc;
+            padding: 0;
+            margin: 0;
+        }
+        .toc li {
+            counter-increment: toc;
+            margin: 0;
+            border-bottom: 1px dashed rgba(168, 184, 255, 0.2);
+        }
+        .toc li:last-child { border-bottom: none; }
+        .toc a {
+            display: block;
+            padding: 14px 8px 14px 40px;
+            color: #e8e8f0;
+            text-decoration: none;
+            position: relative;
+            font-size: 1.05em;
+            transition: color 0.2s, background 0.2s;
+        }
+        .toc a::before {
+            content: counter(toc, decimal-leading-zero);
+            position: absolute;
+            left: 8px;
+            top: 14px;
+            color: #ffd966;
+            font-size: 0.9em;
+            letter-spacing: 0.05em;
+        }
+        .toc a:hover, .toc a:active {
+            color: #ffd966;
+            background: rgba(168, 184, 255, 0.08);
+        }
+        html { scroll-behavior: smooth; }
+        :target { scroll-margin-top: 20px; }
+
+        @media (max-width: 768px) {
+            body {
+                font-size: 15px;
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px 10px;
+            }
+
+            h1 {
+                font-size: 1.3em;
+            }
+
+            h2 {
+                font-size: 1.2em;
+            }
+
+            .oracle-message,
+            .section {
+                padding: 15px 10px;
+            }
+
+            .guardian-image {
+                max-width: 100%;
+            }
+
+            .cover-page {
+                margin: -10px;
+                margin-bottom: 0;
+            }
+
+            .cover-title {
+                font-size: 1.6em;
+            }
+
+            .cover-subtitle {
+                font-size: 1.3em;
+            }
+
+            .cover-name {
+                font-size: 1.2em;
+            }
+
+            .toc {
+                padding: 20px 15px;
+            }
+
+            .toc-title {
+                font-size: 1.1em;
+            }
+
+            .toc a {
+                font-size: 0.95em;
+                padding: 12px 6px 12px 36px;
+            }
+        }
+
+        /* ===== 演出：元素の背景（冒頭〜守護神登場まで） ===== */
+        .element-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -4;
+            background-image: url("../鑑定画像/大地.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            filter: blur(1.5px) brightness(0.85);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.4s ease;
+        }
+        .element-bg.is-visible { opacity: 0.4; }
+
+        /* ===== 演出：守護神の背景（守護神登場〜本式内容の手前まで） ===== */
+        .deity-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background-image: url("../鑑定画像/猿田彦命.png");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center 18%;
+            filter: blur(1.5px) brightness(0.85);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.4s ease;
+        }
+        .deity-bg.is-visible { opacity: 0.4; }
+
+        /* ===== 演出：扉の背景（本式内容〜結びまで） ===== */
+        .door-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background-image: url("../鑑定画像/ドア2.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            filter: blur(1.5px) brightness(0.85);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.4s ease;
+        }
+        .door-bg.is-visible { opacity: 0.4; }
+
+        /* ===== 演出：今後の流れ 季節背景 ===== */
+        .season-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -4;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            filter: blur(1.5px) brightness(0.85);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.4s ease;
+        }
+        .season-bg.is-visible { opacity: 0.4; }
+        #seasonWinterBg { background-image: url("../鑑定画像/冬.jpg"); }
+        #seasonSpringBg { background-image: url("../鑑定画像/春.jpg"); }
+
+        /* ===== 演出：パワーストーン背景 ===== */
+        .stone-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -4;
+            background-image: url("../素材/ムーンストーン.png");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            filter: blur(1.5px) brightness(0.85);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.4s ease;
+        }
+        .stone-bg.is-visible { opacity: 0.4; }
+
+        .deity-veil {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse at 50% 20%, rgba(15, 15, 46, 0.04) 0%, rgba(15, 15, 46, 0.15) 60%, rgba(15, 15, 46, 0.25) 100%),
+                linear-gradient(180deg, rgba(15, 15, 46, 0.06) 0%, rgba(15, 15, 46, 0.18) 100%);
+        }
+
+        /* ===== 演出：花びら ===== */
+        #petals {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ===== 読みやすさ調整（2026-10-21） ===== */
+        :root { --gap: 56px; }
+        mark {
+            background: linear-gradient(transparent 58%, rgba(255, 217, 102, 0.38) 58%);
+            color: #fff6d8;
+            padding: 0 2px;
+        }
+        strong { color: #ffe9a8; font-weight: 700; }
+        .summary-box {
+            background: rgba(30, 30, 70, 0.5);
+            border: 1px solid rgba(255, 217, 102, 0.35);
+            border-radius: 14px;
+            padding: 24px 16px 8px;
+            margin: 0 0 var(--gap);
+        }
+        .summary-title {
+            text-align: center;
+            color: #ffd966;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+            margin-bottom: 4px;
+        }
+        ul.summary-list { margin: 0; }
+        ul.summary-list li {
+            margin: 0;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255, 217, 102, 0.18);
+        }
+        ul.summary-list li:last-child { border-bottom: none; }
+        ul.summary-list li::before {
+            content: '✦';
+            display: block;
+            color: #ffd966;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+        .month-title {
+            color: #ffd966;
+            font-size: 1.25em;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            margin-bottom: 28px;
+        }
+        .section.key-month {
+            border: 2px solid rgba(255, 217, 102, 0.7);
+            background: rgba(60, 50, 20, 0.28);
+            box-shadow: 0 0 24px rgba(255, 217, 102, 0.15);
+        }
+        ul.shrine-list { margin: 0 0 var(--gap); }
+        ul.shrine-list li { margin: 0; padding: 10px 0; border-bottom: 1px dashed rgba(168, 184, 255, 0.2); }
+        ul.shrine-list li:last-child { border-bottom: none; }
+        .shrine-name { display: block; color: #f0f0ff; font-weight: bold; }
+        .shrine-addr { display: block; font-size: 0.85em; color: #b8bce0; }
+        .stone-card {
+            background: rgba(30, 30, 70, 0.55);
+            border: 1px solid rgba(255, 217, 102, 0.45);
+            border-radius: 16px;
+            padding: 10px 18px;
+            margin: 0 0 var(--gap);
+            box-shadow: 0 6px 24px rgba(255, 217, 102, 0.1);
+        }
+        ul.stone-list { margin: 0; }
+        ul.stone-list li { margin: 0; padding: 20px 0; border-top: 1px dashed rgba(255, 217, 102, 0.22); }
+        ul.stone-list li:first-child { border-top: none; }
+        .stone-dot {
+            display: inline-block; width: 13px; height: 13px; border-radius: 50%;
+            margin-right: 8px; vertical-align: middle;
+            box-shadow: inset 0 -2px 3px rgba(0,0,0,0.25), 0 0 8px rgba(255,255,255,0.15);
+        }
+        .stone-dot.carnelian { background: radial-gradient(circle at 35% 35%, #ffc49a, #d4541f); }
+        .stone-dot.citrine { background: radial-gradient(circle at 35% 35%, #fff4c2, #e2b021); }
+        .stone-dot.jade { background: radial-gradient(circle at 35% 35%, #c9f0d8, #3f9a68); }
+        .stone-dot.amber { background: radial-gradient(circle at 35% 35%, #ffe2a0, #c47a14); }
+        .stone-dot.rose { background: radial-gradient(circle at 35% 35%, #ffe6ee, #e59bb4); }
+        .stone-dot.moonstone { background: radial-gradient(circle at 35% 35%, #ffffff, #b8c4e6); }
+        .stone-dot.aquamarine { background: radial-gradient(circle at 35% 35%, #e0f6ff, #5fb4d8); }
+        .stone-dot.quartz { background: radial-gradient(circle at 35% 35%, #ffffff, #cfd8e0); }
+        .stone-dot.smoky { background: radial-gradient(circle at 35% 35%, #d9cfc4, #6b5a4e); }
+        .stone-dot.tigereye { background: radial-gradient(circle at 35% 35%, #f0d08a, #8a5a1a); }
+        .stone-name { color: #ffd966; font-weight: bold; letter-spacing: 0.05em; }
+        .stone-desc { display: block; margin-top: 4px; }
+        .cta-box {
+            border-top: 1px solid rgba(255, 217, 102, 0.3);
+            margin-top: 10px;
+            padding-top: 26px;
+        }
+        .cta-box p { margin-bottom: 14px; }
+        .cta-word {
+            color: #ffd966;
+            font-size: 1.7em;
+            font-weight: bold;
+            letter-spacing: 0.15em;
+            text-shadow: 0 0 18px rgba(255, 217, 102, 0.45);
+        }
+        @media (max-width: 768px) {
+            :root { --gap: 34px; }
+            body { font-size: 16px; }
+            .cta-word { font-size: 1.5em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="element-bg" id="elementBg"></div>
+    <div class="deity-bg" id="deityBg"></div>
+    <div class="door-bg" id="doorBg"></div>
+    <div class="season-bg" id="seasonWinterBg"></div>
+    <div class="season-bg" id="seasonSpringBg"></div>
+    <div class="stone-bg" id="stoneBg"></div>
+    <div class="deity-veil"></div>
+    <canvas id="petals"></canvas>
+
+    <!-- 表紙 -->
+    <div class="cover-page">
+        <div class="cover-content">
+            <h1 class="cover-title">本式守護霊視鑑定書</h1>
+            <h2 class="cover-subtitle">まず、私から選ぶ道</h2>
+            <p class="cover-name">moe様</p>
+        </div>
+    </div>
+
+    <!-- 本文 -->
+    <div class="container">
+
+        <!-- 目次 -->
+        <nav class="toc">
+            <div class="toc-title">― 目 次 ―</div>
+            <ol>
+                <li><a href="#sec-path">あなたが歩いてきた道</a></li>
+                <li><a href="#sec-now">今のmoe様</a></li>
+                <li><a href="#sec-god">あなたの守護神</a></li>
+                <li><a href="#sec-future">あなたの未来に視えるもの</a></li>
+                <li><a href="#sec-1">1. 仕事が動く時期</a></li>
+                <li><a href="#sec-2">2. 今の場所とのご縁</a></li>
+                <li><a href="#sec-3">3. 直感を信じる力</a></li>
+                <li><a href="#sec-4">4. 守護を高める方法</a></li>
+                <li><a href="#sec-flow">今後の5ヶ月</a></li>
+                <li><a href="#sec-2027">2027年の一年</a></li>
+                <li><a href="#sec-bonus">もう少し先に視えていること</a></li>
+                <li><a href="#sec-guardian">守護を受け取る方法</a></li>
+                <li><a href="#sec-stone">あなたと響き合うパワーストーン</a></li>
+                <li><a href="#sec-closing">結びの言葉</a></li>
+            </ol>
+        </nav>
+
+        <div id="elementSentinel"></div>
+        <div class="oracle-message">
+            <p style="margin-bottom: var(--gap);">moe様</p>
+            <p style="margin-bottom: var(--gap);">本式守護鑑定をお受けいただき<br>本当にありがとうございます。</p>
+            <div class="summary-box">
+            <p class="summary-title">【今回の鑑定のまとめ】</p>
+            <ul class="summary-list">
+                <li>2027年2月に話が動き出し、3月に納得できる会社とのご縁が結ばれます</li>
+                <li>合うのは、医薬品や健康の製品をつくる会社で品質を守るお仕事です</li>
+                <li>週2〜3日の在宅を組み込む働き方が合い、年収は2年目から上向きます</li>
+                <li>「ここじゃない」という直感は、ほとんど外れません。信じて大丈夫です</li>
+                <li>住まいは鎌倉・逗子のあたりが合っています。合図の言葉は「まず、私から」</li>
+            </ul>
+            </div>
+            <p style="margin-bottom: var(--gap);">「自分の直感力を<br>どこまで信じていいか分からず<br>悩むことがあります」</p>
+            <p style="margin-bottom: var(--gap);">いただいたこの言葉を読んだとき<br>moe様がどれほど長いあいだ<br>周りの期待に応えながら<br>ご自分の心の声を<br>確かめ続けてこられたのか<br>その重みがまっすぐ胸に届きました。</p>
+            <p style="margin-bottom: var(--gap);">今回、moe様の守護神とつながり<br>霊視を進めていくと<br>守護神は何度も同じところへ<br>私の意識を引き戻してきました。</p>
+            <p style="margin-bottom: var(--gap);">「どうして私の答えは<br>いつも最後に回ってしまうのか」</p>
+            <p style="margin-bottom: var(--gap);">moe様がずっと心の奥で抱えてきた<br>その問いの答えが、そこにありました。</p>
+            <p style="margin-bottom: 0;">その答えにたどり着くために<br>まずはmoe様が歩いてきた道から<br>お伝えしていきますね。</p>
+        </div>
+
+        <h2 id="sec-path">【あなたが歩いてきた道】</h2>
+        <div class="section">
+            <p style="margin-bottom: var(--gap);">霊視の中で最初に視えたのは<br>机に向かう、若い頃のmoe様の背中でした。</p>
+            <p style="margin-bottom: var(--gap);">試験を前にした夜遅く<br>同じページを何度も開き直し<br>「本当にこれで合っているか」と<br>一つずつ確かめている背中です。</p>
+            <p style="margin-bottom: var(--gap);">子どもの頃のmoe様は<br>知りたいことがあると<br>納得するまで一人で調べる子でした。</p>
+            <p style="margin-bottom: var(--gap);">10代の半ばからは<br>クラスや部活で役目を任され<br>「moeなら大丈夫」と<br>周りから頼られるようになりました。</p>
+            <p style="margin-bottom: var(--gap);">薬の道を選んでからの日々は<br>覚えることも確かめることも<br>人の何倍もある毎日。</p>
+            <p style="margin-bottom: var(--gap);">それでもmoe様は<br>一つも手を抜かずに積み上げて<br>薬剤師という専門の道を<br>ご自分の力で手に入れました。</p>
+            <p style="margin-bottom: var(--gap);">20代の半ばからは<br>一つの間違いも許されない現場で<br>処方の一つひとつを確かめ<br>弱音を誰にも見せずに<br>走り続けてこられました。</p>
+            <p style="margin-bottom: var(--gap);">霊視を進めると<br>そんなmoe様の周りには<br>広くどっしりと温かな<br>大地のブラウンのオーラが<br>いつも満ちていました。</p>
+            <p style="margin-bottom: var(--gap);">周りの人が安心して<br>そばに荷物を置いていけるのは<br>moe様が大地のように<br>どんと構えていてくれたからです。</p>
+            <p style="margin-bottom: var(--gap);">そして27歳を過ぎた頃から<br>胸の奥で「ここじゃない」という<br>小さな声が聞こえ始めました。</p>
+            <p style="margin-bottom: var(--gap);">今、moe様が持っている<br>専門の知識も、確かめる力も<br>この歩みの上に積み上がったものです。</p>
+            <p style="margin-bottom: var(--gap);">ただ、その背中を視ていて<br>一つ気づいたことがあります。</p>
+            <p style="margin-bottom: 0;">moe様は、ずっと<br>人の荷物を先に運んで<br>ご自分の荷物を<br>いつも最後に回してきた人なのです。</p>
+        </div>
+
+        <h2 id="sec-now">【今のmoe様】</h2>
+        <div class="section">
+            <p style="margin-bottom: var(--gap);">その歩き方は<br>今のmoe様にもそのまま続いています。</p>
+            <p style="margin-bottom: var(--gap);">職場で「これもお願いできる？」と<br>声をかけられると<br>手元の作業を止めてでも<br>先に引き受けていませんか。</p>
+            <p style="margin-bottom: var(--gap);">そして、ご自分の仕事は<br>みんなが帰ったあとに<br>一人で片づけている。</p>
+            <p style="margin-bottom: var(--gap);">何かを決めるときも<br>条件や口コミを何度も見比べて<br>「もう少し調べてから」と<br>答えを先へ送っているはずです。</p>
+            <p style="margin-bottom: var(--gap);">本当は、最初に見た瞬間に<br>「これは違う」と<br>分かっていることも多いのに。</p>
+            <p style="margin-bottom: var(--gap);">休みの日は<br>まず家のことや用事を片づけて<br>好きなことはそのあとに。</p>
+            <p style="margin-bottom: var(--gap);">そう思っているうちに<br>気づけば窓の外が<br>暗くなっている日が<br>何度もあったのではないでしょうか。</p>
+            <p style="margin-bottom: var(--gap);">頼まれたら、先に引き受ける。</p>
+            <p style="margin-bottom: var(--gap);">決めるのは、根拠が揃ってから。</p>
+            <p style="margin-bottom: var(--gap);">好きなことは、用事のあとで。</p>
+            <p style="margin-bottom: var(--gap);">どれもmoe様の誠実さです。</p>
+            <p style="margin-bottom: var(--gap);">人を困らせたくない。</p>
+            <p style="margin-bottom: var(--gap);">間違ったことをしたくない。</p>
+            <p style="margin-bottom: var(--gap);">その真っすぐな思いが<br>moe様を支えてきました。</p>
+            <p style="margin-bottom: var(--gap);">臆病なのではありません。</p>
+            <p style="margin-bottom: var(--gap);">でも、この3つには<br>共通していることがあります。</p>
+            <p style="margin-bottom: var(--gap);">どれも、moe様ご自身の声を<br>一番最後の順番に置いているのです。</p>
+            <p style="margin-bottom: var(--gap);">それが長く続いた結果<br>一つの癖ができていました。</p>
+            <p style="margin-bottom: var(--gap);">「自分の声を<br>いつも後回しにしてしまう癖」です。</p>
+            <p style="margin-bottom: var(--gap);">「どっちでもいいよ」と<br>先に相手に選んでもらう。</p>
+            <p style="margin-bottom: var(--gap);">心の中で答えが出ていても<br>まず周りの意見を聞いてしまう。</p>
+            <p style="margin-bottom: var(--gap);">疲れていても「あと少し」と<br>自分の休みを後ろへずらす。</p>
+            <p style="margin-bottom: var(--gap);">志望の理由を書くときも<br>会社が求めることから書き始めて<br>ご自分の思いは最後の一行になる。</p>
+            <p style="margin-bottom: var(--gap);">思い当たるところはありませんか？</p>
+            <p style="margin-bottom: var(--gap);">実はこの癖こそが<br>冒頭でお伝えした<br>守護神が何度も私の意識を<br>引き戻したところです。</p>
+            <p style="margin-bottom: 0;">今回の鑑定の<br>すべての鍵になります。</p>
+        </div>
+
+        <div id="guardianSentinel"></div>
+        <div class="oracle-message" id="sec-god">
+            <p style="margin-bottom: var(--gap);">では、そんなmoe様を<br>守護しているのは<br>どんな神様なのか。</p>
+            <p style="margin-bottom: var(--gap);">moe様を守っているのは<br><span style="color: #ffd966;">猿田彦命</span>（さるたひこのみこと）。</p>
+            <p style="margin-bottom: var(--gap);">はるか昔、天照大御神の孫である<br>邇邇芸命（ににぎのみこと）が<br>天から地上へ降りようとしたときのお話です。</p>
+            <p style="margin-bottom: var(--gap);">天から地上へ続く道が<br>いくつにも分かれる場所<br>天の八衢（あめのやちまた）に<br>一柱の神様が立っていました。</p>
+            <p style="margin-bottom: var(--gap);">その神様は、上は天の国を<br>下は地上の国を照らし<br>大きな目は鏡のように<br>光り輝いていたと伝えられています。</p>
+            <p style="margin-bottom: var(--gap);">天の神々は驚き<br>天宇受売命（あめのうずめのみこと）に<br>「あの神が誰なのか、尋ねてきなさい」と<br>命じました。</p>
+            <p style="margin-bottom: var(--gap);">するとその神様は<br>こう答えました。</p>
+            <p style="margin-bottom: var(--gap);">「私は地上の国の神<br>猿田彦と申します。</p>
+            <p style="margin-bottom: var(--gap);">天の御子が降りてこられると聞き<br>道案内としてお仕えするために<br>お迎えに参りました」</p>
+            <p style="margin-bottom: var(--gap);">誰かに呼ばれたのではありません。</p>
+            <p style="margin-bottom: var(--gap);">御子が迷わないように<br>自分から分かれ道に立ち<br>道を照らして待っていたのです。</p>
+            <p style="margin-bottom: var(--gap);">そして猿田彦命は<br>御子の一行の先頭に立ち<br>高千穂の峰まで<br>迷うことなく導きました。</p>
+            <p style="margin-bottom: var(--gap);">これが、道を開き<br>人を導く神様として<br>今も道の神、旅の神として<br>各地で祀られている理由です。</p>
+            <p style="margin-bottom: var(--gap);">人が迷わないように先に立ち<br>大切な人の道を照らしてきた。</p>
+            <p style="margin-bottom: var(--gap);">まるでmoe様そのもののような<br>神様です。</p>
+            <p style="margin-bottom: var(--gap);">でも、ここからが大切なところです。</p>
+            <p style="margin-bottom: var(--gap);">御子を高千穂へ送り届けたあと<br>邇邇芸命は天宇受売命に<br>「道案内をしてくれたこの神を<br>今度はあなたが送り届けなさい」と<br>告げました。</p>
+            <p style="margin-bottom: var(--gap);">古い言い伝えでは<br>猿田彦命は天宇受売命に送られて<br>ふるさとの伊勢へ<br>五十鈴川の川上へと<br>帰っていったとされています。</p>
+            <p style="margin-bottom: var(--gap);">人の道を照らし終えたら<br>今度はご自分の道を歩いていく。</p>
+            <p style="margin-bottom: var(--gap);">その道を、天の神々も<br>ちゃんと見送ってくれた。</p>
+            <p style="margin-bottom: var(--gap);">猿田彦命は今も<br>伊勢の五十鈴川のほとりで<br>大切に祀られています。</p>
+            <p style="margin-bottom: var(--gap);">人の道を開く神様は<br>自分の道へ帰っていく神様でも<br>あるのです。</p>
+            <p style="margin-bottom: var(--gap);">自分の声を後回しにして<br>人の荷物を先に運んできたmoe様。</p>
+            <p style="margin-bottom: var(--gap);">そのそばに、この神様がいる。</p>
+            <p style="margin-bottom: 0;">それは「あなたの道を<br>先に歩いていい」と<br>伝えるためにほかなりません。</p>
+            <img src="../鑑定画像/猿田彦命.png" alt="猿田彦命" class="guardian-image">
+        </div>
+
+        <div id="essenceSentinel"></div>
+        <h2 id="sec-future">【あなたの未来に視えるもの】</h2>
+        <div class="section">
+            <p style="margin-bottom: var(--gap);">その猿田彦命が<br>moe様のこの先の景色を<br>視せてくれました。</p>
+            <p style="margin-bottom: var(--gap);">初夏の、晴れた朝です。</p>
+            <p style="margin-bottom: var(--gap);">海の近くの住まいの窓から<br>やわらかな光が差し込んでいます。</p>
+            <p style="margin-bottom: var(--gap);">その日は、家で働く日。</p>
+            <p style="margin-bottom: var(--gap);">moe様は時計に急かされることなく<br>温かいお茶を淹れてから<br>ご自分で組んだ予定表を開きます。</p>
+            <p style="margin-bottom: var(--gap);">画面に並んでいるのは<br>製品の品質を確かめた記録。</p>
+            <p style="margin-bottom: var(--gap);">一つずつ目を通して<br>ご自分の判断を書き添えると<br>上司から返事が届きます。</p>
+            <p style="margin-bottom: var(--gap);">「moeさんが見てくれたなら安心です」</p>
+            <p style="margin-bottom: var(--gap);">そのあと、別の方から<br>急ぎの相談が入ります。</p>
+            <p style="margin-bottom: var(--gap);">以前のmoe様なら<br>手元の仕事を止めて<br>すぐに引き受けていました。</p>
+            <p style="margin-bottom: var(--gap);">でもその日のmoe様は<br>予定表を一度見てから<br>「明日の午前なら大丈夫です」と<br>笑って返しています。</p>
+            <p style="margin-bottom: var(--gap);">夕方、ご自分の手で仕事を閉じて<br>海沿いの道を<br>ゆったりと歩いている。</p>
+            <p style="margin-bottom: var(--gap);">潮の香りの中で<br>今日は何をしようかと<br>好きなことを思い浮かべている。</p>
+            <p style="margin-bottom: var(--gap);">2027年の初夏に視えている<br>moe様の景色です。</p>
+            <p style="margin-bottom: var(--gap);">そして、その最初の動きは<br>年が明けて<br>2月に入った頃から始まります。</p>
+            <p style="margin-bottom: var(--gap);">ここから先は<br>この朝へ向かう道を<br>4つに分けてお伝えしていきますね。</p>
+            <p style="margin-bottom: 0;">お仕事が動く時期のこと<br>今の場所と新しい場所とのご縁のこと<br>直感を信じる力のこと<br>そして、守護を高める方法のことです。</p>
+        </div>
+
+        <div id="deitySentinel"></div>
+        <h2 class="emoji-header" id="sec-1">⛩️ 1. 仕事が動く時期</h2>
+        <div class="section">
+            <p style="margin-bottom: var(--gap);">お仕事のことに意識を向けたとき<br>猿田彦命が、一つの景色を<br>視せてくれました。</p>
+            <p style="margin-bottom: var(--gap);">いくつにも分かれる道の手前で<br>moe様が立っています。</p>
+            <p style="margin-bottom: var(--gap);">両腕いっぱいに<br>人から預かった荷物を抱えて。</p>
+            <p style="margin-bottom: var(--gap);">そして、ご自分の小さな灯りは<br>足元に置いたままでした。</p>
+            <p style="margin-bottom: var(--gap);">その頭上から<br>猿田彦命が道を照らしているのに<br>moe様は荷物で前が見えず<br>立ち止まっていたのです。</p>
+            <p style="margin-bottom: var(--gap);">これを視たとき<br>私は思わず胸が詰まりました。</p>
+            <p style="margin-bottom: var(--gap);">この光景と一緒に<br>伝わってきたことがあります。</p>
+            <p style="margin-bottom: var(--gap);">書類がなかなか通らなかったのは<br>moe様の力が<br>足りなかったからではありません。</p>
+            <p style="margin-bottom: var(--gap);">2026年という年は<br>お仕事の恵みはちゃんと届いているのに<br>入口の扉だけが<br>重たく閉じていた一年でした。</p>
+            <p style="margin-bottom: var(--gap);">どれだけ丁寧に準備をしても<br>扉の前で足止めされる。</p>
+            <p style="margin-bottom: var(--gap);">その重さは<br>moe様の価値とは関係がありません。</p>
+            <p style="margin-bottom: var(--gap);">そしてもう一つ。</p>
+            <p style="margin-bottom: var(--gap);">志望の理由を書くときに<br>会社が求めることを先に並べて<br>「なぜ私は品質を守りたいのか」という<br>moe様の本当の声が<br>最後に回っていました。</p>
+            <p style="margin-bottom: var(--gap);">ここでも「自分の声を<br>後回しにする癖」が出ていたのです。</p>
+            <p style="margin-bottom: var(--gap);">でも、安心してください。</p>
+            <p style="margin-bottom: var(--gap);">2027年は<br>お仕事の場所そのものが<br>大きく入れ替わっていく年です。</p>
+            <p style="margin-bottom: var(--gap);">扉を閉じていた重さが外れ<br>これまで積み上げてきたものが<br>まっすぐ評価される流れに<br>変わっていきます。</p>
+            <p style="margin-bottom: var(--gap);">2027年の2月から3月にかけて<br>納得できる会社とのご縁が動き<br>内定という形で結ばれていく流れが<br>はっきりと視えています。</p>
+            <p style="margin-bottom: var(--gap);">2月に話が一気に動き出し<br>3月にご縁が結ばれ<br>4月には新しい流れが<br>根を張り始める。</p>
+            <p style="margin-bottom: var(--gap);">もしすでに話が進んでいるなら<br>その縁が形として固まるのも<br>この春です。</p>
+            <p style="margin-bottom: var(--gap);">そのために、今日から<br>一つだけしてほしいことがあります。</p>
+            <p style="margin-bottom: var(--gap);">求人や条件を見る前に<br>手帳の一番上に<br>「私はこう働きたい」という希望を<br>1行だけ書いてから見てください。</p>
+            <p style="margin-bottom: var(--gap);">会社の条件より先に<br>ご自分の声を置く。</p>
+            <p style="margin-bottom: var(--gap);">これが「まず、私から」という<br>猿田彦命への合図になります。</p>
+            <p style="margin-bottom: var(--gap);">この合図を続けていくと<br>求人を見たときの「違う」と「ここだ」が<br>驚くほど早く分かるようになります。</p>
+            <p style="margin-bottom: var(--gap);">足元の灯りを手に取ると<br>道の先が見えてくるのです。</p>
+            <p style="margin-bottom: 0;">では、そのご縁が結ばれるのは<br>どんな場所なのでしょうか。</p>
+        </div>
+
+        <h2 class="emoji-header" id="sec-2">⛩️ 2. 今の場所とのご縁</h2>
+        <div class="section">
+            <p style="margin-bottom: var(--gap);">まず、今の薬剤師としてのご縁から<br>お伝えします。</p>
+            <p style="margin-bottom: var(--gap);">moe様が手にした資格と<br>積み上げてきた知識は<br>場所が変わっても<br>一生moe様を支える土台です。</p>
+            <p style="margin-bottom: var(--gap);">薬を扱う現場で<br>一つひとつ確かめてきた経験が<br>新しい場所での判断の<br>一番の根拠になります。</p>
+            <p style="margin-bottom: var(--gap);">そして、今の職場で<br>一緒に働いてきた仲間とのご縁は<br>離れたあとも<br>良いご縁として続いていきます。</p>
+            <p style="margin-bottom: var(--gap);">ただ、今の場所でのmoe様の役目は<br>ここで一区切りを迎えています。</p>
+            <p style="margin-bottom: var(--gap);">「ここじゃない」と感じたのは<br>役目を果たし終えたからです。</p>
+            <p style="margin-bottom: var(--gap);">では、新しい場所はどこなのか。</p>
+            <p style="margin-bottom: var(--gap);">猿田彦命から伝わってきたのは<br>決められた基準を守り<br>最後の判断を任される場所で<br>moe様の力が最も輝くということ。</p>
+            <p style="margin-bottom: var(--gap);">品質を守るお仕事は<br>まさにmoe様の天職です。</p>
+            <p style="margin-bottom: var(--gap);">そして、書類を正確に読み書きする力が<br>その判断をしっかり支えます。</p>
+            <p style="margin-bottom: var(--gap);">moe様に合うのは、こんな会社です。</p>
+            <p style="margin-bottom: var(--gap);">医薬品や、健康に関わる<br>製品をつくる会社。</p>
+            <p style="margin-bottom: var(--gap);">品質を守る部署がしっかりと独立し<br>手順や基準が<br>文書できちんと決まっている会社。</p>
+            <p style="margin-bottom: var(--gap);">会社の大きさより<br>一人ひとりの確認が<br>大切にされている会社。</p>
+            <p style="margin-bottom: var(--gap);">そして、年上の女性が<br>長く活躍している部署に<br>moe様を引き立ててくれる<br>ご縁があります。</p>
+            <p style="margin-bottom: var(--gap);">ご質問いただいた<br>出社と在宅のこと。</p>
+            <p style="margin-bottom: var(--gap);">在宅の日を組み込む働き方が<br>moe様には合っています。</p>
+            <p style="margin-bottom: var(--gap);">moe様は、外に出続けると<br>知らないうちに力を削られ<br>ご自分の場所に戻ると<br>深く整う人です。</p>
+            <p style="margin-bottom: var(--gap);">顔を合わせて確認を通す日と<br>家で記録や書類に向き合う日。</p>
+            <p style="margin-bottom: var(--gap);">希望されている週2〜3日の在宅は<br>その2つの力を<br>どちらも生かせる形です。</p>
+            <p style="margin-bottom: var(--gap);">お金のことも<br>この道と深く結びついています。</p>
+            <p style="margin-bottom: var(--gap);">新しい場所での年収は<br>今と同じくらいの水準から始まり<br>2年目からは専門の力が認められて<br>上向いていく流れが視えています。</p>
+            <p style="margin-bottom: var(--gap);">moe様は本来<br>お金をご自分の判断で<br>上手に采配できる人です。</p>
+            <p style="margin-bottom: var(--gap);">30代の後半は<br>堅実に積み上げていく時期。</p>
+            <p style="margin-bottom: var(--gap);">40代の後半から50代にかけて<br>金運は最も厚くなります。</p>
+            <p style="margin-bottom: var(--gap);">その先も、住まいと蓄えに守られ<br>暮らしに困らない豊かさが<br>ずっと続いていきます。</p>
+            <p style="margin-bottom: var(--gap);">ただ、ここで一つ<br>気をつけてほしいことがあります。</p>
+            <p style="margin-bottom: var(--gap);">moe様は面接の場でも<br>相手の話を先に聞き<br>ご自分の希望は<br>最後まで口にしない人です。</p>
+            <p style="margin-bottom: var(--gap);">あの癖が、ここにも<br>顔を出していました。</p>
+            <p style="margin-bottom: var(--gap);">これからの面接や<br>条件をすり合わせる場では<br>在宅の希望を最初の方で<br>一言伝えてみてください。</p>
+            <p style="margin-bottom: var(--gap);">その一言が<br>moe様に合う場所の扉を<br>開いていきます。</p>
+            <p style="margin-bottom: var(--gap);">希望を先に伝えて離れていく会社は<br>はじめからmoe様の場所ではなかった。</p>
+            <p style="margin-bottom: var(--gap);">それだけのことです。</p>
+            <p style="margin-bottom: 0;">ただ、この先何度か訪れる分かれ道で<br>どちらへ進むかを決めるのは<br>最後はmoe様ご自身の直感です。</p>
+        </div>
+
+        <h2 class="emoji-header" id="sec-3">⛩️ 3. 直感を信じる力</h2>
+        <div class="section">
+            <p style="margin-bottom: var(--gap);">moe様の直感は、本物です。</p>
+            <p style="margin-bottom: var(--gap);">霊視を進めるほど<br>その確かさが<br>はっきりと感じられました。</p>
+            <p style="margin-bottom: var(--gap);">特に「ここじゃない」という直感は<br>ほとんど外れることがありません。</p>
+            <p style="margin-bottom: var(--gap);">それには理由があります。</p>
+            <p style="margin-bottom: var(--gap);">moe様の直感は<br>何もないところから<br>ふいに湧いてくるものとは違います。</p>
+            <p style="margin-bottom: var(--gap);">これまで確かめ、覚え<br>積み上げてきた膨大な知識が<br>言葉になるより先に<br>答えを出しているのです。</p>
+            <p style="margin-bottom: var(--gap);">頭で根拠を並べるより早く<br>心が「違う」と知らせてくる。</p>
+            <p style="margin-bottom: var(--gap);">それは、moe様の歩んできた経験が<br>出している答えです。</p>
+            <p style="margin-bottom: var(--gap);">そして2026年は<br>その直感がこれまでで<br>最も冴えていた一年でした。</p>
+            <p style="margin-bottom: var(--gap);">それでも信じきれなかったのは<br>直感が弱かったからではありません。</p>
+            <p style="margin-bottom: var(--gap);">「根拠が揃うまで待とう」と<br>直感の声を後回しにしてきたから。</p>
+            <p style="margin-bottom: var(--gap);">これも、同じところから<br>来ているのです。</p>
+            <p style="margin-bottom: var(--gap);">この直感の力について<br>もう一つ伝わってきたことがあります。</p>
+            <p style="margin-bottom: var(--gap);">moe様のご先祖様の中に<br>学びを大切にし<br>地域や家の中で頼られる役目を<br>担ってきた方がいらっしゃいます。</p>
+            <p style="margin-bottom: var(--gap);">一つのことを丁寧に確かめる力と<br>目に見えないものを感じ取る力は<br>その方から受け継いだものです。</p>
+            <p style="margin-bottom: var(--gap);">ご先祖様の影響は<br>今もmoe様を守る力として<br>届き続けています。</p>
+            <p style="margin-bottom: var(--gap);">そして、さらに遠い過去の記憶として<br>伝わってきた姿がありました。</p>
+            <p style="margin-bottom: var(--gap);">山あいの静かな場所で<br>薬草や水を一つずつ見分け<br>人の体を整えるものを<br>丁寧に扱っていた魂の記憶です。</p>
+            <p style="margin-bottom: var(--gap);">moe様が今世で薬の道を選び<br>品質を守る仕事へ<br>向かおうとしているのは<br>偶然ではないと、私には視えました。</p>
+            <p style="margin-bottom: var(--gap);">だから、直感は信じていいのです。</p>
+            <p style="margin-bottom: var(--gap);">「ここじゃない」と感じたら<br>その声をそのまま信じる。</p>
+            <p style="margin-bottom: var(--gap);">「ここだ」と感じたときは<br>事実を1つ確かめれば十分です。</p>
+            <p style="margin-bottom: var(--gap);">そのために<br>始めてほしいことがあります。</p>
+            <p style="margin-bottom: var(--gap);">直感が来たら、その場で<br>日付と一言を手帳やスマホに<br>書き残してください。</p>
+            <p style="margin-bottom: var(--gap);">「この会社、違う気がする」</p>
+            <p style="margin-bottom: var(--gap);">「この部屋、落ち着く」</p>
+            <p style="margin-bottom: var(--gap);">それだけで十分です。</p>
+            <p style="margin-bottom: var(--gap);">直感に記録という形を与えると<br>根拠を大切にするmoe様と<br>直感を感じるmoe様が<br>一つにつながっていきます。</p>
+            <p style="margin-bottom: var(--gap);">心の中では<br>「まず、私から」とつぶやいて。</p>
+            <p style="margin-bottom: var(--gap);">書き残したものを<br>あとで読み返すと<br>ご自分の直感がどれほど当たっていたか<br>目で確かめられるようになります。</p>
+            <p style="margin-bottom: var(--gap);">そうなったとき<br>moe様はもう<br>迷わずに選べる人になっています。</p>
+            <p style="margin-bottom: 0;">そうして直感を信じて歩き出したmoe様を<br>この先も守り続けるために<br>大切なことがあります。</p>
+        </div>
+
+        <h2 class="emoji-header" id="sec-4">⛩️ 4. 守護を高める方法</h2>
+        <div class="section">
+            <p style="margin-bottom: var(--gap);">moe様を守る猿田彦命の守護は<br>もともと、とても強いものです。</p>
+            <p style="margin-bottom: var(--gap);">霊視の最初から<br>その力ははっきりと感じられました。</p>
+            <p style="margin-bottom: var(--gap);">ただ、その守護が削られてしまう<br>時間があります。</p>
+            <p style="margin-bottom: var(--gap);">朝から頼まれごとに追われ<br>ご自分の時間を<br>一番最後に回した日です。</p>
+            <p style="margin-bottom: var(--gap);">大地にたくさんの荷物を置かれて<br>水も風も通らなくなるように<br>moe様の中の流れが詰まり<br>守護の光が届きにくくなってしまう。</p>
+            <p style="margin-bottom: var(--gap);">だから、守護を高める方法は<br>とてもシンプルです。</p>
+            <p style="margin-bottom: var(--gap);">一日の最初を<br>ご自分のために置くこと。</p>
+            <p style="margin-bottom: var(--gap);">朝いちばんの10分は<br>メールも頼まれごとも見ずに<br>温かいお茶を淹れて<br>心の中で「まず、私から」と言ってから<br>一日を始めてみてください。</p>
+            <p style="margin-bottom: var(--gap);">たったそれだけで<br>moe様の中の流れが通り<br>守護の光がまっすぐ届くようになります。</p>
+            <p style="margin-bottom: var(--gap);">続けるほど<br>追われる日があっても<br>moe様の芯が揺らがなくなっていきます。</p>
+            <p style="margin-bottom: var(--gap);">そして、ご質問いただいた<br>住まいのこと。</p>
+            <p style="margin-bottom: var(--gap);">moe様にとって住まいは<br>守護を受け取る大切な場所です。</p>
+            <p style="margin-bottom: var(--gap);">moe様に合うのは、海が近く<br>少し坂や緑のある土地。</p>
+            <p style="margin-bottom: var(--gap);">どっしりとした大地のような<br>moe様の中に<br>海の水の流れと、木々の伸びやかさが<br>ちょうどよく加わる場所です。</p>
+            <p style="margin-bottom: var(--gap);">ですから、鎌倉や逗子のあたりを<br>希望されているのは<br>とても自然な選択です。</p>
+            <p style="margin-bottom: var(--gap);">その土地はmoe様に合っています。</p>
+            <p style="margin-bottom: var(--gap);">部屋は、朝の光が入る向きで<br>海まで歩いて行ける距離だと<br>なお心地よく過ごせます。</p>
+            <p style="margin-bottom: 0;">これから住まいを移すにしても<br>今の暮らしを整えていくにしても<br>朝の光と海の気配を<br>暮らしの中に置くと<br>守護がいっそう届きやすくなります。</p>
+        </div>
+
+        <h2 id="sec-flow">【今後の5ヶ月】</h2>
+        <div class="section">
+            <p style="margin-bottom: 0;">ここまでお伝えしてきた<br>「まず、私から」の練習は<br>この先の5ヶ月で<br>一段ずつ進んでいきます。</p>
+        </div>
+
+        <div id="flow1Sentinel"></div>
+        <div class="section">
+            <p style="margin-bottom: var(--gap); font-size: 1.3em; font-weight: bold; color: #c8d0ff;">2026年12月　荷物を下ろす月</p>
+            <p style="margin-bottom: var(--gap);">年の瀬に向けて<br>抱えてきた荷物を<br>一つずつ下ろしていく月です。</p>
+            <p style="margin-bottom: var(--gap);">年内に片づけようと<br>人の分まで引き受けそうになったら<br>「まず、私から」と心の中で唱えて<br>ご自分の分を先に終えてください。</p>
+            <p style="margin-bottom: var(--gap);">空いた休みの時間は<br>好きなことのために取っておく。</p>
+            <p style="margin-bottom: 0;">その時間が、1月に<br>「私はこう働きたい」を書き出す<br>準備になります。</p>
+        </div>
+
+        <div id="flow2Sentinel"></div>
+        <div class="section">
+            <p style="margin-bottom: var(--gap); font-size: 1.3em; font-weight: bold; color: #c8d0ff;">2027年1月　書き出す月</p>
+            <p style="margin-bottom: var(--gap);">年が明けて、気持ちが原点に戻る月です。</p>
+            <p style="margin-bottom: var(--gap);">ご自分の大切にしたいことを<br>言葉にする力が強まります。</p>
+            <p style="margin-bottom: var(--gap);">一方で、年明けの職場では<br>「これもお願いできる？」と<br>頼まれる場面が続きます。</p>
+            <p style="margin-bottom: var(--gap);">そのときは、答える前に<br>ご自分の予定を一度見て<br>心の中で「まず、私から」。</p>
+            <p style="margin-bottom: 0;">そして、この月のうちに<br>「私はこう働きたい」という条件を<br>3つ書き出しておくと<br>2月の動きにまっすぐつながります。</p>
+        </div>
+
+        <div id="flow3Sentinel"></div>
+        <div class="section">
+            <p style="margin-bottom: var(--gap); font-size: 1.3em; font-weight: bold; color: #c8d0ff;">2027年2月　選ぶ月</p>
+            <p style="margin-bottom: var(--gap);">止まっていたものが<br>一気に動き出す月です。</p>
+            <p style="margin-bottom: var(--gap);">面接の日程や条件の確認<br>住まいの下見など<br>連絡がいくつも重なってきます。</p>
+            <p style="margin-bottom: var(--gap);">条件を聞かれたら<br>ご自分の希望を先に伝えてください。</p>
+            <p style="margin-bottom: var(--gap);">「まず、私から」と<br>心の中で一度唱えるだけで<br>言葉が自然に出てきます。</p>
+            <p style="margin-bottom: 0;">大切な契約の条件は<br>一晩置いてから見直すと<br>moe様らしい選び方ができます。</p>
+        </div>
+
+        <div id="flow4Sentinel"></div>
+        <div class="section">
+            <p style="margin-bottom: var(--gap); font-size: 1.3em; font-weight: bold; color: #c8d0ff;">2027年3月　猿田彦命の月</p>
+            <p style="margin-bottom: var(--gap);">この5ヶ月の中で<br>猿田彦命の力が最も強く<br>moe様に流れ込む月です。</p>
+            <p style="margin-bottom: var(--gap);">分かれ道に立った<br>moe様の足元を<br>猿田彦命がまっすぐに照らします。</p>
+            <p style="margin-bottom: var(--gap);">内定の知らせや<br>契約の書類<br>新しい住まいの鍵など<br>ご縁が目に見える形になって<br>届き始めます。</p>
+            <p style="margin-bottom: var(--gap);">「ここだ」と感じたら<br>事実を1つ確かめて<br>あとは直感を信じて選んでください。</p>
+            <p style="margin-bottom: var(--gap);">その一歩の前に<br>「まず、私から」とつぶやけば<br>猿田彦命の光が<br>迷いを晴らしてくれます。</p>
+            <p style="margin-bottom: 0;">すでに道が決まっている場合は<br>「選んでよかった」と<br>心から思える出来事が届きます。</p>
+        </div>
+
+        <div id="flow5Sentinel"></div>
+        <div class="section">
+            <p style="margin-bottom: var(--gap); font-size: 1.3em; font-weight: bold; color: #c8d0ff;">2027年4月　根づく月</p>
+            <p style="margin-bottom: var(--gap);">この5ヶ月で、いちばん大切な月です。</p>
+            <p style="margin-bottom: var(--gap);">ここまでに結ばれたご縁が<br>暮らしと仕事の形として<br>根を張り始めます。</p>
+            <p style="margin-bottom: var(--gap);">しまい込んできた力が開き<br>新しい役目を任されて<br>収入の流れも生まれていきます。</p>
+            <p style="margin-bottom: var(--gap);">新しい場所での最初の数週間<br>頼まれごとがあったら<br>ご自分の予定表を見てから<br>「明日の午前なら」と答えてみてください。</p>
+            <p style="margin-bottom: 0;">それが、「まず、私から」が<br>暮らしに根づいたしるしです。</p>
+        </div>
+
+        <div id="flowEndSentinel"></div>
+        <h2 id="sec-2027">【2027年の一年】</h2>
+        <div class="section">
+            <p style="margin-bottom: var(--gap);">2026年は<br>住まいや暮らしの足場を見つめ直し<br>「ここじゃない」という声を<br>はっきり聞き取っている一年です。</p>
+            <p style="margin-bottom: var(--gap);">moe様の2027年を視ていて<br>何度も出てきたのは<br>出社の日の帰り道でした。</p>
+            <p style="margin-bottom: var(--gap);">まだ明るい道を<br>年上の女性の先輩と並んで歩き<br>「今日の確認、助かったわ」と<br>声をかけられている姿がありました。</p>
+            <p style="margin-bottom: var(--gap);">2027年は<br>moe様の確かめる力が<br>名前を挙げて<br>頼られていく一年です。</p>
+            <p style="margin-bottom: var(--gap);">ただ、周りに合わせやすい年なので<br>「まず、私から」が支えになります。</p>
+            <p style="margin-bottom: var(--gap); font-weight: bold; color: #f0f0ff;">【1月から3月】</p>
+            <p style="margin-bottom: var(--gap);">2月に動き出したお話は<br>3月に形になりやすい時です。</p>
+            <p style="margin-bottom: var(--gap);">その3月、これまでの場所に<br>区切りを伝える場面が視えています。</p>
+            <p style="margin-bottom: var(--gap);">引き継ぎの書類を作るときは<br>ご自分の最後の日を<br>いちばん上に書いてください。</p>
+            <p style="margin-bottom: var(--gap);">全部を片づけてから<br>出ていかなくても大丈夫です。</p>
+            <p style="margin-bottom: var(--gap); font-weight: bold; color: #f0f0ff;">【4月から6月】</p>
+            <p style="margin-bottom: var(--gap);">4月は、新しい決まりや手順を<br>覚えることが重なりやすい月です。</p>
+            <p style="margin-bottom: var(--gap);">6月は、住まいで過ごす時間に<br>力が戻ってくる月です。</p>
+            <p style="margin-bottom: var(--gap);">先にお伝えした初夏の朝に<br>いちばん近い季節でもあります。</p>
+            <p style="margin-bottom: var(--gap);">在宅の日は、朝のうちに<br>夕方の楽しみを1つ<br>予定表に先に書き入れてください。</p>
+            <p style="margin-bottom: var(--gap); font-weight: bold; color: #f0f0ff;">【7月から9月】</p>
+            <p style="margin-bottom: var(--gap);">7月は、職場で担当の割り振りが<br>変わる話が出やすい時期です。</p>
+            <p style="margin-bottom: var(--gap);">9月は、moe様がまとめた記録や手順が<br>周りで使われ始めやすい時です。</p>
+            <p style="margin-bottom: var(--gap);">「分かりやすいですね」と言われたら<br>「いえいえ」で返さずに<br>「ありがとうございます」と<br>そのまま受け取ってください。</p>
+            <p style="margin-bottom: var(--gap); font-weight: bold; color: #f0f0ff;">【10月から12月】</p>
+            <p style="margin-bottom: var(--gap);">10月は、好きなことへ<br>気持ちがまっすぐ向かう月です。</p>
+            <p style="margin-bottom: var(--gap);">前から気になっていた場所へ<br>休みの日に出かけてみてください。</p>
+            <p style="margin-bottom: var(--gap);">12月は、前の職場の仲間から<br>連絡が届く場面が視えています。</p>
+            <p style="margin-bottom: var(--gap);">返事には、新しい場所での出来事を<br>1つ書き添えてみてください。</p>
+            <p style="margin-bottom: var(--gap); font-weight: bold; color: #f0f0ff;">【お金のこと】</p>
+            <p style="margin-bottom: var(--gap);">2027年は、お金が<br>増えるというより<br>流れ方が変わる一年です。</p>
+            <p style="margin-bottom: var(--gap);">お給料の日や<br>毎月の引き落としの形も<br>変わりやすくなります。</p>
+            <p style="margin-bottom: var(--gap);">お給料が入った日は<br>引き落としの確認より先に<br>ご自分の楽しみの分を<br>別にしておいてください。</p>
+            <p style="margin-bottom: var(--gap);">「今月の私の分は、これ」と<br>口に出して決めるだけで十分です。</p>
+            <p style="margin-bottom: var(--gap);">お金をご自分で動かしている<br>という手応えが<br>そこから戻ってきます。</p>
+            <p style="margin-bottom: var(--gap);">そして、迷ったときに<br>頼っても大丈夫な人は<br>薬剤師として一緒に働いてきた<br>仲間です。</p>
+            <p style="margin-bottom: 0;">話を聞いてもらうと<br>思っている以上に<br>moe様の力になってくれます。</p>
+        </div>
+
+        <h2 class="emoji-header" id="sec-bonus">🔮 もう少し先に視えていること</h2>
+        <div class="section">
+            <p style="margin-bottom: var(--gap);">ここまでお伝えしてきたこととは別に<br>霊視の最後に<br>もう2つ視えたものがありました。</p>
+            <p style="margin-bottom: var(--gap);">1つ目は、うれしい兆しです。</p>
+            <p style="margin-bottom: var(--gap);">新しい暮らしが落ち着いた頃<br>moe様の心がほどけて<br>ぱっと華やぐような<br>うれしい知らせや出会いの兆しが<br>視えています。</p>
+            <p style="margin-bottom: var(--gap);">2つ目は、少しだけ<br>気に留めておいてほしいことです。</p>
+            <p style="margin-bottom: var(--gap);">2027年、新しい上司との間で<br>書類の言葉や報告の受け取り方が<br>すれ違う場面が視えています。</p>
+            <p style="margin-bottom: var(--gap);">moe様は丁寧に確かめたのに<br>伝え方の一言で<br>意図とは違う形で<br>受け取られてしまう。</p>
+            <p style="margin-bottom: var(--gap);">怖がるようなものではありません。</p>
+            <p style="margin-bottom: var(--gap);">自分の声を先に出し始めた人に<br>訪れやすい、形が変わる前の<br>揺らぎのようなものです。</p>
+            <p style="margin-bottom: var(--gap);">今の時点で心掛けてほしいのは<br>「確認しておきます」で<br>話を終わらせずに<br>ご自分の見立てを一言<br>先に添えることです。</p>
+            <p style="margin-bottom: var(--gap);">ただ、それがいつ頃<br>どんな形で表れるのか。</p>
+            <p style="margin-bottom: var(--gap);">そして、どうすれば<br>良い流れに変えていけるのか。</p>
+            <p style="margin-bottom: var(--gap);">ここはもう少し深く<br>視させていただく必要があります。</p>
+            <p style="margin-bottom: 0;">また別の機会に<br>改めてお伝えさせてくださいね。</p>
+        </div>
+
+        <div id="guardianReturnSentinel"></div>
+        <h2 class="emoji-header" id="sec-guardian">⛩️ 守護を受け取る方法</h2>
+        <div class="section">
+            <p style="margin-bottom: var(--gap);">でも、大丈夫です。</p>
+            <p style="margin-bottom: var(--gap);">今回の霊視で<br><span style="color: #ffd966;">猿田彦命</span>の守護の力を<br>moe様の奥底に置いてきました。</p>
+            <p style="margin-bottom: var(--gap);">この力は、分かれ道に立つたびに<br>moe様の足元を照らし<br>進む先を見分ける目を<br>澄ませていきます。</p>
+            <p style="margin-bottom: var(--gap);">この文章を読みながら<br>胸が少し温かくなる<br>肩がふっと軽くなる<br>なぜか安心する。</p>
+            <p style="margin-bottom: var(--gap);">そんな感覚があれば<br>もう守護は届き始めています。</p>
+            <p style="margin-bottom: var(--gap);">何かを頑張る必要はありません。</p>
+            <p style="margin-bottom: var(--gap);">ここまで読んでくださったなら<br>もう十分に受け取れています。</p>
+            <p style="margin-bottom: var(--gap);">朝いちばんの10分は<br>そのまま守護を受け取る時間にも<br>なっています。</p>
+            <p style="margin-bottom: var(--gap);">もっと猿田彦命を<br>身近に感じたいときは<br>次の神社を訪ねてみてください。</p>
+            <p style="margin-bottom: var(--gap);">瀬戸神社<br>神奈川県横浜市金沢区瀬戸18-14</p>
+            <p style="margin-bottom: var(--gap);">神明社<br>神奈川県横須賀市長浦町2-76-1</p>
+            <p style="margin-bottom: var(--gap);">池上神社<br>神奈川県横須賀市池上5-4-5</p>
+            <p style="margin-bottom: var(--gap);">浅間神社<br>神奈川県横須賀市津久井4-18-1</p>
+            <p style="margin-bottom: var(--gap);">猿田彦神社<br>神奈川県横浜市戸塚区名瀬町2955付近</p>
+            <p style="margin-bottom: var(--gap);">どの神社も<br>猿田彦命をお祀りしています。</p>
+            <p style="margin-bottom: var(--gap);">参拝のときは<br>次の祝詞を唱えてみてください。</p>
+            <p style="margin-bottom: var(--gap);">「祓え給い、清め給え<br>神ながら守り給い、幸え給え」</p>
+            <p style="margin-bottom: var(--gap);">（はらえたまい、きよめたまえ<br>かむながらまもりたまい、さきわえたまえ）</p>
+            <p style="margin-bottom: var(--gap);">そのあと、お願い事の代わりに<br>こう伝えてください。</p>
+            <p style="margin-bottom: var(--gap);">「私は、自分の声を先に聞いて<br>自分の道を選んでいきます。</p>
+            <p style="margin-bottom: var(--gap);">どうか見守っていてください」</p>
+            <p style="margin-bottom: var(--gap);">願いを叶えてもらうより<br>ご自分の歩みを見守ってもらう。</p>
+            <p style="margin-bottom: var(--gap);">その姿勢が<br>猿田彦命とのご縁を深くしていきます。</p>
+            <p style="margin-bottom: var(--gap); font-weight: bold; color: #f0f0ff;">【分かれ道で空を見上げる】</p>
+            <p style="margin-bottom: var(--gap);">余裕がある時だけで構いません。</p>
+            <p style="margin-bottom: var(--gap);">駅の改札や道の角など<br>分かれ道に立ったとき<br>一度だけ空を見上げて<br>心の中で「まず、私から」。</p>
+            <p style="margin-bottom: 0;">天の八衢で道を照らした光を<br>受け取る、小さな儀式です。</p>
+        </div>
+
+        <div id="stoneSentinel"></div>
+        <h2 class="emoji-header" id="sec-stone">⛩️ あなたと響き合うパワーストーン</h2>
+        <div class="section">
+            <p style="margin-bottom: var(--gap);">moe様には、この鑑定の中で<br>「まず、私から」という合図の言葉を<br>お渡ししました。</p>
+            <p style="margin-bottom: var(--gap);"><span style="color: #ffd966;">猿田彦命</span>の守護は<br>すでにmoe様の中に届いています。</p>
+            <p style="margin-bottom: var(--gap);">ただ、長く続いてきた癖は<br>忙しい日ほど、ふっと戻ってきます。</p>
+            <p style="margin-bottom: var(--gap);">朝、席に着いたとたんに<br>「これ、お願いできる？」と<br>声をかけられて<br>自分の予定を見る前に<br>「はい」と答えそうになる。</p>
+            <p style="margin-bottom: var(--gap);">そんなとき<br>手首の石にそっと触れて<br>「まず、私から」と言う。</p>
+            <p style="margin-bottom: var(--gap);">石は、その合図を<br>思い出すためのものです。</p>
+            <p style="margin-bottom: var(--gap);">その合図を手首に置けるよう<br>moe様と響き合う石で<br>ブレスレットをお作りします。</p>
+            <div class="stone-card">
+                <ul class="stone-list">
+                    <li><span class="stone-dot moonstone"></span><span class="stone-name">ムーンストーン</span><span class="stone-desc">月の光を宿す石です。<br>「まず、私から」と<br>一呼吸置いて区切る瞬間を<br>支えてくれます。</span></li>
+                    <li><span class="stone-name">ペリドット</span><span class="stone-desc">若葉のような緑を宿す石です。<br>言ったあと、ご自分の予定を<br>先に置いたまま<br>一歩進む力をくれます。</span></li>
+                    <li><span class="stone-name">ラリマー</span><span class="stone-desc">海と空の青を宿す石です。<br>言えなかった日も<br>こわばりをほどいて<br>明日また言えるように<br>そばで見守ってくれます。</span></li>
+                </ul>
+            </div>
+            <p style="margin-bottom: var(--gap);">この中から<br>moe様に一番合う組み合わせを選び<br>一粒ずつ、手で編んでお作りします。</p>
+            <p style="margin-bottom: var(--gap);">moe様が、薬や製品を<br>一つずつ確かめるように<br>私も一粒ずつ確かめながら<br>想いを込めて仕上げます。</p>
+            <p style="margin-bottom: 0;">猿田彦命の力が最も強く届く<br>3月に間に合うよう<br>ご連絡から10日以内にお送りします。</p>
+            <div class="cta-box">
+                <p>気になった方は</p>
+                <p class="cta-word">「詳細希望」</p>
+                <p>とだけ<br>メッセージをくださいね。</p>
+            </div>
+        </div>
+
+        <div id="closingSentinel"></div>
+        <h2 id="sec-closing">【結びの言葉】</h2>
+        <div class="closing">
+            <p style="margin-bottom: var(--gap);">moe様</p>
+            <p style="margin-bottom: var(--gap);">ここまで読んでくださって<br>本当にありがとうございます。</p>
+            <p style="margin-bottom: var(--gap);">人の荷物を先に運び<br>ご自分の声を<br>いつも最後に回してきたmoe様。</p>
+            <p style="margin-bottom: var(--gap);">その誠実さと<br>一つずつ確かめてきた毎日は<br>ちゃんと周りに届いていました。</p>
+            <p style="margin-bottom: var(--gap);">そして、<span style="color: #ffd966;">猿田彦命</span>も<br>ずっと見ていました。</p>
+            <p style="margin-bottom: var(--gap);">両腕いっぱいに荷物を抱え<br>足元に灯りを置いたまま<br>分かれ道で立ち止まっていたmoe様を。</p>
+            <p style="margin-bottom: var(--gap);">広くどっしりと温かな<br>大地のブラウンのオーラは<br>人を支えるためだけに<br>あるのではありません。</p>
+            <p style="margin-bottom: var(--gap);">その大地の上を<br>moe様ご自身が歩いていくために<br>あるのです。</p>
+            <p style="margin-bottom: var(--gap);">だからもう<br>自分の声を先に聞いていいんです。</p>
+            <p style="margin-bottom: var(--gap);">頼まれごとには<br>ご自分の予定から答えていい。</p>
+            <p style="margin-bottom: var(--gap);">「ここじゃない」と感じたら<br>その声を信じていい。</p>
+            <p style="margin-bottom: var(--gap);">夕方からは<br>好きなことに向かっていい。</p>
+            <p style="margin-bottom: var(--gap);">荷物を下ろして<br>足元の灯りを手に取ったとき<br>道の先に、あの朝が待っています。</p>
+            <p style="margin-bottom: var(--gap);">海の近くの窓から光が差し込み<br>温かいお茶を淹れて<br>ご自分で組んだ予定表を開く朝。</p>
+            <p style="margin-bottom: var(--gap);">その朝は、もうすぐそこまで<br>来ています。</p>
+            <p style="margin-bottom: var(--gap);">moe様は、幸せになっていい。</p>
+            <p style="margin-bottom: var(--gap);">そして、いつも守られています。</p>
+            <p style="margin-bottom: var(--gap);">この鑑定文をお届けするにあたり<br>猿田彦命へ、moe様の道が<br>明るく照らされますようにと<br>遠隔守護祈祷を<br>させていただきました。</p>
+            <p style="margin-bottom: 0;">moe様の未来に<br>ご自分で選んだ道を歩く喜びが<br>満ちますように。</p>
+            <div class="signature">深雪</div>
+        </div>
+
+    </div>
+
+    <script>
+        (function () {
+            var elementBg = document.getElementById('elementBg');
+            var deityBg = document.getElementById('deityBg');
+            var doorBg = document.getElementById('doorBg');
+            var seasonWinterBg = document.getElementById('seasonWinterBg');
+            var seasonSpringBg = document.getElementById('seasonSpringBg');
+            var stoneBg = document.getElementById('stoneBg');
+
+            var stages = [
+                { el: document.getElementById('elementSentinel'), bg: elementBg },
+                { el: document.getElementById('guardianSentinel'), bg: deityBg },
+                { el: document.getElementById('essenceSentinel'), bg: elementBg },
+                { el: document.getElementById('deitySentinel'), bg: doorBg },
+                { el: document.getElementById('flow1Sentinel'), bg: seasonWinterBg },
+                { el: document.getElementById('flow2Sentinel'), bg: seasonWinterBg },
+                { el: document.getElementById('flow3Sentinel'), bg: seasonWinterBg },
+                { el: document.getElementById('flow4Sentinel'), bg: seasonSpringBg },
+                { el: document.getElementById('flow5Sentinel'), bg: seasonSpringBg },
+                { el: document.getElementById('flowEndSentinel'), bg: doorBg },
+                { el: document.getElementById('guardianReturnSentinel'), bg: deityBg },
+                { el: document.getElementById('stoneSentinel'), bg: stoneBg },
+                { el: document.getElementById('closingSentinel'), bg: doorBg }
+            ].filter(function (stage) { return !!stage.el; });
+            if (!stages.length) return;
+
+            var layers = [elementBg, deityBg, doorBg, seasonWinterBg, seasonSpringBg, stoneBg];
+            function show(active) {
+                layers.forEach(function (el) {
+                    if (el === active) el.classList.add('is-visible');
+                    else el.classList.remove('is-visible');
+                });
+            }
+
+            function onScroll() {
+                var trigger = window.innerHeight * 0.65;
+                var active = null;
+                for (var i = 0; i < stages.length; i++) {
+                    if (stages[i].el.getBoundingClientRect().top < trigger) {
+                        active = stages[i].bg;
+                    }
+                }
+                show(active);
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+        })();
+
+        /* ===== 演出：花びら ===== */
+        (function () {
+            var cv = document.getElementById('petals');
+            var ctx = cv.getContext('2d');
+            var W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
+            var isMobile = window.innerWidth < 700;
+
+            function resize() {
+                W = window.innerWidth; H = window.innerHeight;
+                cv.width = W * dpr; cv.height = H * dpr;
+                cv.style.width = W + 'px'; cv.style.height = H + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            var petals = [];
+            var petalN = isMobile ? 14 : 24;
+            for (var i = 0; i < petalN; i++) {
+                petals.push({
+                    x: Math.random() * W,
+                    y: Math.random() * H,
+                    s: 5 + Math.random() * 7,
+                    vy: 0.35 + Math.random() * 0.7,
+                    sway: Math.random() * Math.PI * 2,
+                    swayV: 0.008 + Math.random() * 0.014,
+                    rot: Math.random() * Math.PI * 2,
+                    rotV: (Math.random() - 0.5) * 0.03,
+                    hue: Math.random() < 0.6 ? 'light' : 'deep'
+                });
+            }
+            function drawPetal(p) {
+                ctx.save();
+                ctx.translate(p.x + Math.sin(p.sway) * 26, p.y);
+                ctx.rotate(p.rot);
+                var g = ctx.createRadialGradient(0, 0, 0, 0, 0, p.s);
+                if (p.hue === 'light') {
+                    g.addColorStop(0, 'rgba(255, 200, 100, 0.95)');
+                    g.addColorStop(1, 'rgba(255, 200, 100, 0.25)');
+                } else {
+                    g.addColorStop(0, 'rgba(230, 150, 50, 0.95)');
+                    g.addColorStop(1, 'rgba(230, 150, 50, 0.25)');
+                }
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, p.s, p.s * 0.62, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function tick() {
+                ctx.clearRect(0, 0, W, H);
+                for (var pi = 0; pi < petals.length; pi++) {
+                    var p = petals[pi];
+                    p.y += p.vy;
+                    p.sway += p.swayV;
+                    p.rot += p.rotV;
+                    if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
+                    drawPetal(p);
+                }
+                requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        })();
+    </script>
+
+<!-- GA4 カスタム計測：誰が/最後まで読んだか/購入ボタン [GA4-MIYUKI] -->
+<script>
+(function () {
+  function fire() {
+    var seg = location.pathname.split('/').filter(Boolean);
+    var last = decodeURIComponent(seg[seg.length - 1] || '');
+    var id = /\.html?$/i.test(last) ? decodeURIComponent(seg[seg.length - 2] || 'unknown') : (last || 'unknown');
+    var base = { kantei_id: id, persona: 'miyuki' };
+    gtag('set', 'user_properties', { kantei_id: id, persona: 'miyuki' });
+    gtag('event', 'page_open', base);
+
+    var end = document.querySelector('.signature, .sign');
+    if (end && 'IntersectionObserver' in window) {
+      var done = false;
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting && !done) { done = true; gtag('event', 'read_complete', base); io.disconnect(); }
+        });
+      }, { threshold: 0.5 });
+      io.observe(end);
+    }
+
+    document.querySelectorAll('.cta-button, .btn').forEach(function (b) {
+      b.addEventListener('click', function () { gtag('event', 'cta_click', base); });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fire); else fire();
+})();
+</script>
+
+</body>
+</html>
