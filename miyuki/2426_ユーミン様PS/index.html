@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ユーミン様と響き合う石</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0d0d1a;
+      color: #ddd9cc;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 2;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* 区切り */
+    .divider {
+      border: none;
+      border-top: 1px solid #222238;
+      margin: 32px 0;
+    }
+
+    /* 本文エリア */
+    .body {
+      padding: 36px 28px 48px;
+      text-align: center;
+    }
+
+    /* 段落 */
+    p {
+      margin-bottom: 0;
+    }
+
+    /* セクションタイトル */
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      color: #c8a86b;
+      letter-spacing: 0.12em;
+      margin: 40px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #2a2a44;
+    }
+
+    /* 石見出し */
+    .stone-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.05rem;
+      color: #e8e4d8;
+      letter-spacing: 0.1em;
+      margin: 36px 0 6px;
+    }
+
+    /* 石の画像 */
+    .stone-img {
+      width: 100%;
+      margin: 16px 0 20px;
+      display: block;
+    }
+
+    /* 石どうしの区切り */
+    .stone-divider {
+      border: none;
+      text-align: center;
+      color: #2a2a44;
+      font-size: 1rem;
+      margin: 32px 0;
+    }
+    .stone-divider::before { content: '— — —'; letter-spacing: 0.3em; }
+
+    /* 価格ボックス */
+    .price-box {
+      border: 1px solid #c8a86b;
+      padding: 28px 24px;
+      margin: 32px 0;
+      text-align: center;
+    }
+    .price-label {
+      font-size: 0.78rem;
+      color: #c8a86b;
+      letter-spacing: 0.2em;
+      margin-bottom: 10px;
+    }
+    .price-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 2rem;
+      color: #e8e4d8;
+      letter-spacing: 0.05em;
+    }
+    .price-tax {
+      font-size: 0.72rem;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    /* インフォリスト */
+    .info-list {
+      margin: 8px 0 0;
+      padding: 0;
+      text-align: left;
+    }
+    .info-list li {
+      list-style: none;
+      padding-left: 1em;
+      position: relative;
+      color: #b8b4a6;
+      font-size: 0.88rem;
+    }
+    .info-list li::before {
+      content: '・';
+      position: absolute;
+      left: 0;
+      color: #c8a86b;
+    }
+
+    /* 特典 */
+    .tokuten {
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 12px 0;
+      background: rgba(200,168,107,0.04);
+      font-size: 0.88rem;
+      color: #b8b4a6;
+      text-align: left;
+    }
+    .tokuten li {
+      list-style: none;
+      padding-left: 1.5em;
+      position: relative;
+    }
+    .tokuten li::before {
+      content: attr(data-num) '.';
+      position: absolute;
+      left: 0;
+      color: #c8a86b;
+    }
+
+    /* 締め */
+    .closing {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid #222238;
+    }
+    .closing-sign {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.1rem;
+      color: #c8a86b;
+      letter-spacing: 0.15em;
+      margin-top: 16px;
+    }
+
+    /* CTAボタン */
+    .cta-button {
+      display: block;
+      text-align: center;
+      background: linear-gradient(135deg, #c8a86b 0%, #d4b878 100%);
+      color: #0d0d1a;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      padding: 20px 24px;
+      margin: 28px 0 12px;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: opacity 0.2s;
+    }
+    .cta-button:hover {
+      opacity: 0.88;
+    }
+    .cta-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #888;
+      margin-bottom: 24px;
+    }
+
+    /* フッター */
+    .footer {
+      padding: 24px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #444;
+      border-top: 1px solid #1a1a30;
+    }
+      .deity-bg { position: fixed; inset: 0; z-index: -1; background: url("../鑑定画像/豊受大神.png") 50% center / cover no-repeat; filter: blur(1px); opacity: 0.046; pointer-events: none; }
+    .stone-img.wide { width: calc(100% + 56px); max-width: none; margin: 24px -28px 8px; }
+    .img-note { font-size: 11px !important; color: #aaa594; }
+    .price-all { font-size: 14px; color: #ddd9cc; margin-bottom: 10px; }
+    .price-num { color: #f3d27a !important; }
+    .em { color: #f3d27a; font-weight: 400; }
+    .body { text-shadow: 0 0 6px #0d0d1a, 0 0 3px #0d0d1a; }
+    .cta-button { text-shadow: none; }
+    .price-tax, .cta-note { color: #aaa594 !important; }
+  </style>
+</head>
+<body>
+  <div class="deity-bg" aria-hidden="true"></div>
+  <div class="body">
+    <p>ユーミン様の守護神<br>豊受大神（とようけのおおかみ）と<br>響き合う3つの石のことを<br>ここにまとめました。</p>
+    <hr class="divider">
+    <div class="section-title">💎 ユーミン様と響き合う力</div>
+    <p>豊受大神は<br>天照大御神に頼りにされて<br>伊勢へ迎えられた<br>食べものと実りの神様です。</p>
+    <br>
+    <p>その守りを受けているユーミン様も<br>ご家族に頼りにされながら<br>毎日のごはんと暮らしを<br>温かく整えてこられた方です。</p>
+    <br>
+    <p>その優しさは、ユーミン様の中に<br>しっかり根を張っています。</p>
+    <br>
+    <p>そこに相性のいい石が加わると<br><strong class="em">ユーミン様の良いところが</strong><br><strong class="em">もっと自然に、表に出てくるようになります。</strong></p>
+    <hr class="divider">
+    <div class="section-title">🪨 3つの石について</div>
+    <div class="stone-title">翡翠</div>
+    <img src="../素材/ヒスイ.png" class="stone-img wide" style="margin-bottom:28px;aspect-ratio:16/9;object-fit:cover" alt="ヒスイ">
+    <p>みずみずしい葉のような<br>緑色の石です。<br>ユーミン様の翡翠色のオーラと<br>同じ色をしています。</p>
+    <br>
+    <p>この石は<br><strong class="em">ご自分を大切にする気持ち</strong>を<br>育ててくれます。</p>
+    <br>
+    <p>楽しみにしていたお出かけの日に<br>「家のことが残っているから」と<br>早めに帰ろうとした時も<br>「今日はゆっくりしよう」と<br>思わせてくれます。</p>
+    <br>
+    <p>日本では、新潟の糸魚川が<br>翡翠の採れる場所として有名です。</p>
+    <br>
+    <p>翡翠は、日本の国の石にも<br>選ばれています。</p>
+    <br>
+    <p>約6500年前の人たちは<br>この石を、道具に使っていました。</p>
+    <br>
+    <p>それが、のちの時代には<br>勾玉にもなっていったんです。</p>
+    <br>
+    <p>人の暮らしを支えてきた石が<br>大切に身につけられる石になった。</p>
+    <br>
+    <p>おうちを支えてきたユーミン様も<br>これからは、ご自分のことを<br>大切にしていいんですよ。</p>
+    <div class="stone-divider"></div>
+    <div class="stone-title">シトリン</div>
+    <img src="../素材/シトリン.png" class="stone-img wide" style="margin-bottom:28px;aspect-ratio:16/9;object-fit:cover" alt="シトリン">
+    <p>秋の陽だまりを思わせる<br>明るい黄色の石です。</p>
+    <br>
+    <p>椅子に座ってお茶を飲んでいても<br>家の用事が気になって<br>すぐに立ち上がりたくなる時に<br><strong class="em">ほっとひと息つく落ち着き</strong>を<br>くれます。</p>
+    <br>
+    <p>この色を生んでいるのは<br>石の中にある<br>ごくわずかな鉄です。</p>
+    <br>
+    <p>ほんの少し入っているだけで<br>石がこんなに明るい色になります。</p>
+    <br>
+    <p>ご自分のための時間も同じです。</p>
+    <br>
+    <p>一日のうちの10分でも<br>好きなことをして過ごすと<br>その日の気持ちが明るくなります。</p>
+    <br>
+    <p>シトリンという名前は<br>レモンを表すフランス語から<br>生まれたそうです。</p>
+    <br>
+    <p>食べものの神様によく似合う<br>おいしそうな名前ですね。</p>
+    <div class="stone-divider"></div>
+    <div class="stone-title">ムーンストーン</div>
+    <img src="../素材/ムーンストーン.png" class="stone-img wide" style="margin-bottom:28px;aspect-ratio:16/9;object-fit:cover" alt="ムーンストーン">
+    <p>夜、家の中が静かになった頃に<br>寄り添ってくれる<br>月の光のような石です。</p>
+    <br>
+    <p>「また自分のことを<br>後回しにしてしまった」と<br>気づいた日にも<br><strong class="em">ご自分を責める気持ちを</strong><br><strong class="em">やわらげてくれます。</strong></p>
+    <br>
+    <p>この石の中には<br>2種類の石の薄い層が<br>何枚も重なっています。</p>
+    <br>
+    <p>そこへ光が入ることで<br>月のような<br>やわらかい輝きが生まれるんです。</p>
+    <br>
+    <p>一枚一枚は、とても薄い層です。</p>
+    <br>
+    <p>それが重なって<br>あの優しい光になります。</p>
+    <br>
+    <p>ごはんを作って<br>「おかえり」と家族を迎える。</p>
+    <br>
+    <p>そんな一日一日を重ねてきた<br>ユーミン様の暮らしと<br>よく似た光です。</p>
+    <hr class="divider">
+    <div class="section-title">✨ 石を身につける意味</div>
+    <p>この3つの石を<br>1本のブレスレットにします。</p>
+
+    <p>豊受大神の守りは<br>いつもユーミン様に届いています。</p>
+    <br>
+    <p>でも、家の用事が重なる日や<br>先のことが気になる夜には<br>守られていることを<br>つい忘れてしまうものです。</p>
+    <br>
+    <p>そんな時、手首の石が目に入ると<br><strong class="em">「私には守護神がついている」</strong>と<br>思い出すことができます。</p>
+    <br>
+    <p>思い出すたびに気持ちが落ち着いて<br><strong class="em">豊受大神の守りを</strong><br><strong class="em">受け取りやすくなっていきます。</strong></p>
+    <br>
+    <p>それが、石を毎日身につける意味です。</p>
+    <hr class="divider">
+    <div class="section-title">⏰ 身につけてからのユーミン様</div>
+    <p>石は、毎日つけているうちに<br>2〜3週間ほどでなじんできます。</p>
+    <br>
+    <p>なじんでくる頃には<br>ご自分の食事を後回しにして<br>立ったまま済ませてしまうことが<br>少しずつ減っていきます。</p>
+    <br>
+    <p>3月は、息子さんが外へ向かう<br>最初の一歩の兆しが<br>視えている大切な月です。</p>
+    <br>
+    <p>いつもと違う様子に気づいたら<br>先のことを聞く前に<br>「いいね」と笑って<br>受け止めてあげてください。</p>
+    <br>
+    <p>4月は、豊受大神の守りが<br><strong class="em">一年でいちばん強く届く月</strong>です。</p>
+    <br>
+    <p>その守りに背中を押されて<br>おうちのことを<br>「これはお願いね」と任せて<br>ご自分の楽しみのために<br>出かけやすくなっていきます。</p>
+    <br>
+    <p>そして、今年の暮れの冬の朝。</p>
+    <br>
+    <p>「行ってきます」と出かける背中を<br>玄関で見送って<br>台所へ戻ると<br>ユーミン様の湯のみに<br>息子さんの淹れたお茶が入っている。</p>
+    <br>
+    <p>椅子にゆっくり座って<br>温かい湯のみを<br>両手で包んでいる。</p>
+    <br>
+    <p><strong class="em">そんな冬が、ユーミン様を待っています。</strong></p>
+    <hr class="divider">
+    <div class="section-title">🎁 ユーミン様にお届けするもの</div>
+    <div class="tokuten"><ul><li data-num="1">ユーミン様専用のブレスレット</li><li data-num="2">石を休ませるための、さざれ石</li><li data-num="3">3ヶ月間の、毎月の鑑定書と毎週のお便り</li></ul></div>
+    <br>
+    <p>ブレスレットは<br>石を一粒ずつ選んで、手作りします。</p>
+    <br>
+    <p>仕上げに石を浄化して<br>豊受大神への祈祷をしてから<br>お届けします。</p>
+    <br>
+    <p>さざれ石は、小さな石の粒です。<br>ブレスレットを外した時に<br>この上に置くと、石を休ませて<br>浄化することができます。</p>
+    <br>
+    <p>そして、ご購入から3ヶ月間は<br><strong class="em">私がユーミン様を見守ります。</strong></p>
+    <br>
+    <p>毎月、その月の過ごし方を書いた<br>ユーミン様だけの鑑定書をお届けします。</p>
+    <br>
+    <p>毎週、その週の過ごし方を<br>お便りでお伝えします。</p>
+    <br>
+    <p>迷った時や、聞いてみたいことがある時は<br>いつでも私に話してください。</p>
+    <br>
+    <p>この3ヶ月の分も<br><strong class="em">ブレスレットのお値段に含まれています。</strong></p>
+    <br>
+    <p>石がなじんでいく間も<br>3月から4月へ向かう大事な時期も<br>私がそばで見ています。</p>
+    <hr class="divider">
+    <div class="price-box">
+      <div class="price-label">ユーミン様専用ブレスレット</div>
+      <div class="price-all">3ヶ月サポート付きで</div>
+      <div class="price-num">¥39,800</div>
+      <div class="price-tax">（税込）</div>
+    </div>
+    <a href="https://lnuwhrs3tncycy5pf0r3.stores.jp/items/6b2cefd7a5842a3db3edb0a4" class="cta-button" target="_blank" rel="noopener">ブレスレットを希望する</a>
+    <p class="cta-note">※ 別ウィンドウで購入ページが開きます</p>
+    <p>ご注文から十日以内に<br>追跡番号を付けてお送りします。</p>
+    <br>
+    <p>ご不明な点があれば<br>いつでも聞いてくださいね。</p>
+    <div class="closing">
+    <p>豊受大神は<br>石を持っていても、持っていなくても<br><strong class="em">いつもユーミン様のそばにいます。</strong><br><br>ユーミン様に<br>笑顔の集まる、あたたかい冬が<br>訪れますように。</p>
+      <div class="closing-sign">深雪</div>
+    </div>
+  </div>
+  <div class="footer">© 深雪 MIYUKI</div>
+</body>
+</html>

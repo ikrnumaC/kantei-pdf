@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>いけぽん様と響き合う石</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0d0d1a;
+      color: #ddd9cc;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 2;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* 区切り */
+    .divider {
+      border: none;
+      border-top: 1px solid #222238;
+      margin: 32px 0;
+    }
+
+    /* 本文エリア */
+    .body {
+      padding: 36px 28px 48px;
+      text-align: center;
+    }
+
+    /* 段落 */
+    p {
+      margin-bottom: 0;
+    }
+
+    /* セクションタイトル */
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      color: #c8a86b;
+      letter-spacing: 0.12em;
+      margin: 40px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #2a2a44;
+    }
+
+    /* 石見出し */
+    .stone-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.05rem;
+      color: #e8e4d8;
+      letter-spacing: 0.1em;
+      margin: 36px 0 6px;
+    }
+
+    /* 石の画像 */
+    .stone-img {
+      width: 100%;
+      margin: 16px 0 20px;
+      display: block;
+    }
+
+    /* 石どうしの区切り */
+    .stone-divider {
+      border: none;
+      text-align: center;
+      color: #2a2a44;
+      font-size: 1rem;
+      margin: 32px 0;
+    }
+    .stone-divider::before { content: '— — —'; letter-spacing: 0.3em; }
+
+    /* 価格ボックス */
+    .price-box {
+      border: 1px solid #c8a86b;
+      padding: 28px 24px;
+      margin: 32px 0;
+      text-align: center;
+    }
+    .price-label {
+      font-size: 0.78rem;
+      color: #c8a86b;
+      letter-spacing: 0.2em;
+      margin-bottom: 10px;
+    }
+    .price-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 2rem;
+      color: #e8e4d8;
+      letter-spacing: 0.05em;
+    }
+    .price-tax {
+      font-size: 0.72rem;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    /* インフォリスト */
+    .info-list {
+      margin: 8px 0 0;
+      padding: 0;
+      text-align: left;
+    }
+    .info-list li {
+      list-style: none;
+      padding-left: 1em;
+      position: relative;
+      color: #b8b4a6;
+      font-size: 0.88rem;
+    }
+    .info-list li::before {
+      content: '・';
+      position: absolute;
+      left: 0;
+      color: #c8a86b;
+    }
+
+    /* 特典 */
+    .tokuten {
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 12px 0;
+      background: rgba(200,168,107,0.04);
+      font-size: 0.88rem;
+      color: #b8b4a6;
+      text-align: left;
+    }
+    .tokuten li {
+      list-style: none;
+      padding-left: 1.5em;
+      position: relative;
+    }
+    .tokuten li::before {
+      content: attr(data-num) '.';
+      position: absolute;
+      left: 0;
+      color: #c8a86b;
+    }
+
+    /* 締め */
+    .closing {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid #222238;
+    }
+    .closing-sign {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.1rem;
+      color: #c8a86b;
+      letter-spacing: 0.15em;
+      margin-top: 16px;
+    }
+
+    /* CTAボタン */
+    .cta-button {
+      display: block;
+      text-align: center;
+      background: linear-gradient(135deg, #c8a86b 0%, #d4b878 100%);
+      color: #0d0d1a;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      padding: 20px 24px;
+      margin: 28px 0 12px;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: opacity 0.2s;
+    }
+    .cta-button:hover {
+      opacity: 0.88;
+    }
+    .cta-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #888;
+      margin-bottom: 24px;
+    }
+
+    /* フッター */
+    .footer {
+      padding: 24px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #444;
+      border-top: 1px solid #1a1a30;
+    }
+      .deity-bg { position: fixed; inset: 0; z-index: -1; background: url("../鑑定画像/猿田彦命.png") 50% center / cover no-repeat; filter: blur(1px); opacity: 0.063; pointer-events: none; }
+    .stone-img.wide { width: calc(100% + 56px); max-width: none; margin: 24px -28px 8px; }
+    .img-note { font-size: 11px !important; color: #aaa594; }
+    .price-all { font-size: 14px; color: #ddd9cc; margin-bottom: 10px; }
+    .price-num { color: #f3d27a !important; }
+    .em { color: #f3d27a; font-weight: 400; }
+    .body { text-shadow: 0 0 6px #0d0d1a, 0 0 3px #0d0d1a; }
+    .cta-button { text-shadow: none; }
+    .price-tax, .cta-note { color: #aaa594 !important; }
+  </style>
+</head>
+<body>
+  <div class="deity-bg" aria-hidden="true"></div>
+  <div class="body">
+    <p>いけぽん様の守護神<br>猿田彦命（さるたひこのみこと）と<br>響き合う3つの石のことを<br>ここにまとめました。</p>
+    <hr class="divider">
+    <div class="section-title">💎 いけぽん様と響き合う力</div>
+    <p>猿田彦命は、分かれ道に立って<br>行く先を明るく照らし<br>先頭で人を導いてきた神様です。</p>
+    <br>
+    <p>その守りを受けているいけぽん様も<br>周りをよく見て<br>家族が安心して歩ける道を<br>作ってこられた方です。</p>
+    <br>
+    <p>その頼もしさは、いけぽん様の中に<br>しっかり根を張っています。</p>
+    <br>
+    <p>そこに相性のいい石が加わると<br><strong class="em">いけぽん様の良いところが</strong><br><strong class="em">もっと自然に、表に出てくるようになります。</strong></p>
+    <hr class="divider">
+    <div class="section-title">🪨 3つの石について</div>
+    <div class="stone-title">スモーキークォーツ</div>
+    <img src="../素材/スモーキークォーツ.png" class="stone-img wide" style="margin-bottom:28px;aspect-ratio:16/9;object-fit:cover" alt="スモーキークォーツ">
+    <p>大地のように落ち着いた<br>ブラウンの石です。<br>いけぽん様のオーラと<br>同じ色をしています。</p>
+    <br>
+    <p>この石には<br><strong class="em">気持ちをどっしりと支える力</strong>が宿っています。</p>
+    <br>
+    <p>言えなかったことを<br>帰り道に思い返した日も<br>「また明日、言えばいい」と<br>気持ちを立て直させてくれます。</p>
+    <br>
+    <p>この石は、はじめは透明な水晶です。</p>
+    <br>
+    <p>大地の中で、まわりの岩から<br>長い時間をかけて力を受け取って<br>煙のような、深い色に変わっていきます。</p>
+    <br>
+    <p>色が変わっても<br>水晶であることは、変わりません。</p>
+    <br>
+    <p>いろいろなことを受け止めながら<br>家族を支えてきたいけぽん様と<br>重なる石です。</p>
+    <br>
+    <p>スコットランドでは昔から<br>飾りや、服の留め具に使われてきました。</p>
+    <div class="stone-divider"></div>
+    <div class="stone-title">ルチルクォーツ</div>
+    <img src="../素材/ルチルクォーツ.png" class="stone-img wide" style="margin-bottom:28px;aspect-ratio:16/9;object-fit:cover" alt="ルチルクォーツ">
+    <p>澄んだ水晶の中を<br>光の筋が、まっすぐに通っています。</p>
+    <br>
+    <p>「何か欲しいものある？」と聞かれて<br>すぐに答えが出てこない時に<br><strong class="em">自分の望みに気づかせてくれる</strong>石です。</p>
+    <br>
+    <p>「そういえば、新しい靴が欲しかった」と<br>小さな望みが、言葉になりやすくなります。</p>
+    <br>
+    <p>光の筋に見えるのは<br>針のように細い、別の結晶です。</p>
+    <br>
+    <p>まわりの水晶が透明なので<br>奥にある筋まで、よく見えます。</p>
+    <br>
+    <p>胸の奥にある望みも<br>言葉にすると<br>家族から見えるようになります。</p>
+    <br>
+    <p>この光の筋には<br>「ヴィーナスの髪」という<br>美しい呼び名もあります。</p>
+    <div class="stone-divider"></div>
+    <div class="stone-title">ブルールチル</div>
+    <p>深い青の中に<br>光の筋が走っている石です。</p>
+    <br>
+    <p>職場で「ここまでならできます」と<br>伝えたあと、相手の返事を待つ間は<br>落ち着かないものです。</p>
+    <br>
+    <p>そんな時に<br><strong class="em">相手の言葉を、ゆったり受け止める力</strong>を<br>貸してくれます。</p>
+    <br>
+    <p>すぐに「やっぱり、やりますよ」と<br>言い直さずに<br>返事を待てるようになります。</p>
+    <br>
+    <p>この石の青は<br>日が沈んだあとの、空の色に似ています。</p>
+    <br>
+    <p>その中を走る光の筋は<br>夜道の先に見える、家の灯りのようです。</p>
+    <br>
+    <p>行く先に灯りが見えていれば<br>急がなくても、落ち着いて歩けます。</p>
+    <br>
+    <p>家族の帰る場所を守ってきた<br>いけぽん様に、よく似合う石です。</p>
+    <hr class="divider">
+    <div class="section-title">✨ 石を身につける意味</div>
+    <p>この3つの石を<br>1本のブレスレットにします。</p>
+
+    <p>猿田彦命の守りは<br>いつもいけぽん様に届いています。</p>
+    <br>
+    <p>でも、人のことで手いっぱいの日には<br>守られていることを<br>つい忘れてしまうものです。</p>
+    <br>
+    <p>そんな時、手首の石が目に入ると<br><strong class="em">「私には守護神がついている」</strong>と<br>思い出すことができます。</p>
+    <br>
+    <p>思い出すたびに気持ちが落ち着いて<br><strong class="em">猿田彦命の守りを</strong><br><strong class="em">受け取りやすくなっていきます。</strong></p>
+    <br>
+    <p>それが、石を毎日身につける意味です。</p>
+    <hr class="divider">
+    <div class="section-title">⏰ 身につけてからのいけぽん様</div>
+    <p>石は、毎日つけているうちに<br>2〜3週間ほどでなじんできます。</p>
+    <br>
+    <p>なじんでくる頃には<br>「まあ、いいか」と<br>言葉を飲み込んでしまうことが<br>少しずつ減っていきます。</p>
+    <br>
+    <p>2月は、猿田彦命の守りが<br><strong class="em">一年でいちばん強く届く月</strong>です。</p>
+    <br>
+    <p>その守りに背中を押されて<br>「休みの日、どうする？」と<br>家族に聞かれたら<br>「今日はこれがしたい」と<br>答えやすくなっていきます。</p>
+    <br>
+    <p>3月は、考えを伝えるのに<br>いい時期です。</p>
+    <br>
+    <p>職場で意見を聞かれたら<br>思っていることを<br>一言だけ話してみてください。</p>
+    <br>
+    <p>「言ってみてよかった」と思えたら<br>次の一言も、出しやすくなります。</p>
+    <br>
+    <p>そして、窓から初夏の風が入ってくる頃。</p>
+    <br>
+    <p>休みの日の食卓で<br>いけぽん様が、真っ先に<br>行きたい場所の話をしている。</p>
+    <br>
+    <p>息子さんたちの声も重なって<br>いけぽん様は<br>お腹の底から笑っています。</p>
+    <br>
+    <p><strong class="em">そんな初夏が、いけぽん様を待っています。</strong></p>
+    <hr class="divider">
+    <div class="section-title">🎁 いけぽん様にお届けするもの</div>
+    <div class="tokuten"><ul><li data-num="1">いけぽん様専用のブレスレット</li><li data-num="2">石を休ませるための、さざれ石</li><li data-num="3">3ヶ月間の、毎月の鑑定書と毎週のお便り</li></ul></div>
+    <br>
+    <p>ブレスレットは<br>石を一粒ずつ選んで、手作りします。</p>
+    <br>
+    <p>仕上げに石を浄化して<br>猿田彦命への祈祷をしてから<br>お届けします。</p>
+    <br>
+    <p>さざれ石は、小さな石の粒です。<br>ブレスレットを外した時に<br>この上に置くと、石を休ませて<br>浄化することができます。</p>
+    <br>
+    <p>そして、ご購入から3ヶ月間は<br><strong class="em">私がいけぽん様を見守ります。</strong></p>
+    <br>
+    <p>毎月、その月の過ごし方を書いた<br>いけぽん様だけの鑑定書をお届けします。</p>
+    <br>
+    <p>毎週、その週の過ごし方を<br>お便りでお伝えします。</p>
+    <br>
+    <p>迷った時や、聞いてみたいことがある時は<br>いつでも私に話してください。</p>
+    <br>
+    <p>この3ヶ月の分も<br><strong class="em">ブレスレットのお値段に含まれています。</strong></p>
+    <br>
+    <p>石がなじんでいく間も<br>2月と3月の大事な時期も<br>私がそばで見ています。</p>
+    <hr class="divider">
+    <div class="price-box">
+      <div class="price-label">いけぽん様専用ブレスレット</div>
+      <div class="price-all">3ヶ月サポート付きで</div>
+      <div class="price-num">¥39,800</div>
+      <div class="price-tax">（税込）</div>
+    </div>
+    <a href="https://lnuwhrs3tncycy5pf0r3.stores.jp/items/6b2cefd7a5842a3db3edb0a4" class="cta-button" target="_blank" rel="noopener">ブレスレットを希望する</a>
+    <p class="cta-note">※ 別ウィンドウで購入ページが開きます</p>
+    <p>ご注文から十日以内に<br>追跡番号を付けてお送りします。</p>
+    <br>
+    <p>ご不明な点があれば<br>いつでも聞いてくださいね。</p>
+    <div class="closing">
+    <p>猿田彦命は<br>石を持っていても、持っていなくても<br><strong class="em">いつもいけぽん様のそばにいます。</strong><br><br>いけぽん様に<br>笑い声のあふれる初夏が<br>訪れますように。</p>
+      <div class="closing-sign">深雪</div>
+    </div>
+  </div>
+  <div class="footer">© 深雪 MIYUKI</div>
+</body>
+</html>

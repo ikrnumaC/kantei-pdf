@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>さおり様と響き合う石</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0d0d1a;
+      color: #ddd9cc;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 2;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* 区切り */
+    .divider {
+      border: none;
+      border-top: 1px solid #222238;
+      margin: 32px 0;
+    }
+
+    /* 本文エリア */
+    .body {
+      padding: 36px 28px 48px;
+      text-align: center;
+    }
+
+    /* 段落 */
+    p {
+      margin-bottom: 0;
+    }
+
+    /* セクションタイトル */
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      color: #c8a86b;
+      letter-spacing: 0.12em;
+      margin: 40px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #2a2a44;
+    }
+
+    /* 石見出し */
+    .stone-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.05rem;
+      color: #e8e4d8;
+      letter-spacing: 0.1em;
+      margin: 36px 0 6px;
+    }
+
+    /* 石の画像 */
+    .stone-img {
+      width: 100%;
+      margin: 16px 0 20px;
+      display: block;
+    }
+
+    /* 石どうしの区切り */
+    .stone-divider {
+      border: none;
+      text-align: center;
+      color: #2a2a44;
+      font-size: 1rem;
+      margin: 32px 0;
+    }
+    .stone-divider::before { content: '— — —'; letter-spacing: 0.3em; }
+
+    /* 価格ボックス */
+    .price-box {
+      border: 1px solid #c8a86b;
+      padding: 28px 24px;
+      margin: 32px 0;
+      text-align: center;
+    }
+    .price-label {
+      font-size: 0.78rem;
+      color: #c8a86b;
+      letter-spacing: 0.2em;
+      margin-bottom: 10px;
+    }
+    .price-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 2rem;
+      color: #e8e4d8;
+      letter-spacing: 0.05em;
+    }
+    .price-tax {
+      font-size: 0.72rem;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    /* インフォリスト */
+    .info-list {
+      margin: 8px 0 0;
+      padding: 0;
+      text-align: left;
+    }
+    .info-list li {
+      list-style: none;
+      padding-left: 1em;
+      position: relative;
+      color: #b8b4a6;
+      font-size: 0.88rem;
+    }
+    .info-list li::before {
+      content: '・';
+      position: absolute;
+      left: 0;
+      color: #c8a86b;
+    }
+
+    /* 特典 */
+    .tokuten {
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 12px 0;
+      background: rgba(200,168,107,0.04);
+      font-size: 0.88rem;
+      color: #b8b4a6;
+      text-align: left;
+    }
+    .tokuten li {
+      list-style: none;
+      padding-left: 1.5em;
+      position: relative;
+    }
+    .tokuten li::before {
+      content: attr(data-num) '.';
+      position: absolute;
+      left: 0;
+      color: #c8a86b;
+    }
+
+    /* 締め */
+    .closing {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid #222238;
+    }
+    .closing-sign {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.1rem;
+      color: #c8a86b;
+      letter-spacing: 0.15em;
+      margin-top: 16px;
+    }
+
+    /* CTAボタン */
+    .cta-button {
+      display: block;
+      text-align: center;
+      background: linear-gradient(135deg, #c8a86b 0%, #d4b878 100%);
+      color: #0d0d1a;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      padding: 20px 24px;
+      margin: 28px 0 12px;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: opacity 0.2s;
+    }
+    .cta-button:hover {
+      opacity: 0.88;
+    }
+    .cta-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #888;
+      margin-bottom: 24px;
+    }
+
+    /* フッター */
+    .footer {
+      padding: 24px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #444;
+      border-top: 1px solid #1a1a30;
+    }
+      .deity-bg { position: fixed; inset: 0; z-index: -1; background: url("../鑑定画像/迦楼羅天.png") 50% center / cover no-repeat; filter: blur(1px); opacity: 0.06; pointer-events: none; }
+    .stone-img.wide { width: calc(100% + 56px); max-width: none; margin: 24px -28px 8px; }
+    .img-note { font-size: 11px !important; color: #aaa594; }
+    .price-all { font-size: 14px; color: #ddd9cc; margin-bottom: 10px; }
+    .price-num { color: #f3d27a !important; }
+    .em { color: #f3d27a; font-weight: 400; }
+    .body { text-shadow: 0 0 6px #0d0d1a, 0 0 3px #0d0d1a; }
+    .cta-button { text-shadow: none; }
+    .price-tax, .cta-note { color: #aaa594 !important; }
+  </style>
+</head>
+<body>
+  <div class="deity-bg" aria-hidden="true"></div>
+  <div class="body">
+    <p>さおり様の守護神<br>迦楼羅天（かるらてん）と<br>響き合う3つの石のことを<br>ここにまとめました。</p>
+    <hr class="divider">
+    <div class="section-title">💎 さおり様と響き合う力</div>
+    <p>迦楼羅天は、炎の翼を広げて<br>自分の力で天へ飛び立った<br>神鳥の姿の神様です。</p>
+    <br>
+    <p>その守りを受けているさおり様も<br>胸の中の灯を消すことなく<br>毎日の暮らしを一つずつ<br>整えてこられた方です。</p>
+    <br>
+    <p>その芯の強さは、さおり様の中に<br>しっかり根を張っています。</p>
+    <br>
+    <p>そこに相性のいい石が加わると<br><strong class="em">さおり様の良いところが</strong><br><strong class="em">もっと自然に、表に出てくるようになります。</strong></p>
+    <hr class="divider">
+    <div class="section-title">🪨 3つの石について</div>
+    <div class="stone-title">カーネリアン</div>
+    <img src="../素材/カーネリアン.png" class="stone-img wide" style="margin-bottom:28px;aspect-ratio:16/9;object-fit:cover" alt="カーネリアン">
+    <p>静かに燃える炎のような<br>朱色の石です。<br>さおり様のオーラと<br>同じ色をしています。</p>
+    <br>
+    <p>この石がくれるのは<br><strong class="em">自分の気持ちを大切にする勇気</strong>です。</p>
+    <br>
+    <p>「私が我慢すればいい」と<br>言葉を引っこめそうになった時に<br>「私の気持ちも、大事にしよう」と<br>思い直させてくれます。</p>
+    <br>
+    <p>この石の色のもとは<br>中に含まれている鉄です。</p>
+    <br>
+    <p>日の光を浴びると<br>その赤みが、さらに深くなります。</p>
+    <br>
+    <p>外から色を塗るのではなく<br>もともと持っている色が<br>光を受けて、濃くなるんです。</p>
+    <br>
+    <p>さおり様も、誰かに合わせて<br>ご自分を変えなくて大丈夫です。<br>今の温かさのままで<br>輝いていけます。</p>
+    <br>
+    <p>古代エジプトの人たちも<br>この石をお守りにしていました。</p>
+    <div class="stone-divider"></div>
+    <div class="stone-title">シトリン</div>
+    <img src="../素材/シトリン.png" class="stone-img wide" style="margin-bottom:28px;aspect-ratio:16/9;object-fit:cover" alt="シトリン">
+    <p>ひだまりのような、黄色の石です。</p>
+    <br>
+    <p>気持ちがざわざわして<br>同じことを何度も考えてしまう時に<br><strong class="em">心を静かに落ち着かせて</strong><br>目の前のことへ<br>戻りやすくしてくれます。</p>
+    <br>
+    <p>カーネリアンの朱色と同じように<br>シトリンの黄色も<br>石の中の鉄から生まれます。</p>
+    <br>
+    <p>ただ、シトリンの中にある鉄は<br>ほんのわずかです。</p>
+    <br>
+    <p>それだけで、石ぜんぶが<br>明るい黄色になるんです。</p>
+    <br>
+    <p>ゆっくり休めない日でも<br>好きな曲を一曲聴くだけで<br>気持ちが明るくなることがあります。</p>
+    <br>
+    <p>小さなひと息が<br>さおり様の一日の色を<br>変えてくれます。</p>
+    <br>
+    <p>昔の人たちも、この石には<br>気持ちを静める力があると<br>信じていたそうです。</p>
+    <div class="stone-divider"></div>
+    <div class="stone-title">ムーンストーン</div>
+    <img src="../素材/ムーンストーン.png" class="stone-img wide" style="margin-bottom:28px;aspect-ratio:16/9;object-fit:cover" alt="ムーンストーン">
+    <p><strong class="em">頑張った自分を休ませる</strong><br>月明かりのような白い石です。</p>
+    <br>
+    <p>おうちのことで<br>力を使いきってしまった日に<br>「今日は、ここまででいい」と<br>思わせてくれます。</p>
+    <br>
+    <p>ムーンストーンの中は<br>薄い紙を重ねたように<br>2種類の石が層になっています。</p>
+    <br>
+    <p>光はその層の間に入ると<br>やわらかく広がって<br>石の奥に、月のような明かりを<br>灯します。</p>
+    <br>
+    <p>まぶしく燃える光ではなく<br>静かに灯っている光です。</p>
+    <br>
+    <p>胸の灯を大切に守ってきた<br>さおり様に、よく似ています。</p>
+    <hr class="divider">
+    <div class="section-title">✨ 石を身につける意味</div>
+    <p>この3つの石を<br>1本のブレスレットにします。</p>
+
+    <p>迦楼羅天の守りは<br>いつもさおり様に届いています。</p>
+    <br>
+    <p>でも、心がざわつく日や<br>くたくたに疲れた夜には<br>守られていることを<br>つい忘れてしまうものです。</p>
+    <br>
+    <p>そんな時、手首の石が目に入ると<br><strong class="em">「私には守護神がついている」</strong>と<br>思い出すことができます。</p>
+    <br>
+    <p>思い出すたびに気持ちが落ち着いて<br><strong class="em">迦楼羅天の守りを</strong><br><strong class="em">受け取りやすくなっていきます。</strong></p>
+    <br>
+    <p>それが、石を毎日身につける意味です。</p>
+    <hr class="divider">
+    <div class="section-title">⏰ 身につけてからのさおり様</div>
+    <p>石は、毎日つけているうちに<br>2〜3週間ほどでなじんできます。</p>
+    <br>
+    <p>なじんでくる頃には<br>言いたかったことを<br>夜に一人で思い返す日が<br>少しずつ減っていきます。</p>
+    <br>
+    <p>3月は、心が揺れる日があっても<br>ご自分の気持ちを<br>確かめていける月です。</p>
+    <br>
+    <p>「私は、どうしたいかな」と<br>立ち止まって考えられたら<br>その時間が、次へ進む力に<br>つながっていきます。</p>
+    <br>
+    <p>4月は、迦楼羅天の守りが<br><strong class="em">一年でいちばん強く届く月</strong>です。</p>
+    <br>
+    <p>その守りに背中を押されて<br>これからのことを<br>ご自分の気持ちで一つずつ<br>決めやすくなっていきます。</p>
+    <br>
+    <p>そして、若葉がまぶしい頃。</p>
+    <br>
+    <p>ご自分のために空けておいた日に<br>花屋さんに立ち寄って<br>好きな色の花を<br>ゆっくり選んでいる。</p>
+    <br>
+    <p>誰にも急かされない<br>さおり様のための一日です。</p>
+    <br>
+    <p><strong class="em">そんな初夏が、さおり様を待っています。</strong></p>
+    <hr class="divider">
+    <div class="section-title">🎁 さおり様にお届けするもの</div>
+    <div class="tokuten"><ul><li data-num="1">さおり様専用のブレスレット</li><li data-num="2">石を休ませるための、さざれ石</li><li data-num="3">3ヶ月間の、毎月の鑑定書と毎週のお便り</li></ul></div>
+    <br>
+    <p>ブレスレットは<br>石を一粒ずつ選んで、手作りします。</p>
+    <br>
+    <p>仕上げに石を浄化して<br>迦楼羅天への祈祷をしてから<br>お届けします。</p>
+    <br>
+    <p>さざれ石は、小さな石の粒です。<br>ブレスレットを外した時に<br>この上に置くと、石を休ませて<br>浄化することができます。</p>
+    <br>
+    <p>そして、ご購入から3ヶ月間は<br><strong class="em">私がさおり様を見守ります。</strong></p>
+    <br>
+    <p>毎月、その月の過ごし方を書いた<br>さおり様だけの鑑定書をお届けします。</p>
+    <br>
+    <p>毎週、その週の過ごし方を<br>お便りでお伝えします。</p>
+    <br>
+    <p>迷った時や、聞いてみたいことがある時は<br>いつでも私に話してください。</p>
+    <br>
+    <p>この3ヶ月の分も<br><strong class="em">ブレスレットのお値段に含まれています。</strong></p>
+    <br>
+    <p>石がなじんでいく間も<br>春へ向かう大事な時期も<br>私がそばで見ています。</p>
+    <hr class="divider">
+    <div class="price-box">
+      <div class="price-label">さおり様専用ブレスレット</div>
+      <div class="price-all">3ヶ月サポート付きで</div>
+      <div class="price-num">¥39,800</div>
+      <div class="price-tax">（税込）</div>
+    </div>
+    <a href="https://lnuwhrs3tncycy5pf0r3.stores.jp/items/6b2cefd7a5842a3db3edb0a4" class="cta-button" target="_blank" rel="noopener">ブレスレットを希望する</a>
+    <p class="cta-note">※ 別ウィンドウで購入ページが開きます</p>
+    <p>ご注文から十日以内に<br>追跡番号を付けてお送りします。</p>
+    <br>
+    <p>ご不明な点があれば<br>いつでも聞いてくださいね。</p>
+    <div class="closing">
+    <p>迦楼羅天は<br>石を持っていても、持っていなくても<br><strong class="em">いつもさおり様のそばにいます。</strong><br><br>さおり様に<br>心はずむ初夏が訪れますように。</p>
+      <div class="closing-sign">深雪</div>
+    </div>
+  </div>
+  <div class="footer">© 深雪 MIYUKI</div>
+</body>
+</html>
