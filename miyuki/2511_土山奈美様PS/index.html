@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>土山奈美様と響き合う石</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0d0d1a;
+      color: #ddd9cc;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 2;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* 区切り */
+    .divider {
+      border: none;
+      border-top: 1px solid #222238;
+      margin: 32px 0;
+    }
+
+    /* 本文エリア */
+    .body {
+      padding: 36px 28px 48px;
+      text-align: center;
+    }
+
+    /* 段落 */
+    p {
+      margin-bottom: 0;
+    }
+
+    /* セクションタイトル */
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      color: #c8a86b;
+      letter-spacing: 0.12em;
+      margin: 40px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #2a2a44;
+    }
+
+    /* 石見出し */
+    .stone-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.05rem;
+      color: #e8e4d8;
+      letter-spacing: 0.1em;
+      margin: 36px 0 6px;
+    }
+
+    /* 石の画像 */
+    .stone-img {
+      width: 100%;
+      margin: 16px 0 20px;
+      display: block;
+    }
+
+    /* 石どうしの区切り */
+    .stone-divider {
+      border: none;
+      text-align: center;
+      color: #2a2a44;
+      font-size: 1rem;
+      margin: 32px 0;
+    }
+    .stone-divider::before { content: '— — —'; letter-spacing: 0.3em; }
+
+    /* 価格ボックス */
+    .price-box {
+      border: 1px solid #c8a86b;
+      padding: 28px 24px;
+      margin: 32px 0;
+      text-align: center;
+    }
+    .price-label {
+      font-size: 0.78rem;
+      color: #c8a86b;
+      letter-spacing: 0.2em;
+      margin-bottom: 10px;
+    }
+    .price-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 2rem;
+      color: #e8e4d8;
+      letter-spacing: 0.05em;
+    }
+    .price-tax {
+      font-size: 0.72rem;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    /* インフォリスト */
+    .info-list {
+      margin: 8px 0 0;
+      padding: 0;
+      text-align: left;
+    }
+    .info-list li {
+      list-style: none;
+      padding-left: 1em;
+      position: relative;
+      color: #b8b4a6;
+      font-size: 0.88rem;
+    }
+    .info-list li::before {
+      content: '・';
+      position: absolute;
+      left: 0;
+      color: #c8a86b;
+    }
+
+    /* 特典 */
+    .tokuten {
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 12px 0;
+      background: rgba(200,168,107,0.04);
+      font-size: 0.88rem;
+      color: #b8b4a6;
+      text-align: left;
+    }
+    .tokuten li {
+      list-style: none;
+      padding-left: 1.5em;
+      position: relative;
+    }
+    .tokuten li::before {
+      content: attr(data-num) '.';
+      position: absolute;
+      left: 0;
+      color: #c8a86b;
+    }
+
+    /* 締め */
+    .closing {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid #222238;
+    }
+    .closing-sign {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.1rem;
+      color: #c8a86b;
+      letter-spacing: 0.15em;
+      margin-top: 16px;
+    }
+
+    /* CTAボタン */
+    .cta-button {
+      display: block;
+      text-align: center;
+      background: linear-gradient(135deg, #c8a86b 0%, #d4b878 100%);
+      color: #0d0d1a;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      padding: 20px 24px;
+      margin: 28px 0 12px;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: opacity 0.2s;
+    }
+    .cta-button:hover {
+      opacity: 0.88;
+    }
+    .cta-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #888;
+      margin-bottom: 24px;
+    }
+
+    /* フッター */
+    .footer {
+      padding: 24px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #444;
+      border-top: 1px solid #1a1a30;
+    }
+      .deity-bg { position: fixed; inset: 0; z-index: -1; background: url("../鑑定画像/奥津日子命.png") 50% center / cover no-repeat; filter: blur(1px); opacity: 0.059; pointer-events: none; }
+    .stone-img.wide { width: calc(100% + 56px); max-width: none; margin: 24px -28px 8px; }
+    .img-note { font-size: 11px !important; color: #aaa594; }
+    .price-all { font-size: 14px; color: #ddd9cc; margin-bottom: 10px; }
+    .price-num { color: #f3d27a !important; }
+    .em { color: #f3d27a; font-weight: 400; }
+    .body { text-shadow: 0 0 6px #0d0d1a, 0 0 3px #0d0d1a; }
+    .cta-button { text-shadow: none; }
+    .price-tax, .cta-note { color: #aaa594 !important; }
+  </style>
+</head>
+<body>
+  <div class="deity-bg" aria-hidden="true"></div>
+  <div class="body">
+    <p>土山奈美様の守護神<br>奥津日子命（おくつひこのみこと）と<br>響き合う3つの石のことを<br>ここにまとめました。</p>
+    <hr class="divider">
+    <div class="section-title">💎 土山奈美様と響き合う力</div>
+    <p>奥津日子命は、昔の家々で<br>夜は灰の下に火種を埋め<br>朝までその火を守ってきた<br>かまどの神様です。</p>
+    <br>
+    <p>その守りを受けている土山奈美様も<br>冷え込む夜が続いた時でも<br>家族の火を絶やさずに<br>守り続けてこられた方です。</p>
+    <br>
+    <p>その温かさは、土山奈美様の中に<br>しっかり根を張っています。</p>
+    <br>
+    <p>そこに相性のいい石が加わると<br><strong class="em">土山奈美様の良いところが</strong><br><strong class="em">もっと自然に、表に出てくるようになります。</strong></p>
+    <hr class="divider">
+    <div class="section-title">🪨 3つの石について</div>
+    <div class="stone-title">カーネリアン</div>
+    <img src="../素材/カーネリアン.png" class="stone-img wide" style="margin-bottom:28px;aspect-ratio:16/9;object-fit:cover" alt="カーネリアン">
+    <p>火がともったような、朱色の石です。<br>土山奈美様の朱色のオーラと<br>同じ色をしています。</p>
+    <br>
+    <p>この石には<br><strong class="em">自分を責めない声を支える力</strong>が<br>宿っています。</p>
+    <br>
+    <p>うまくいかないことがあって<br>「私の力不足」と思いそうな時に<br>「私のせいじゃない」と<br>うつむかずに言わせてくれます。</p>
+    <br>
+    <p>カーネリアンの赤は<br>石の中にある、鉄の色です。</p>
+    <br>
+    <p>そして、日の光に当たると<br>その赤が濃くなるといわれています。</p>
+    <br>
+    <p>受け取った光で、色を深めていく石です。</p>
+    <br>
+    <p>差し出された温かさを受け取るほど<br>土山奈美様の火が深まっていくのと<br>よく似ています。</p>
+    <br>
+    <p>古代エジプトでは<br>お守りとして身につけられていました。</p>
+    <div class="stone-divider"></div>
+    <div class="stone-title">ペリドット</div>
+    <img src="../素材/ペリドット.png" class="stone-img wide" style="margin-bottom:28px;aspect-ratio:16/9;object-fit:cover" alt="ペリドット">
+    <p><strong class="em">差し出された手を借りる落ち着き</strong>を<br>くれる、若葉のような緑の石です。</p>
+    <br>
+    <p>「大丈夫、私がやるから」と<br>いつものように断りそうな時に<br>「ありがとう、お願い」と<br>一つ預けられるように<br>気持ちをゆるめてくれます。</p>
+    <br>
+    <p>ペリドットは<br>大地のとても深い所で生まれます。</p>
+    <br>
+    <p>そして、火山の力で<br>地上まで運ばれてきます。</p>
+    <br>
+    <p>自分の力だけではなく<br>大きな力に運ばれて<br>明るい場所へ出てきた石です。</p>
+    <br>
+    <p>古代エジプトの人たちは<br>この石を「太陽の石」と呼んで<br>大切にしていました。</p>
+    <div class="stone-divider"></div>
+    <div class="stone-title">シトリン</div>
+    <img src="../素材/シトリン.png" class="stone-img wide" style="margin-bottom:28px;aspect-ratio:16/9;object-fit:cover" alt="シトリン">
+    <p>かまどの土のような<br>温かい黄色の石です。</p>
+    <br>
+    <p>「私のせいじゃない」と<br><strong class="em">言えなかった日も</strong><br>火種を朝まで守るように<br><strong class="em">支えてくれます。</strong></p>
+    <br>
+    <p>この黄色のもとは<br>ごくわずかに含まれる鉄です。</p>
+    <br>
+    <p>量は少しでも<br>石全体を温かい色に変えてしまうんです。</p>
+    <br>
+    <p>小さな一言や、一つの手助けが<br>暮らし全体を温めていくのと<br>よく似ています。</p>
+    <br>
+    <p>シトリンという名前は<br>レモンを表すフランス語から<br>付いたそうです。</p>
+    <br>
+    <p>毎日の食卓を、一品ずつ整えてきた<br>土山奈美様に似合う、あたたかな石です。</p>
+    <hr class="divider">
+    <div class="section-title">✨ 石を身につける意味</div>
+    <p>この3つの石を<br>1本のブレスレットにします。</p>
+
+    <p>奥津日子命の守りは<br>いつも土山奈美様に届いています。</p>
+    <br>
+    <p>でも、寝かしつけが長引いた夜や<br>片づかない台所を見た時には<br>守られていることを<br>つい忘れてしまうものです。</p>
+    <br>
+    <p>そんな時、手首の石が目に入ると<br><strong class="em">「私には守護神がついている」</strong>と<br>思い出すことができます。</p>
+    <br>
+    <p>思い出すたびに気持ちが落ち着いて<br><strong class="em">奥津日子命の守りを</strong><br><strong class="em">受け取りやすくなっていきます。</strong></p>
+    <br>
+    <p>それが、石を毎日身につける意味です。</p>
+    <hr class="divider">
+    <div class="section-title">⏰ 身につけてからの土山奈美様</div>
+    <p>石は、毎日つけているうちに<br>2〜3週間ほどでなじんできます。</p>
+    <br>
+    <p>なじんでくる頃には<br>話し合いのあとの夜も<br>手首の石を見て「私のせいじゃない」と<br>言い直しやすくなっていきます。</p>
+    <br>
+    <p>2月は、奥津日子命の守りが<br><strong class="em">一年でいちばん強く届く月</strong>です。</p>
+    <br>
+    <p>その守りに背中を押されて<br>「手伝おうか」と声をかけてもらえた時に<br>「ありがとう、お願い」と<br>言いやすくなっていきます。</p>
+    <br>
+    <p>3月は、これからの暮らしを<br>ご自身で決めていく月です。</p>
+    <br>
+    <p>「私のせいじゃない」と言ってから<br>決めた答えは<br>誰に何と言われても<br>揺らがない答えになります。</p>
+    <br>
+    <p>そして、実りの秋。</p>
+    <br>
+    <p>お鍋を食卓に運んだあと<br>片づけに立たずに、そのまま座って<br>大切な人たちと笑っている。</p>
+    <br>
+    <p><strong class="em">そんな秋が、この道の先に視えています。</strong></p>
+    <hr class="divider">
+    <div class="section-title">🎁 土山奈美様にお届けするもの</div>
+    <div class="tokuten"><ul><li data-num="1">土山奈美様専用のブレスレット</li><li data-num="2">石を休ませるための、さざれ石</li><li data-num="3">3ヶ月間の、毎月の鑑定書と毎週のお便り</li></ul></div>
+    <br>
+    <p>ブレスレットは<br>石を一粒ずつ選んで、手作りします。</p>
+    <br>
+    <p>仕上げに石を浄化して<br>奥津日子命への祈祷をしてから<br>お届けします。</p>
+    <br>
+    <p>さざれ石は、小さな石の粒です。<br>ブレスレットを外した時に<br>この上に置くと、石を休ませて<br>浄化することができます。</p>
+    <br>
+    <p>そして、ご購入から3ヶ月間は<br><strong class="em">私が土山奈美様を見守ります。</strong></p>
+    <br>
+    <p>毎月、その月の過ごし方を書いた<br>土山奈美様だけの鑑定書をお届けします。</p>
+    <br>
+    <p>毎週、その週の過ごし方を<br>お便りでお伝えします。</p>
+    <br>
+    <p>迷った時や、聞いてみたいことがある時は<br>いつでも私に話してください。</p>
+    <br>
+    <p>この3ヶ月の分も<br><strong class="em">ブレスレットのお値段に含まれています。</strong></p>
+    <br>
+    <p>石がなじんでいく間も<br>2月と3月の大事な時期も<br>私がそばで見ています。</p>
+    <hr class="divider">
+    <div class="price-box">
+      <div class="price-label">土山奈美様専用ブレスレット</div>
+      <div class="price-all">3ヶ月サポート付きで</div>
+      <div class="price-num">¥39,800</div>
+      <div class="price-tax">（税込）</div>
+    </div>
+    <a href="https://lnuwhrs3tncycy5pf0r3.stores.jp/items/6b2cefd7a5842a3db3edb0a4" class="cta-button" target="_blank" rel="noopener">ブレスレットを希望する</a>
+    <p class="cta-note">※ 別ウィンドウで購入ページが開きます</p>
+    <p>ご注文から十日以内に<br>追跡番号を付けてお送りします。</p>
+    <br>
+    <p>ご不明な点があれば<br>いつでも聞いてくださいね。</p>
+    <div class="closing">
+    <p>奥津日子命は<br>石を持っていても、持っていなくても<br><strong class="em">いつも土山奈美様のそばにいます。</strong><br><br>土山奈美様に<br>温かい火の灯る春が訪れますように。</p>
+      <div class="closing-sign">深雪</div>
+    </div>
+  </div>
+  <div class="footer">© 深雪 MIYUKI</div>
+</body>
+</html>
