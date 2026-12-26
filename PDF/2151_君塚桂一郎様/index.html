@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>君塚様専用鑑定書</title>
+    <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+:target { scroll-margin-top: 20px; }
+
+body {
+    font-family: "Noto Serif JP", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", serif;
+    line-height: 2;
+    background: linear-gradient(135deg, #faf8f5 0%, #fff5eb 30%, #f9f3ff 70%, #faf8f5 100%);
+    color: #2d2d2d;
+    padding: 40px 20px;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* ===== 演出：背景クロスフェード（かな→依頼者五行→お相手五行→曼荼羅） ===== */
+.kana-bg {
+    position: fixed; inset: 0; z-index: -5;
+    background-image: url('../images/かな.jpg');
+    background-repeat: no-repeat; background-size: contain; background-position: center 65%;
+    filter: blur(1px) brightness(1.05) saturate(1.05);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.kana-bg.is-visible { opacity: 0.5; }
+
+.element-bg {
+    position: fixed; inset: 0; z-index: -4;
+    background-image: url('../images/強い水.png');
+    background-repeat: no-repeat; background-size: cover; background-position: center;
+    filter: blur(1.5px) brightness(1.05) saturate(1.1);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.element-bg.is-visible { opacity: 0.55; }
+
+
+.door-bg {
+    position: fixed; inset: 0; z-index: -3;
+    background-image: url('../images/曼荼羅.png');
+    background-repeat: no-repeat; background-size: cover; background-position: center;
+    filter: blur(1.5px) brightness(1.05) saturate(1.1);
+    opacity: 0; pointer-events: none; transition: opacity 1.4s ease;
+}
+.door-bg.is-visible { opacity: 0.45; }
+
+.bg-veil {
+    position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background:
+        radial-gradient(ellipse at 50% 20%, rgba(250, 248, 245, 0.1) 0%, rgba(250, 248, 245, 0.25) 60%, rgba(250, 248, 245, 0.4) 100%),
+        linear-gradient(180deg, rgba(255, 245, 235, 0.12) 0%, rgba(249, 243, 255, 0.28) 100%);
+}
+
+/* ===== 表紙ページ ===== */
+.cover-page {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; position: relative;
+}
+.cover-page::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 400px; height: 400px;
+    background-image: url('../images/曼荼羅.png');
+    background-size: contain; background-position: center; background-repeat: no-repeat;
+    opacity: 0.3; z-index: 0;
+}
+.cover-page > * { position: relative; z-index: 1; }
+.cover-recipient { font-size: 48px; font-weight: 300; color: #c9a05d; margin-bottom: 20px; letter-spacing: 8px; }
+.cover-title { font-size: 56px; font-weight: 700; color: #c9a05d; margin-bottom: 60px; letter-spacing: 4px; }
+.cover-subtitle { font-size: 18px; color: #8b6f9c; letter-spacing: 3px; margin-bottom: 80px; }
+.cover-appraiser { font-size: 20px; color: #6d6d6d; letter-spacing: 2px; }
+
+/* ===== コンテンツページ ===== */
+.container {
+    max-width: 900px; margin: 0 auto;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 60px 50px; border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 215, 0, 0.15);
+}
+
+h1 { text-align: center; font-size: 36px; font-weight: 700; color: #c9a05d; margin-bottom: 15px; letter-spacing: 3px; }
+h1::after { content: ''; display: block; width: 150px; height: 2px; background: #c9a05d; margin: 20px auto 0; }
+.subtitle { text-align: center; color: #8b6f9c; font-size: 16px; margin-bottom: 50px; letter-spacing: 2px; }
+
+h2 {
+    font-size: 32px; font-weight: 700; color: #c9a05d;
+    margin-top: 80px; margin-bottom: 40px; padding-bottom: 15px;
+    border-bottom: 2px solid #e8d5b7; text-align: center;
+}
+h3 { font-size: 24px; font-weight: 600; color: #8b6f9c; margin-top: 40px; margin-bottom: 25px; text-align: center; }
+p { margin-bottom: 50px; text-align: center; }
+hr { border: none; border-top: 1px solid #e8d5b7; margin: 40px 0; }
+
+/* ===== オーラセクション（手動でclassを付けて使う） ===== */
+.aura-section { padding: 40px; margin: 30px 0; border-radius: 10px; background-color: #f9f3ff; border: 2px solid #e8d5b7; }
+
+/* ===== ボックス装飾 ===== */
+.header-info { background: #fff9f0; border: 2px solid #e8d5b7; border-radius: 10px; padding: 30px; margin: 30px 0; }
+.important-box { background: #fffef5; border: 2px solid #d4a574; border-radius: 10px; padding: 30px; margin: 30px 0; }
+.magic-word-box { background: #f9f3ff; border: 2px dashed #c9a0dc; border-radius: 10px; padding: 35px; margin: 30px 0; white-space: pre-line; }
+.sign-box { text-align: center; margin-top: 60px; padding-top: 30px; border-top: 1px solid #e8d5b7; }
+
+.toc { background: #fff9f0; border: 2px solid #e8d5b7; border-radius: 10px; padding: 35px 30px; margin: 40px 0 60px; }
+.toc-title { text-align: center; font-size: 22px; color: #c9a05d; margin-bottom: 25px; letter-spacing: 4px; font-weight: 700; }
+.toc ul { list-style: none; padding: 0; margin: 0; }
+.toc li { margin-bottom: 14px; text-align: center; font-size: 17px; }
+.toc li:last-child { margin-bottom: 0; }
+.toc a { color: #8b6f9c; text-decoration: none; letter-spacing: 1px; transition: color 0.2s; }
+.toc a:hover { color: #c9a05d; }
+
+strong { color: #5a3e1b; font-weight: 700; }
+
+/* ===== 強調・カード・注意枠 ===== */
+mark {
+    background: linear-gradient(transparent 55%, #fff09a 55%);
+    color: inherit;
+    font-weight: 600;
+    padding: 0 2px;
+}
+p.point {
+    background: rgba(255, 249, 240, 0.9);
+    border: 1px solid #e8d5b7;
+    border-radius: 10px;
+    padding: 16px 12px;
+    margin-bottom: 24px;
+    font-weight: 600;
+}
+.key-month {
+    background: rgba(255, 252, 240, 0.92);
+    border: 2px solid #c9a05d;
+    border-radius: 14px;
+    padding: 30px 24px 10px;
+    margin: 30px 0 50px;
+}
+.key-month h3 { color: #c9a05d; margin-top: 0; }
+.caution-box {
+    background: rgba(247, 244, 250, 0.95);
+    border: 1px solid #b9a7c9;
+    border-left: 5px solid #8b6f9c;
+    border-radius: 10px;
+    padding: 26px 18px 6px;
+    margin: 30px 0;
+}
+.caution-box p.point { background: transparent; border: none; padding: 0; }
+
+/* ===== 心を守るサポート（パワーストーン） ===== */
+.benefit-list {
+    list-style: none;
+    padding: 8px 0;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+.benefit-list li {
+    padding: 18px 0;
+    border-bottom: 1px solid #ecdcc0;
+}
+.benefit-list li:last-child { border-bottom: none; }
+.benefit-list li::before {
+    content: '✦';
+    display: block;
+    color: #c9a05d;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+.plan-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #e8d5b7;
+    border-radius: 16px;
+    padding: 30px 20px 24px;
+    margin: 0 0 32px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(139, 111, 156, 0.08);
+}
+.plan-card.recommended {
+    border: 2px solid #c9a05d;
+    background: linear-gradient(180deg, #fffaf0 0%, rgba(255,255,255,0.95) 100%);
+    box-shadow: 0 10px 30px rgba(201, 160, 93, 0.22);
+    margin-top: 20px;
+}
+.plan-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #c9a05d;
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 2px;
+    padding: 3px 16px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+.plan-card .plan-title {
+    margin: 6px 0 8px;
+    color: #8b6f9c;
+    letter-spacing: 2px;
+}
+.plan-card.recommended .plan-title { color: #b0843f; }
+.plan-card p.plan-target {
+    font-size: inherit;
+    color: #8b6f9c;
+    margin-bottom: 20px;
+}
+.stone-list, .change-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.stone-list li {
+    padding: 12px 0;
+    border-top: 1px dashed #ecdcc0;
+}
+.stone-list li:first-child { border-top: none; }
+.stone-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+    box-shadow: inset 0 -2px 3px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.06);
+}
+.stone-dot.aqua { background: radial-gradient(circle at 35% 35%, #e6f7fc, #7ccbe2); }
+.stone-dot.moon { background: radial-gradient(circle at 35% 35%, #ffffff, #d9d2e6); }
+.stone-dot.rutile { background: radial-gradient(circle at 35% 35%, #fff4cf, #d9ab3f); }
+.stone-dot.hematite { background: radial-gradient(circle at 35% 35%, #b8b8c2, #4f4f5a); }
+.stone-dot.smoky { background: radial-gradient(circle at 35% 35%, #d8c6b5, #7d6250); }
+.stone-name {
+    font-weight: 700;
+    color: #5a3e1b;
+    letter-spacing: 1px;
+}
+.stone-desc {
+    display: block;
+    font-size: inherit;
+            line-height: inherit;
+    margin-top: 2px;
+}
+.plan-card p.plan-label {
+    font-size: 13px;
+    color: #c9a05d;
+    letter-spacing: 3px;
+    margin: 20px 0 8px;
+}
+.change-list li {
+    font-size: inherit;
+            line-height: inherit;
+    padding: 6px 0;
+}
+.change-list li::before {
+    content: '✓';
+    color: #c9a05d;
+    font-weight: 700;
+    margin-right: 6px;
+}
+.cta-box {
+    background: #fff9f0;
+    border: 1px solid #e8d5b7;
+    border-radius: 16px;
+    padding: 28px 16px 4px;
+    margin: 20px 0 40px;
+}
+.cta-box p { margin-bottom: 18px; }
+.cta-word {
+            display: block;
+            text-align: center;
+            color: #b0843f;
+            font-weight: 700;
+            font-size: 28px;
+            letter-spacing: 4px;
+            margin: 6px 0 10px;
+        }
+.stone-dot.default { background: radial-gradient(circle at 35% 35%, #fff4cf, #c9a05d); }
+.stone-dot.tigereye { background: radial-gradient(circle at 35% 35%, #f3c873, #7a4a16); }
+.stone-dot.larimar { background: radial-gradient(circle at 35% 35%, #e3f7fb, #5fb8cf); }
+.stone-dot.bluelace { background: radial-gradient(circle at 35% 35%, #f1f7fd, #93bde3); }
+.stone-dot.amazonite { background: radial-gradient(circle at 35% 35%, #dff5ec, #5fb59a); }
+.stone-dot.silverrutile { background: radial-gradient(circle at 35% 35%, #ffffff, #9a9aa6); }
+.stone-dot.rose { background: radial-gradient(circle at 35% 35%, #fff0f3, #e7a1b3); }
+.stone-dot.citrine { background: radial-gradient(circle at 35% 35%, #fff4c2, #e2b021); }
+.stone-name + .stone-dot { margin-left: 10px; }
+.stone-pair { display: block; }
+.summary-box { text-align: center; padding: 10px 20px; }
+.summary-list { list-style: none; padding: 0; margin: 0; }
+.summary-list li {
+    padding: 22px 0;
+    border-bottom: 1px solid #ecdcc0;
+}
+.summary-list li:last-child { border-bottom: none; }
+.summary-list li::before {
+    content: '✦';
+    display: block;
+    color: #c9a05d;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+/* ===== スマホレスポンシブ ===== */
+@media screen and (max-width: 768px) {
+    body { padding: 8px 0; line-height: 1.8; }
+    .cover-page { min-height: 100vh; padding: 20px; }
+    .cover-page::before { width: 200px; height: 200px; }
+    .cover-recipient { font-size: 32px; letter-spacing: 4px; margin-bottom: 15px; }
+    .cover-title { font-size: 36px; letter-spacing: 2px; margin-bottom: 40px; }
+    .cover-subtitle { font-size: 14px; letter-spacing: 2px; margin-bottom: 60px; }
+    .cover-appraiser { font-size: 16px; }
+    .container { padding: 24px 14px; border-radius: 10px; max-width: 100%; }
+    h1 { font-size: 24px; letter-spacing: 2px; }
+    h2 { font-size: 22px; margin-top: 50px; margin-bottom: 30px; }
+    h3 { font-size: 18px; margin-top: 30px; margin-bottom: 20px; }
+    p { font-size: 16px; margin-bottom: 28px; }
+    .subtitle { font-size: 14px; margin-bottom: 30px; }
+    .aura-section { padding: 20px 14px; margin: 16px 0; }
+    .header-info, .important-box, .magic-word-box { padding: 20px 14px; margin: 16px 0; }
+    p.point { margin-bottom: 18px; }
+    .key-month { padding: 24px 14px 4px; }
+    .caution-box { padding: 22px 14px 2px; }
+    .cta-word { font-size: 24px; }
+}
+
+    </style>
+</head>
+<body>
+
+<div class="kana-bg" id="kanaBg"></div>
+<div class="element-bg" id="elementBg"></div>
+<div class="door-bg" id="doorBg"></div>
+<div class="bg-veil"></div>
+
+<div class="cover-page">
+    <div class="cover-recipient">君塚様</div>
+    <div class="cover-title">専用鑑定書</div>
+    <div class="cover-subtitle">Premium Spiritual Reading</div>
+    <div class="cover-appraiser">鑑定師：かな</div>
+</div>
+
+<div class="container">
+    <h1>君塚様の本鑑定書</h1>
+    <p class="subtitle">Premium Spiritual Reading</p>
+
+    <div class="toc">
+        <div class="toc-title">— 目次 —</div>
+        <ul>
+            <li><a href="#sec-1">🔮 あなたについて</a></li>
+            <li><a href="#sec-2">🔮 お金のエネルギーについて</a></li>
+            <li><a href="#sec-3">🔮 無料鑑定でお約束したこと</a></li>
+            <li><a href="#sec-4">🔮 気になること</a></li>
+            <li><a href="#sec-5">🔮 運命の転機</a></li>
+            <li><a href="#sec-6">🔮 今からできること</a></li>
+            <li><a href="#sec-7">🔑 心を守るサポート</a></li>
+        </ul>
+    </div>
+
+    <div id="kanaSentinel"></div>
+
+    <p>君塚様</p>
+
+    <p>この度は本鑑定にお進みいただき<br>
+心より感謝申し上げます。</p>
+
+    <h3>【今回の鑑定のまとめ】</h3>
+
+    <div class="header-info summary-box">
+    <ul class="summary-list">
+        <li>連れのご縁はあります。<br>入口が開くのは2027年3月<br>知り合いに誘われた食事の席や地元の集まりです</li>
+        <li>2027年は<br>ご縁とお金を照らすロウソクの炎が表に出てくる年。<br>出会いも金運も、この年に動き始めます</li>
+        <li>金運の滞りの正体は<br>働いて得たお金の出口が「仕事と暮らしの穴埋め」の一か所しかないことです</li>
+        <li>整えるべきは<br>足りない木のオーラと銀色のオーラ。<br>週に1度の自分のための食事と<br>月に1度の書き出しから始めてください</li>
+        <li>金運が上向き始めるのは2027年6月。<br>誘いを「俺なんか」で断らないことが<br>ご縁とお金の両方の入口になります</li>
+    </ul>
+    </div>
+
+    <p>「もう60歳」<br>
+「連れがおりません」<br>
+「俺如きに連れは出来るのでしょうか」</p>
+
+    <p>その言葉の一つ一つから<br>
+君塚様が歩いてきた<br>
+長い年月が伝わってきます。</p>
+
+    <p>60歳になっても<br>
+まだまだ働き続ける毎日。</p>
+
+    <p>誰にも弱音を吐かず<br>
+暮らしを一人で回してきた。</p>
+
+    <p>その中で<br>
+あの一文を<br>
+文字にするまでには</p>
+
+    <p>きっと何度も<br>
+飲み込んできた想いが<br>
+あったはずなんです。</p>
+
+    <p>「俺如きに」と<br>
+ご自分を低く置いてしまう気持ち。</p>
+
+    <p>私はそれを<br>
+無理に打ち消したりはしません。</p>
+
+    <p>それだけ長く<br>
+自分のことを後回しにして<br>
+周りのために働いてきた。</p>
+
+    <p>その証やと、私には視えています。</p>
+
+    <p>まず、君塚様が一番知りたいこと。<br>
+はっきりお伝えします。</p>
+
+    <p><mark>60歳の今からでも</mark><br>
+<mark>君塚様と一緒に歩いていく</mark><br>
+<mark>連れのご縁は、あります。</mark></p>
+
+    <p>その入口が開くのは2027年。<br>
+中でも、3月です。</p>
+
+    <p>無料鑑定でお伝えした<br>
+ロウソクの炎のような優しい灯り。</p>
+
+    <p>あれは、君塚様の魂の奥にある<br>
+火のオーラなんです。</p>
+
+    <p>人とのご縁と、お金のご縁を<br>
+一つの灯りで照らしている。</p>
+
+    <p>そして2027年は<br>
+あの炎と同じ火のオーラが<br>
+外から巡ってくる年です。</p>
+
+    <p>さらに今、君塚様の上には<br>
+仲間や知り合いを通じて<br>
+恋愛と結婚の縁が動く星が<br>
+巡っています。</p>
+
+    <p>つまり連れのご縁は<br>
+「俺如き」かどうかで<br>
+決まるものやないんです。</p>
+
+    <p>時期が来て<br>
+埋もれていた灯りが表に出る。<br>
+そういうご縁なんです。</p>
+
+    <p>金運も同じです。</p>
+
+    <p>「金運も全く有りません」と<br>
+書かれていましたが<br>
+金運は、無いのではありません。</p>
+
+    <p><mark>流れが一か所で</mark><br>
+<mark>止まっているだけなんです。</mark></p>
+
+    <p>ただ、今のままでは<br>
+その灯りの上に<br>
+霧がかかったままになっている。</p>
+
+    <p>なぜそうなっているのか。<br>
+その原因は、君塚様のオーラに視えています。</p>
+
+    <p>ここから、詳しくお伝えしますね。</p>
+
+    <div id="elementSentinel"></div>
+
+    <h2 id="sec-1">🔮 あなたについて</h2>
+
+    <h3>【足りないオーラと、整った時の変化】</h3>
+
+    <p>君塚様のオーラを<br>
+もう一度、深く視させていただきました。</p>
+
+    <div class="aura-section aura-water">
+    <p>あの激しくあふれる水のオーラ。</p>
+
+    <p>大海のように深く<br>
+止まらず流れ続ける水は<br>
+今も変わらず、そこにあります。</p>
+
+    <p>強いエネルギーを持って生まれた魂。<br>
+その器の大きさは<br>
+誰にでもあるものやないんです。</p>
+    </div>
+
+    <p>ただ、その水のまわりに<br>
+少ないオーラが2つ視えます。</p>
+
+    <p><strong>1つは、木のオーラ。</strong><br>
+<strong>もう1つは、銀色のオーラです。</strong></p>
+
+    <p>木のオーラは<br>
+水を外へ流してあげる「出口」。</p>
+
+    <p>自分のために楽しむ。<br>
+自分の気持ちを口に出す。<br>
+新しい場所へ足を向ける。<br>
+そういう力です。</p>
+
+    <p>銀色のオーラは<br>
+水を満たしてくれる「入口」。</p>
+
+    <p>人の手を借りる。<br>
+差し出されたものを受け取る。<br>
+迷わずに決める。<br>
+そういう力です。</p>
+
+    <p>この2つが少ないから<br>
+水は外へ出ていけず<br>
+新しく満たされることもなく<br>
+君塚様の中に溜まって淀んでしまう。</p>
+
+    <p>溜まった水は<br>
+すぐそばにある火<br>
+あのロウソクの炎に<br>
+直接かかってしまうんです。</p>
+
+    <p>働いて、働いて<br>
+その毎日の水が<br>
+ご縁とお金の灯りを<br>
+小さくしてしまっていた。</p>
+
+    <p>無料鑑定でお伝えした<br>
+「水のオーラが少し乱れている」の<br>
+正体は、これなんです。</p>
+
+    <p>この木のオーラと銀色のオーラが<br>
+少ないことが、今の悩みの<br>
+全部の根っこにあります。</p>
+
+    <p>逆に言えば<br>
+ここが整えば、流れは変わります。</p>
+
+    <p>木のオーラが補われると<br>
+水は木を通って火へ流れ<br>
+炎を消すのではなく<br>
+育てる側に回るんです。</p>
+
+    <p>誘われた席に<br>
+「行きます」と言えるようになる。</p>
+
+    <p>自分のためのお金を<br>
+責めずに使えるようになる。</p>
+
+    <p>そして銀色のオーラが入ると<br>
+人の手を「ありがとう」と<br>
+受け取れるようになる。</p>
+
+    <p>一人で背負っていた荷物が<br>
+少しずつ下ろせるようになります。</p>
+
+    <h3>【今の時の流れと、抱えている問題の関係】</h3>
+
+    <p>今、君塚様は<br>
+57歳から67歳までの10年<br>
+「内に深めていく時期」の<br>
+真ん中にいます。</p>
+
+    <p>蓄える時期。<br>
+外へ出すより、内側に<br>
+溜めていく流れなんです。</p>
+
+    <p>ただ、この10年には<br>
+足りなかった木のオーラが<br>
+外から巡ってきています。</p>
+
+    <p>ゆったりと過ごしたくなる。<br>
+食事や集まりの誘いが増える。<br>
+そういう穏やかな流れです。</p>
+
+    <p>ところが君塚様は<br>
+長い年月、働くことで<br>
+自分を支えてきた方。</p>
+
+    <p>誘いが来ても<br>
+「俺なんか」「金もないし」と<br>
+内側に引っ込めてしまう。</p>
+
+    <p>蓄える時期の流れと<br>
+君塚様の抱え込む強さが重なって</p>
+
+    <p>せっかく巡ってきた木のオーラを<br>
+受け取れずにいたんです。</p>
+
+    <p>だから今、連れのことと<br>
+金運のことが、同時に<br>
+悩みとして表に出てきている。</p>
+
+    <p>これは偶然やないんです。</p>
+
+    <h3>【星の流れから視る、なぜ"今"なのか】</h3>
+
+    <p>さらに、星の流れを視ました。</p>
+
+    <p>君塚様の魂の中心には<br>
+人を導く気品と<br>
+人に信頼される誠実さが<br>
+並んで輝いています。</p>
+
+    <p>そこにいるだけで<br>
+周りが安心する。</p>
+
+    <p>無料鑑定で視えた<br>
+あの存在感は、ここから来ています。</p>
+
+    <p>そして今、君塚様の上には<br>
+仲間や知り合いの中から<br>
+恋愛と結婚の縁を動かす星と<br>
+縁をつないでくれる人の星が<br>
+巡っています。</p>
+
+    <p>そこへ迎えた今年。</p>
+
+    <p>心の奥を<br>
+強く揺り動かす流れが巡ってきました。</p>
+
+    <p>「このままでいいのか」</p>
+
+    <p>その想いが、今年<br>
+ようやく言葉になった。</p>
+
+    <p>それが、あのご相談なんです。</p>
+
+    <p>巡っている縁の星と、今年の流れが<br>
+重なって、ご縁の入口に<br>
+手がかかっている。</p>
+
+    <p>いまは、そういう星の流れの中に<br>
+君塚様は立っています。</p>
+
+    <h3>【これから、どうなっていくか】</h3>
+
+    <p>2026年は<br>
+火のオーラが強い年で<br>
+ご縁の種が宿る時期でした。</p>
+
+    <p>2027年は<br>
+あのロウソクの炎と同じ<br>
+火のオーラが巡る年。<br>
+宿った種が育まれる時期に入ります。</p>
+
+    <p>2028年は<br>
+足りなかった銀色のオーラが<br>
+年の流れとして巡ってくる年。<br>
+育ち始める時期です。</p>
+
+    <p>このまま何も変えずにいれば<br>
+種は宿っていても<br>
+働く毎日の水に流されて</p>
+
+    <p>誘いも出会いも<br>
+「また今度」のまま<br>
+通り過ぎてしまう流れです。</p>
+
+    <p>でも、木のオーラと銀色のオーラを<br>
+整えて2027年を迎えれば</p>
+
+    <p>仲間を通じたご縁が形になり<br>
+お金の流れも動き出す。</p>
+
+    <p>その2つが<br>
+同じ年に重なってきます。</p>
+
+    <p>60歳からの道が<br>
+「働くだけ」で終わるようには<br>
+私には視えていません。</p>
+
+    <div id="deitySentinel"></div>
+
+    <h2 id="sec-2">🔮 お金のエネルギーについて</h2>
+
+    <h3>【お金の器と、足りないもの】</h3>
+
+    <p>君塚様のお金の流れを<br>
+視させていただきました。</p>
+
+    <p>まず、お伝えしたいこと。</p>
+
+    <p>君塚様のお金のオーラの奥には<br>
+働く力でお金を得る強さと<br>
+豊かさを蓄える大きな器が<br>
+どちらもはっきり視えています。</p>
+
+    <p>さらにその横には<br>
+人の助けでお金が増えていく<br>
+流れまで並んでいるんです。</p>
+
+    <p>「金運も全く有りません」</p>
+
+    <p>そう感じてこられた年月は<br>
+本当に苦しかったはずです。</p>
+
+    <p>でも、器が無いわけやないんです。</p>
+
+    <p>入ったお金が<br>
+巡らずに止まっている。</p>
+
+    <p>だから、いつまでも<br>
+「無い」と感じてしまうんです。</p>
+
+    <h3>【今の時の流れと、お金の関係】</h3>
+
+    <p>2026年は<br>
+人とのご縁で豊かさが広がる<br>
+流れの年でした。</p>
+
+    <p>そして2027年は<br>
+堅実なお金がまっすぐ入ってくる<br>
+流れの年です。</p>
+
+    <p>君塚様の場合<br>
+このお金の流れは<br>
+連れのご縁と同じ灯りの上にあります。</p>
+
+    <p>ご縁とお金が<br>
+同じロウソクの炎で照らされている。</p>
+
+    <p>だから、ご縁が動く年は<br>
+お金も動く年なんです。</p>
+
+    <h3>【星の流れから視る、なぜ"今"止まっているのか】</h3>
+
+    <p>お仕事のエネルギーを視ると<br>
+強い情熱の光が<br>
+はっきりと視えます。</p>
+
+    <p>一度引き受けた仕事は<br>
+最後までやり抜く。<br>
+君塚様そのものの光です。</p>
+
+    <p>ただ、同じ場所に<br>
+流れを止めやすい引っかかりも<br>
+一緒に巡っている。</p>
+
+    <p>働けば働くほど<br>
+お金がその場所で止まってしまう。</p>
+
+    <p>滞りは、ここに視えています。</p>
+
+    <p>その正体は<br>
+このあと「もう一つの重要な問題」で<br>
+詳しくお伝えしますね。</p>
+
+    <h3>【これから、どうなっていくか】</h3>
+
+    <p>止まっている場所が分かれば<br>
+流れは戻せます。</p>
+
+    <p><mark>2027年6月</mark><br>
+<mark>あの炎がいちばん明るくなる頃から</mark><br>
+<mark>金運は上向き始めます。</mark></p>
+
+    <p>それまでに<br>
+お金の出口を整えておくこと。</p>
+
+    <p>それが、金運の流れを<br>
+取り戻す条件なんです。</p>
+
+    <h2 id="sec-3">🔮 無料鑑定でお約束したこと</h2>
+
+    <p>無料鑑定の最後に<br>
+お伝えするとお約束したことを<br>
+ここから一つずつ視ていきます。</p>
+
+    <h3>【これから出会う連れのこと】</h3>
+
+    <p>君塚様のこれからのご縁を<br>
+深く視させていただきました。</p>
+
+    <p>視えてきたのは<br>
+外では明るく、人当たりのいい方。</p>
+
+    <p>周りの人の世話を焼くのが<br>
+自然とできて<br>
+料理や手仕事など<br>
+手の器用な方です。</p>
+
+    <p>けれど、その内側は<br>
+ロウソクの炎のように<br>
+静かで細やか。</p>
+
+    <p>年代は、50代後半から60代。<br>
+君塚様と同じ時代を<br>
+生きてきた方です。</p>
+
+    <p>長く一人で<br>
+暮らしを回してきた。<br>
+その気配が視えています。</p>
+
+    <p>その方が<br>
+君塚様に惹かれるところ。</p>
+
+    <p>それは、黙って最後まで<br>
+背負いきる誠実さです。</p>
+
+    <p>口数が多くなくても<br>
+引き受けたことは投げ出さない。</p>
+
+    <p>そこにいるだけで<br>
+「この人なら大丈夫」と<br>
+思える懐の深さ。</p>
+
+    <p>大海の水のオーラが持つ<br>
+その安心感に<br>
+惹かれていく方なんです。</p>
+
+    <p>そして、その方が<br>
+どんな想いで日々を過ごしているか。</p>
+
+    <p>周りには明るく振る舞いながら<br>
+一人の夜に<br>
+「誰かと食卓を囲む温かさを<br>
+もう一度持ちたい」と<br>
+思っている。</p>
+
+    <p>でも同時に<br>
+「この年で、今さら」と<br>
+自分を引っ込めてもいる。</p>
+
+    <p>君塚様の「俺如きに」と<br>
+よく似た想いを<br>
+胸の奥にしまっている方なんです。</p>
+
+    <p>だからこそ<br>
+君塚様の方から灯りを表に出すことが<br>
+このご縁を開く鍵になります。</p>
+
+    <h3>【あなたのオーラの調整方法】</h3>
+
+    <p>乱れている水のオーラは<br>
+水そのものを抑えて整えるのではありません。</p>
+
+    <p>出口と入口を開いてあげる。<br>
+それが整え方です。</p>
+
+    <p>出口を開くとは<br>
+働いて得たものを<br>
+自分とご縁のためにも流すこと。</p>
+
+    <p>入口を開くとは<br>
+差し出された手や誘いを<br>
+断らずに受け取ること。</p>
+
+    <p>君塚様はこれまで<br>
+「自分のことは後でいい」と<br>
+ずっと決めてこられた。</p>
+
+    <p>それは、間違っていたわけやないんです。</p>
+
+    <p>その責任感があったから<br>
+ここまで暮らしを守ってこられた。</p>
+
+    <p>ただ、これからの流れの中では<br>
+その決めごとを<br>
+少しだけゆるめてほしいんです。</p>
+
+    <p>自分のための一食を<br>
+きちんと味わう。</p>
+
+    <p>「ありがとう」と言って<br>
+人の手を借りる。</p>
+
+    <p>働くだけの毎日の中でも<br>
+この2つを持つだけで<br>
+水は流れ始めます。</p>
+
+    <p>具体的なやり方は<br>
+「今からできること」で<br>
+お伝えしますね。</p>
+
+    <h3>【オーラが整った先に広がる景色】</h3>
+
+    <p><mark>連れと出会う時期は</mark><br>
+<mark>2027年3月です。</mark></p>
+
+    <p>この月は<br>
+足りない木のオーラが<br>
+いちばん盛りになる月です。</p>
+
+    <p>出会いの場所は<br>
+知り合いや仕事仲間<br>
+昔なじみの方に誘われた<br>
+食事の席。</p>
+
+    <p>あるいは、いすみや御宿のあたりの<br>
+地元の小さな集まりや<br>
+行事のあとの席です。</p>
+
+    <p>きっかけは<br>
+世話好きな知り合いの<br>
+「今度ご飯でも」<br>
+「人が集まるから来ない？」<br>
+という、急なひと声。</p>
+
+    <p>今、君塚様の上には<br>
+縁をつないでくれる人の星と<br>
+急な動きの星が並んでいます。</p>
+
+    <p>だから、そのひと声は<br>
+前もっての約束より<br>
+急な誘いの形で来やすいんです。</p>
+
+    <p>出会った時に<br>
+するべきことは3つです。</p>
+
+    <p class="point">・相手の話を、最後までうなずいて聞く<br>
+・自分の暮らしのことを、1つだけ話す<br>
+・帰り際に、次に会う日を自分から言う</p>
+
+    <p>聞く力は<br>
+大海の水のオーラが<br>
+いちばん自然に出せる力。</p>
+
+    <p>そこに1つだけ<br>
+自分のことを添える。<br>
+それが、木のオーラの出口になります。</p>
+
+    <p><strong>そして次の約束は</strong><br>
+<strong>「また今度」ではなく</strong><br>
+<strong>「来週の日曜はどうですか」と</strong><br>
+<strong>日にちまで言うこと。</strong></p>
+
+    <p>翌日には<br>
+「昨日はありがとうございました」と<br>
+短いお礼を送ってください。</p>
+
+    <p>してはいけないことも<br>
+3つあります。</p>
+
+    <p class="point">・「俺なんか」と自分を下げる<br>
+・仕事とお金の苦労話ばかりにする<br>
+・見栄を張って、高い店や贈り物を選ぶ</p>
+
+    <p>ご自分を下げると<br>
+相手は気を遣って<br>
+引いてしまいます。</p>
+
+    <p>苦労話ばかりになると<br>
+働く水が、また灯りにかかる。</p>
+
+    <p>そして見栄のお金は<br>
+金運の滞りを増やしてしまう。</p>
+
+    <p>それから、もう一つだけ。</p>
+
+    <p>メッセージを送ったら<br>
+1週間は返事を待ってください。</p>
+
+    <p>もしお相手が<br>
+「今はまだ」と断ったり<br>
+距離を置きたいと示したりしたら<br>
+その気持ちを尊重すること。</p>
+
+    <p>そこで追いかけないことも<br>
+大海の懐の深さなんです。</p>
+
+    <p>オーラが整った君塚様が<br>
+誘われた席で<br>
+隣の人の話に最後までうなずき</p>
+
+    <p>帰り際、少し照れながら<br>
+次に会う日を<br>
+自分から口にしている。</p>
+
+    <p>その姿が、私には視えています。</p>
+
+    <h3>【霊視で視えた、もう一つの重要な問題】</h3>
+
+    <p>金運の流れを止めている<br>
+ある滞り。</p>
+
+    <p>その正体は<br>
+働いて得たお金の出口が<br>
+「仕事と暮らしの穴埋め」の<br>
+一か所しかないことです。</p>
+
+    <p>入ったお金は<br>
+全部、足りないところを埋めるために<br>
+回してきた。</p>
+
+    <p>自分のために使う出口も<br>
+人とのご縁のために使う出口も<br>
+ずっと閉じたまま。</p>
+
+    <p>だから、お金は入っても<br>
+巡らずに止まり<br>
+いつまでも「無い」と感じてしまう。</p>
+
+    <p>そして出口が閉じているから<br>
+人の集まりや誘いにも<br>
+「金がないから」と<br>
+首を横に振ってしまう。</p>
+
+    <p>お金の滞りが<br>
+ご縁の入口まで塞いでいる。</p>
+
+    <p>無料鑑定で視えたのは<br>
+この流れなんです。</p>
+
+    <p>金運を巡らせるには<br>
+今より削ることは要りません。</p>
+
+    <p><strong>出口を1つ、つくるんです。</strong></p>
+
+    <p>毎月、自分とご縁のために使う分を<br>
+先に決めておく。<br>
+週に1度の食事の分で十分です。</p>
+
+    <p>そして月に1度<br>
+お金の出入りを紙に書き出して<br>
+流れを目で確かめる。</p>
+
+    <p>借り入れや投資<br>
+賭け事で一気に取り戻す<br>
+必要はありません。</p>
+
+    <p>小さな出口が1つ開けば<br>
+蓄える大きな器に<br>
+お金が巡り始めます。</p>
+
+    <h2 id="sec-4">🔮 気になること</h2>
+
+    <p>これまでお伝えしてきたこと以外にも<br>
+実はもう一つ、視えているものがあります。</p>
+
+    <p>無料鑑定ではお伝えしていなかった<br>
+魂の奥のことです。</p>
+
+    <p>君塚様が10代の終わりから<br>
+20歳になる頃の<br>
+星の流れの中に</p>
+
+    <p>周りのために<br>
+そっと手放した願いの跡が<br>
+視えています。</p>
+
+    <p>本当はやってみたかったこと。<br>
+口に出さないまま<br>
+しまい込んだもの。</p>
+
+    <p>心のどこかに<br>
+思い当たるものが<br>
+あるかもしれません。</p>
+
+    <p>これは今すぐの問題ではなく<br>
+魂の奥にしまわれている<br>
+昔の願いとして<br>
+視えているものです。</p>
+
+    <p>心配することは<br>
+何もありません。</p>
+
+    <p>今回はここまでお伝えするだけに<br>
+とどめておきますね。</p>
+
+    <p>また別の機会に<br>
+詳しくお伝えできたら嬉しいです。</p>
+
+    <h2 id="sec-5">🔮 運命の転機</h2>
+
+    <h3>【これから1年の流れ・おさらい】</h3>
+
+    <p>内に深めていく10年の中で<br>
+ご縁の種が宿った2026年から<br>
+種が育まれる2027年へ。</p>
+
+    <p>ここから1年の中で<br>
+特に大切な4つの月を<br>
+順にお伝えします。</p>
+
+    <h3>【これから1年で重要な4つの月】</h3>
+
+    <h3><mark>【★2027年3月（最も大切な月）】</mark></h3>
+
+    <p>なぜこの月が大切か。</p>
+
+    <p>足りなかった木のオーラが<br>
+いちばん盛りになる月です。</p>
+
+    <p>しかも2027年は<br>
+あのロウソクの炎と同じ<br>
+火のオーラが巡る年。</p>
+
+    <p>木のオーラが水を受けて<br>
+火へと渡す道が<br>
+1年の中で最も通りやすくなります。</p>
+
+    <p>そこへ、今巡っている<br>
+仲間を通じたご縁の流れが<br>
+重なってくる。</p>
+
+    <p>だから、この月なんです。</p>
+
+    <p>どんなことが起こるか。</p>
+
+    <p>人から声をかけられる場面が<br>
+ふっと増えてきます。</p>
+
+    <p>知り合いの何気ないひと声から<br>
+食事の席や、地元の集まりへ<br>
+足が向く流れが生まれやすい。</p>
+
+    <p>閉じていたご縁の入口が<br>
+外側から開かれていく。<br>
+そんな月です。</p>
+
+    <p>心構え。</p>
+
+    <p>「俺なんかが行っても」と<br>
+思ったら、その気持ちのまま<br>
+一度だけ顔を出してみる。</p>
+
+    <p>上手に話そうとしなくていい。<br>
+うなずいて聞いているだけで<br>
+大海の懐の深さは伝わります。</p>
+
+    <p>そういう心持ちで<br>
+この月を迎えてください。</p>
+
+    <h3>【2027年6月】</h3>
+
+    <p>なぜこの月が大切か。</p>
+
+    <p>夏の盛りで<br>
+火のオーラがいちばん強まる月。</p>
+
+    <p>ロウソクの炎が<br>
+1年でいちばん明るくなります。</p>
+
+    <p>どんなことが起こるか。</p>
+
+    <p>お金の流れが動き出し<br>
+金運が上向き始めます。</p>
+
+    <p>3月に開いたご縁も<br>
+二人で出かける話が出るなど<br>
+温まっていきやすい流れです。</p>
+
+    <p>心構え。</p>
+
+    <p>明るくなった灯りに<br>
+働く水をかけないこと。</p>
+
+    <p>忙しさを理由に<br>
+約束を後回しにしない<br>
+心持ちでいてください。</p>
+
+    <h3>【2027年9月】</h3>
+
+    <p>なぜこの月が大切か。</p>
+
+    <p>秋に入り<br>
+足りなかった銀色のオーラが<br>
+巡ってくる月です。</p>
+
+    <p>どんなことが起こるか。</p>
+
+    <p>人の手を受け取る力が<br>
+自然と湧いてきます。</p>
+
+    <p>一人で背負うのではなく<br>
+支え合う形が<br>
+少しずつ視えてくる時期です。</p>
+
+    <p>心構え。</p>
+
+    <p>一人で決めてきたことを<br>
+1つだけ、誰かに相談してみる。<br>
+それだけで十分です。</p>
+
+    <h3>【2027年12月】</h3>
+
+    <p>なぜこの月が大切か。</p>
+
+    <p>冬に入り<br>
+君塚様の本来の水のオーラが<br>
+澄んで流れる月です。</p>
+
+    <p>どんなことが起こるか。</p>
+
+    <p>1年で育ったご縁と暮らしが<br>
+落ち着いて、根を下ろしていく。</p>
+
+    <p>年の瀬を<br>
+一人ではなく<br>
+誰かと過ごす流れが視えています。</p>
+
+    <p>心構え。</p>
+
+    <p>この1年を振り返って<br>
+自分を褒めてあげてください。</p>
+
+    <h3>【その先の未来】</h3>
+
+    <p>2028年は<br>
+足りなかった銀色のオーラが<br>
+年の流れとして巡り<br>
+ご縁が育ち始める年。</p>
+
+    <p>62歳からは<br>
+星の流れが外の世界へと開き<br>
+二人で出かける場所も<br>
+広がっていく流れです。</p>
+
+    <h3>【大切なこと】</h3>
+
+    <p>2027年3月が<br>
+最大のチャンスです。</p>
+
+    <p>この月を<br>
+整ったオーラで迎えられるかどうか。<br>
+それが、ここからの流れを決めます。</p>
+
+    <h2 id="sec-6">🔮 今からできること</h2>
+
+    <h3>【運命は、待っているだけでは変わらない】</h3>
+
+    <p>ここまで、運命の流れと<br>
+これから訪れる転機を<br>
+お伝えしました。</p>
+
+    <p>ただ、一つだけ<br>
+知っておいてほしいことがあります。</p>
+
+    <p>運命は、ただ待っているだけでは<br>
+動かない。</p>
+
+    <p>星の流れがどれだけ整っても<br>
+君塚様ご自身のオーラが<br>
+整っていなければ<br>
+その流れを掴むことはできません。</p>
+
+    <p>だからこそ、ここからお伝えするのは<br>
+君塚様が「オーラを調整するための<br>
+アクション」です。</p>
+
+    <p>今日から、ご自分の手で<br>
+運命を動かしていくための<br>
+最初の一歩を視ていきます。</p>
+
+    <h3>【木のオーラを補う日常の整え方】</h3>
+
+    <p class="point">・週に1度、自分のためだけの食事を外でとる</p>
+
+    <p>なぜこれが大切かというと<br>
+働く以外にお金と時間を流す場所が<br>
+暮らしの中に1つできるから。</p>
+
+    <p>それだけで<br>
+あの木のオーラの出口が開き<br>
+水は木へ流れ始めます。</p>
+
+    <p>それに、今の10年の流れとも<br>
+いちばん相性がいい整え方なんです。</p>
+
+    <p>やり方はシンプルです。<br>
+・仕事帰りか休みの日に、地元の食堂や定食屋へ行く<br>
+・野菜の入った温かい料理を選び、急がずに味わう</p>
+
+    <p>同じお店に通っていると<br>
+顔なじみができて<br>
+声をかけられる場面も増えていきます。</p>
+
+    <h3>【銀色のオーラを補う日常の整え方】</h3>
+
+    <p class="point">・月に1度、お金の出入りを3行で書き出す</p>
+
+    <p>その理由は<br>
+お金の流れを目で確かめることが<br>
+銀色のオーラの入口を開く<br>
+いちばん身近な方法やからです。</p>
+
+    <p>流れが見えるようになると<br>
+「無い」という思い込みがほどけて<br>
+入ってくるものを<br>
+受け取れるようになります。</p>
+
+    <p>具体的にはこうします。<br>
+・毎月、お金が入った日の夜に紙を1枚用意する<br>
+・「入ったお金」「出たお金」「自分とご縁のために使ったお金」の3行を書く<br>
+・3行目が0円の月は、翌月の食事の分を先に決めておく</p>
+
+    <h3>【気をつけてほしいこと】</h3>
+
+    <p class="point">・誘いを「俺なんか」「金がないから」で断ること</p>
+
+    <p>これには理由があります。</p>
+
+    <p>2027年3月のご縁は<br>
+誰かのひと声から始まる流れです。</p>
+
+    <p>その声を<br>
+自分を下げる言葉で閉じてしまうと<br>
+入口そのものが<br>
+閉じてしまうんです。</p>
+
+    <p>意識したいのはこの2つです。<br>
+・誘われたら、まず「ありがとう」と言う<br>
+・行けない時は「次は行きます」と一言添える</p>
+
+    <p class="point">・お金を一気に取り戻そうとすること</p>
+
+    <p>なぜかというと<br>
+今の滞りは<br>
+出口が1つしかないことから<br>
+来ているからです。</p>
+
+    <p>大きな額で埋めようとすると<br>
+かえって流れが詰まります。</p>
+
+    <p>大切なのはこの2つです。<br>
+・借り入れや投資、賭け事で取り戻そうとしない<br>
+・大きな買い物や契約の話は、その場で決めず一晩置く</p>
+
+    <h3>【正直にお伝えしたいこと】</h3>
+
+    <p>ここまでお伝えした調整法で<br>
+少しずつオーラは整い始めます。</p>
+
+    <p>ただ、正直に言うと<br>
+木のオーラと銀色のオーラが<br>
+少ない場合<br>
+日常の調整だけでは<br>
+補いきれない部分があります。</p>
+
+    <p>食事をとる、書き出す。<br>
+これらは「維持する力」にはなりますが<br>
+ゼロから補う力としては<br>
+どうしても限界がある。</p>
+
+    <p>もし本気でオーラを整えたいなら<br>
+もう一つ、お伝えしたい方法があります。</p>
+
+    <h2 id="sec-7">🔑 心を守るサポート</h2>
+
+    <p>ここまでお伝えしてきた通り<br>
+君塚様のオーラには<br>
+木のオーラと銀色のオーラが<br>
+少ない状態です。</p>
+
+    <p>これが、連れのことと<br>
+金運のことの根っこにある原因であり<br>
+2027年3月のチャンスを掴むために<br>
+最も整えるべき部分です。</p>
+
+    <p>この2つのオーラが整うと<br>
+・知り合いからの「今度ご飯でも」に、迷わず「行きます」と返せる<br>
+・食事の席で、相手の話を聞きながら自分の暮らしのことも話せる<br>
+・帰り際に「来週の日曜はどうですか」と自分から言える<br>
+・書き出した紙を見て、自分のために使ったお金を責めずにいられる<br>
+・一人で抱えていた仕事や暮らしのことを、人に頼めるようになる</p>
+
+    <p>日常の調整法に加えて<br>
+本格的にオーラを補うために<br>
+パワーストーンをお守りとして<br>
+取り入れる方法があります。</p>
+
+    <p>君塚様のオーラに合わせて<br>
+3つのプランをご用意しました。</p>
+
+    <div class="plan-card recommended">
+        <div class="plan-badge">いちばん選ばれています</div>
+        <h3 class="plan-title">運命を動かすプラン</h3>
+        <p class="plan-target">2027年3月の出会いの入口を、本気で掴みたい方へ</p>
+        <ul class="stone-list">
+        <li><span class="stone-dot default"></span><span class="stone-name">ペリドット</span><span class="stone-desc">木のオーラを補い<br>誘いに乗れる軽やかさを育てる</span></li>
+        <li><span class="stone-dot rutile"></span><span class="stone-name">ルチルクォーツ</span><span class="stone-desc">銀色のオーラを補い<br>人の手とお金を受け取る力を強める</span></li>
+        <li><span class="stone-dot citrine"></span><span class="stone-name">シトリン</span><span class="stone-desc">あふれる水を鎮め<br>抱え込みをほどいて地に足をつける</span></li>
+        <li><span class="stone-dot default"></span><span class="stone-name">ラブラドライト</span><span class="stone-desc">変化の時期の揺れを鎮め<br>「俺なんか」の迷いから守る</span></li>
+    </ul>
+        <p class="plan-label">期待できる変化</p>
+        <ul class="change-list">
+        <li>知り合いに誘われた食事の席へ、迷わず顔を出せるようになる</li>
+        <li>お金の出入りを見ても焦らず、自分とご縁のための出口を落ち着いて決められる</li>
+        <li>2027年3月の転機を、最高の状態で迎えられる</li>
+    </ul>
+    </div>
+
+    <div class="plan-card">
+        <h3 class="plan-title">流れを整えるプラン</h3>
+        <p class="plan-target">まずは働くだけの毎日に、流れをつくりたい方へ</p>
+        <ul class="stone-list">
+        <li><span class="stone-dot default"></span><span class="stone-name">ペリドット</span><span class="stone-desc">木のオーラを補い<br>自分のために使う出口を開く</span></li>
+        <li><span class="stone-dot rutile"></span><span class="stone-name">ルチルクォーツ</span><span class="stone-desc">銀色のオーラを補い<br>差し出された手を受け取れる</span></li>
+        <li><span class="stone-dot default"></span><span class="stone-name">ラブラドライト</span><span class="stone-desc">周りの声や変化に揺れる心を守る</span></li>
+    </ul>
+        <p class="plan-label">期待できる変化</p>
+        <ul class="change-list">
+        <li>仕事帰りに、地元の食堂でゆっくり食事を味わう時間が持てる</li>
+        <li>職場や知り合いからの声かけに、「ありがとう」と笑って返せる</li>
+        <li>「金がない」と思い込む日が減っていく</li>
+    </ul>
+    </div>
+
+    <div class="plan-card">
+        <h3 class="plan-title">日々のお守りプラン</h3>
+        <p class="plan-target">まずは「俺なんか」という気持ちを和らげたい方へ</p>
+        <ul class="stone-list">
+        <li><span class="stone-dot default"></span><span class="stone-name">ペリドット</span><span class="stone-desc">木のオーラを補い<br>自分の気持ちを口に出しやすくする</span></li>
+        <li><span class="stone-dot rutile"></span><span class="stone-name">ルチルクォーツ</span><span class="stone-desc">銀色のオーラを補い<br>自分を低く置く迷いを晴らす</span></li>
+    </ul>
+        <p class="plan-label">期待できる変化</p>
+        <ul class="change-list">
+        <li>誘われた時、「俺なんか」より先に「行きます」が出てくる</li>
+        <li>一人で抱えていた頼みごとを、1つ口に出せるようになる</li>
+    </ul>
+    </div>
+
+    <p>実は、【運命を動かすプラン】を選ばれる方が最も多く<br>
+全体の約70%を占めています。</p>
+
+    <p>「2027年3月の転機を、本気で掴みたいから<br>
+中途半端にしたくない」というお声が多いです。</p>
+
+    <p>2027年3月に向けて今から整え始めることで<br>
+石のエネルギーがちょうど馴染んだ状態で<br>
+最も大切な月を迎えられます。</p>
+
+    <div class="cta-box">
+    <p>もし興味がありましたら<br>
+<span class="cta-word">「詳細希望」</span>とだけ送っていただければ<br>
+君塚様専用の石の組み合わせをお伝えしますね。</p>
+    <p>最後に</p>
+    <p>このまま<br>
+働くだけの毎日を続けて<br>
+灯りを埋もれさせておくか。</p>
+</div>
+
+    <p>それとも<br>
+小さな出口を1つ開いて<br>
+2027年の入口に向かって歩き出すか。</p>
+
+    <p>どちらの道も<br>
+君塚様が選んでいいんです。</p>
+
+    <p>「俺如きに」と書きながらも<br>
+本鑑定へ一歩を踏み出された。</p>
+
+    <p>その一歩に<br>
+君塚様の本当の想いが<br>
+表れていると、私は感じています。</p>
+
+    <p>連れがほしいと<br>
+望んでいいんです。</p>
+
+    <p>自分のためにお金を使って<br>
+いいんです。</p>
+
+    <h3>2027年3月。</h3>
+
+    <p>知り合いに誘われた<br>
+食事の席で</p>
+
+    <p>隣の人の話に<br>
+ゆっくりうなずきながら</p>
+
+    <p>「実は最近、自分のために<br>
+飯を食いに行くようになって」と<br>
+少し照れて笑っている君塚様。</p>
+
+    <p>その横には<br>
+ロウソクの炎のような<br>
+温かい灯りがともっている。</p>
+
+    <p>その未来が、私には視えています。</p>
+
+    <p>その未来への道を<br>
+これからも、私が照らしていきますね。</p>
+
+    <div class="sign-box">
+<p>心からの愛と光を込めて。<br>
+かな</p>
+</div>
+</div>
+
+<script>
+(function () {
+    var kanaBg = document.getElementById('kanaBg');
+    var elementBg = document.getElementById('elementBg');
+    var doorBg = document.getElementById('doorBg');
+
+    var stages = [
+        { el: document.getElementById('kanaSentinel'), bg: kanaBg },
+        { el: document.getElementById('elementSentinel'), bg: elementBg },
+        { el: document.getElementById('deitySentinel'), bg: doorBg }
+    ].filter(function (stage) { return !!stage.el; });
+    if (!stages.length) return;
+
+    var layers = [kanaBg, elementBg, doorBg];
+    function show(active) {
+        layers.forEach(function (el) {
+            if (el === active) el.classList.add('is-visible');
+            else el.classList.remove('is-visible');
+        });
+    }
+
+    function onScroll() {
+        var trigger = window.innerHeight * 0.65;
+        var active = null;
+        for (var i = 0; i < stages.length; i++) {
+            if (stages[i].el.getBoundingClientRect().top < trigger) {
+                active = stages[i].bg;
+            }
+        }
+        show(active);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+})();
+</script>
+</body>
+</html>
